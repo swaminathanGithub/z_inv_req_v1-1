@@ -1,7 +1,6 @@
 # ui5-jtc-invoice
 
-## Configuration
-***
+# Configuration
 ```
 1. run `npm install`
 2. update username / password in `.env` file
@@ -15,12 +14,11 @@
 5.3. run `npm deploy` 
 ```
 
-## History changes
-***
+# History changes
 > e-Invoice Fiori App<br> Hi All, please follow version managment from Git history
 
 |Date       |Changed by    |Ticket                |Issue Description   |Object Files    |
-|:--------:|:-------------:|----------------------|--------------------|---------------:|
+|:--------:|:-------------:|----------------------|--------------------|---------------|
 |08.02.2021|*Swami*        |```Issue 107```       |Landing page 3 months in all Apps using common funciton.|Master.controller.js|
 |17.02.2021|*Swami*        |```CR-274```          |Expense type/sub exp type 'NA' will be populated if no data from AOR / PO / NA|Process.controller.js|
 |26.02.2021|*Swami*        |```CR-312```          |Contract warning alert fix when first submit e-Invoice by Swami on 26.02.2021|Appstore.js|
