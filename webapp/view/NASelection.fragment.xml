@@ -1,0 +1,202 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:layout="sap.ui.layout">
+	<VBox visible="{/view/linkEntry/naVisible}">
+		<!-- Information to prevent focus loss/jump: -->
+		<!-- If growing=true, specify key in items aggregation: e.g. { path: 'local>ToInvoiceLinkNA', key: 'InvoiceID' } -->
+		<Table width="auto" noDataText="No data" mode="{/view/tableMode}" showSeparators="All"
+			items="{/invDoc/linkNa}" id="tablePostingDetailsNA" delete=".handleDeleteNALine"
+			class="sapUiNoContentPadding sapUiSmallMarginTop" busy="{/view/procurementDetailsBusy}">
+			<infoToolbar>
+				<!--<Toolbar width="100%" height="auto" design="Auto" visible="false" enabled="true">-->
+				<!--    <content>-->
+				<!--        <Label text="Label" design="Standard" width="100%" required="false" textAlign="Begin" textDirection="Inherit" visible="true"/>-->
+				<!--    </content>-->
+				<!--</Toolbar>-->
+			</infoToolbar>
+			<headerToolbar>
+				<OverflowToolbar id="toolbarNA" width="auto" height="2em" design="Transparent" visible="true" enabled="true" class="sapUiNoContentPadding sapUiNoMargin jtcNoPaddingLeft">
+					<content>
+						<!--<Text text="Posting Details" width="auto" textAlign="Begin" visible="true" wrapping="false" class="sapUiNoMargin"/>-->
+						<Button id="btnTemplate" text="Use Excel Template" press=".handleTemplateNA" type="Ghost" width="auto" enabled="{/view/editMode}" visible="true"/>
+						<ToolbarSpacer width=""/>
+						<!--<OverflowToolbarButton text="Sort" type="Transparent" icon="sap-icon://sort" iconFirst="true" width="auto" enabled="true" visible="true" iconDensityAware="false"/>-->
+						<!--<OverflowToolbarButton text="Filter" type="Transparent" icon="sap-icon://filter" iconFirst="true" width="auto" enabled="true" visible="true" iconDensityAware="false"/>-->
+						<!--<OverflowToolbarButton text="Group" type="Transparent" icon="sap-icon://group-2" iconFirst="true" width="auto" enabled="true" visible="true" iconDensityAware="false"/>-->
+						<Button text="+ Add" id="btnAddPostingDetailNA" press=".handleAddPostingDetailNA" type="Emphasized" width="auto" enabled="true" visible="{/view/editMode}" tooltip="Add item"
+							class="jtcInvAddLineButton"/>
+						<!--<Button text="Add" width="100px" id="btnAddPostingDetailNA" press="handleAddPostingDetailNA" />-->
+					</content>
+				</OverflowToolbar>
+			</headerToolbar>
+			<columns>
+				<Column width="3.1rem" hAlign="Left" vAlign="Top" minScreenWidth="Phone" demandPopin="false" popinDisplay="Inline" mergeDuplicates="false"
+					visible="true" class="sapUiNoMarginBegin">
+					<header>
+						<Label text="Item No." width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+					</header>
+					<footer/>
+				</Column>
+				<Column width="6.5rem" hAlign="Left" vAlign="Top" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+					<header>
+						<Label text="Acct Assignment" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+					</header>
+					<footer>
+<!--//  { I-MOD006 Start of changes CHOUDHURIB -->
+						<VBox>
+<!--// End of Changes CHOUDHURIB I-MOD006 }-->
+						<Text text="{/view/txtTotGST}" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+<!--//  { I-MOD006 Start of changes CHOUDHURIB -->
+							<Text text="GST ($)" width="auto" wrapping="false" textAlign="Begin" textDirection="Inherit"
+								visible="{/view/disableitemdetails}" class="sapUiSmallMarginTop"/>
+							<Text text="Amount (After GST $)" wrapping="false" width="auto" textAlign="Begin" textDirection="Inherit"
+								visible="{/view/disableitemdetails}" class="sapUiSmallMarginTop"/>
+							<Text text="SGD equivalent (For Approval) $" wrapping="false" width="auto" textAlign="Begin" textDirection="Inherit"
+								visible="{= ${/view/disableitemdetails} === true &amp;&amp; ${/invDoc/header/currency} !== 'SGD' }" class="sapUiSmallMarginTop"/>
+						</VBox>
+<!--// End of Changes CHOUDHURIB I-MOD006 }-->
+					</footer>
+				</Column>
+				<Column width="8.8rem" hAlign="Left" vAlign="Top" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+					<header>
+						<Label text="Asset No." width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+					</header>
+					<footer/>
+				</Column>
+				<!--<Column width="auto" hAlign="Left" vAlign="Top" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">-->
+				<!--    <header>-->
+				<!--        <Text text="Sub Asset" width="auto" maxLines="1" wrapping="true" textAlign="Begin" textDirection="Inherit" visible="true"/>-->
+				<!--    </header>-->
+				<!--    <footer/>-->
+				<!--</Column>-->
+				<Column width="6.1rem" hAlign="Left" vAlign="Top" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+					<header>
+						<Label text="GL" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+					</header>
+					<footer></footer>
+				</Column>
+				<Column width="6.5rem" hAlign="Left" vAlign="Top" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+					<header>
+						<Label text="Cost Center" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+					</header>
+					<footer/>
+				</Column>
+				<Column width="6.8rem" hAlign="Left" vAlign="Top" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+					<header>
+						<Label text="Real Estate" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+					</header>
+					<footer/>
+				</Column>
+				<Column width="7rem" hAlign="End" vAlign="Top" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+					<header>
+						<Label text="Amount ($)" width="auto" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+					</header>
+					<footer>
+<!--//  { I-MOD006 Start of changes CHOUDHURIB -->
+						<VBox>
+<!--// End of Changes CHOUDHURIB I-MOD006 }-->
+						<HBox justifyContent="End">
+<!--//  { I-MOD006 Start of changes CHOUDHURIB -->
+							<!--<Input value="{/invDoc/total/linkNa/preGstAmt}" editable="false" textAlign="End" enabled="{/view/editMode}" visible="{/view/editMode}" id="inNATotal"/>-->
+							<!--<Text text="{/invDoc/total/linkNa/preGstAmt}" visible="{/view/displayMode}" id="obNATotal"/>-->
+							<Input value="{/invDoc/total/linkNa/preGstAmt}" editable="false" textAlign="End" enabled="{/view/editMode}" visible="{/view/enableeditGST}" id="inNATotal"/>
+							<Text text="{/invDoc/total/linkNa/preGstAmt}" visible="{/view/enabledisplayGST}" id="obNATotal"/>
+							<Text text="{/invDoc/total/linkNa/preGstAmt}" class="jtcItemDetailsToolbar" visible="{= ${/view/editMode} &amp;&amp; ${/view/disableitemdetails}}" id="preGstTotal"/>
+							<Text text="{/invDoc/total/linkNa/preGstAmt}" class="jtcItemDetailsToolbarDisplayGST" visible="{= ${/view/displayMode} &amp;&amp; ${/view/disableitemdetails}}" id="preGstTotald"/>
+<!--// End of Changes CHOUDHURIB I-MOD006 }-->
+						</HBox>
+<!--//  { I-MOD006 Start of changes CHOUDHURIB -->
+							<HBox justifyContent="End" visible="{= ${/invDoc/header/invType} === 'PI' }">
+								<Text id="ValueGST" class="jtcItemDetailsToolbar" textAlign="End" text="{ parts: [{path: '/invDoc/header/gstAmt'}, {path: '/invDoc/header/currency'}], type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }" visible="{= ${/view/editMode} &amp;&amp; ${/view/disableitemdetails}}"/>
+								<Text id="ValueGSTd" class="jtcItemDetailsToolbarDisplay" textAlign="End" text="{ parts: [{path: '/invDoc/header/gstAmt'}, {path: '/invDoc/header/currency'}], type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }" visible="{= ${/view/displayMode} &amp;&amp; ${/view/disableitemdetails}}"/>
+							</HBox>
+							<HBox justifyContent="End" visible="{= ${/invDoc/header/invType} === 'PI' }">
+								<Text id="ValuePostGST" class="jtcItemDetailsToolbar" textAlign="End" text="{ parts: [{path: '/invDoc/header/postGstAmt'}, {path: '/invDoc/header/currency'}], type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }" visible="{= ${/view/editMode} &amp;&amp; ${/view/disableitemdetails}}"/>
+								<Text id="ValuePostGSTd" class="jtcItemDetailsToolbarDisplay" textAlign="End" text="{ parts: [{path: '/invDoc/header/postGstAmt'}, {path: '/invDoc/header/currency'}], type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }" visible="{= ${/view/displayMode} &amp;&amp; ${/view/disableitemdetails}}" />
+							</HBox>
+							<HBox justifyContent="End" visible="{= ${/invDoc/header/invType} === 'PI' &amp;&amp; ${/invDoc/header/currency} !== 'SGD' }">
+								<Text id="ValueSgdEquiv" class="jtcItemDetailsToolbar" textAlign="End" text="{ parts: [{path: '/invDoc/header/sgdEquiv'}, {path: '/invDoc/header/currency'}], type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }"  visible="{= ${/view/editMode} &amp;&amp; ${/view/disableitemdetails}}"/>
+								<Text id="ValueSgdEquivd" class="jtcItemDetailsToolbarDisplay" textAlign="End" text="{ parts: [{path: '/invDoc/header/sgdEquiv'}, {path: '/invDoc/header/currency'}], type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }"  visible="{= ${/view/displayMode} &amp;&amp; ${/view/disableitemdetails}}"/>
+							</HBox>
+						</VBox>
+<!--// End of Changes CHOUDHURIB I-MOD006 }-->
+					</footer>
+				</Column>
+				<Column width="15rem" hAlign="Left" vAlign="Top" minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" mergeDuplicates="false">
+					<header>
+						<Label text="Tax Code" maxLines="1" wrapping="false" textAlign="Begin" textDirection="Inherit" visible="true"/>
+					</header>
+					<footer/>
+				</Column>
+			</columns>
+			<items>
+				<ColumnListItem>
+					<cells>
+						<ObjectIdentifier text="{lineNumberRx}" visible="true"/>
+						<VBox>
+							<Text text="{accntAssignRx}" visible="{/view/displayMode}"/>
+							<Select visible="{/view/editMode}" forceSelection="false" selectedKey="{accntAssign}"
+								items="{ path: '/aux/accountAssignment/accountAssignments', templateShareable: false }" change="">
+								<core:Item key="{DomainValue}" text="{Description}"/>
+							</Select>
+						</VBox>
+						<VBox>
+							<Text text="{assetCombined}" visible="{/view/displayMode}"/>
+							<HBox visible="{/view/editMode}">
+								<Input value="{assetCombined}" id="idAssetNumNA" editable="{assetNoEditable}" showValueHelp="true"
+									valueHelpRequest=".handleValueHelpAsset($event, 'NA')"/>
+<!--								<Input value="{local>AssetSubnumber}" editable="{local>EditPostDetailNA/AssetSubnumber}" width="3em"/>-->
+							</HBox>
+						</VBox>
+						<VBox>
+							<Text text="{glAccountRx}" visible="{/view/displayMode}"/>
+							<Input value="{glAccountRx}" editable="{glAccountEditable}" id="glInput" visible="{/view/editMode}"
+								showValueHelp="true" valueHelpRequest=".handleValueHelpGL($event, 'NA')"/>
+						</VBox>
+						<VBox>
+							<Text text="{costCenter}" visible="{/view/displayMode}"/>
+							<!--Swami added 28/5/2020 liveChange for Upper case input-->
+							<Input liveChange="onLiveChangeUPPER" value="{costCenter}" editable="{costCenterEditable}" visible="{/view/editMode}" showValueHelp="true"
+								valueHelpRequest=".handleValueHelpCostCenter($event, 'NA')"/>
+						</VBox>
+						<VBox>
+							<Text text="{realEstate}" visible="{/view/displayMode}"/>
+							<Input value="{realEstate}" editable="{realEstateEditable}" visible="{/view/editMode}" showValueHelp="true" valueHelpRequest=".handleValueHelpRE($event, 'NA')"/>
+						</VBox>
+						<VBox>
+							<Text text="{preGstAmtFormatted}" visible="{/view/displayMode}" />
+							<Input value="{preGstAmtFormatted}" editable="{/view/editMode}" textAlign="End" visible="{/view/editMode}" change=""/>
+						</VBox>
+						<VBox>
+							<Text text="{taxDescrEnglish}" visible="{/view/displayMode}"/>
+							<!--<Input value="{local>TaxCode}" editable="{local>EditPostDetailNA/TaxCode}"/>-->
+<!--//  { I-MOD006 Start of changes CHOUDHURIB-->
+							<Select id="selTaxCode" enabled="{/view/editMode}" forceSelection="false"
+								selectedKey="{taxDescrRx}"
+								items="{ path: '/aux/taxCode/taxCodes', templateShareable: false }"
+								change="onChangeTaxCode" visible="{/view/editMode}">
+<!--// End of Changes CHOUDHURIB I-MOD006 }	-->								
+								<core:Item key="{Sequence}" text="{TaxCodeDescription}"/>
+							</Select>
+						</VBox>
+					</cells>
+				</ColumnListItem>
+			</items>
+		</Table>
+			<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+				visible="{= ${/view/defaultextagency} === true &amp;&amp; ${/invDoc/header/invCategory} === 'PAYR' }" displayInline="false">
+				<items>
+					<Label text="External Agency's Invoice/ Credit Note Reference No." class="sapUiSmallMarginTop sapUiSmallMarginBottom" width="350px" textAlign="Begin" textDirection="Inherit" visible="true"/>
+					<Input type="text" enabled="{/view/editMode}" visible="true" maxLength='50' width="400px" valueStateText="Invalid entry"
+						 class="sapUiTinyMarginTop sapUiSmallMarginBottom" value="{/invDoc/header/extAgcRefno}" change=""/>
+				</items>
+				<layoutData/>
+			</HBox>
+		<!--<layout:content>-->
+		<!--    <Toolbar width="100%" visible="{ui>/fvoOrRoEditMode}">-->
+		<!--        <content>-->
+		<!--            <Button text="Add" width="100px" id="btnAddPostingDetailNA" press="handleAddPostingDetailNA" />-->
+		<!--            <ToolbarSpacer/>-->
+		<!--        </content>-->
+		<!--    </Toolbar>-->
+		<!--</layout:content>-->
+	</VBox>
+</core:FragmentDefinition>

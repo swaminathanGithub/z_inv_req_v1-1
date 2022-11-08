@@ -1,0 +1,23 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Popover showHeader="false" class="sapUiContentPadding jtcInvPopOverWorkflow" placement="HorizontalPreferredRight">
+		<VBox class="jtcTinyMarginLeft jtcTinyMarginRight">
+			<VBox>
+				<!--<Label text="{/view/wfHistorySelected/AgentName} {/view/wfHistorySelected/AgentDept}" design='Bold' class='lbl'/> commented by swami on 17.09.2020 Agent Desg-->
+				
+				<!--<Label text="{= ${/view/wfHistorySelected/AgentDesg} + '/' + ${/view/wfHistorySelected/AgentName} + ${/view/wfHistorySelected/AgentDept}}" design='Bold' class='lbl'/>--> <!-- D CR323-->
+				<!--{-I CR323-->
+				<Label text="{= ${/view/wfHistorySelected/AgentDesg} + '/' + ${/view/wfHistorySelected/AgentName} + ${/view/wfHistorySelected/AgentDept}}" design='Bold' class='lbl' visible="{= ${/view/wfHistorySelected/AgentDesg} === null }"/>
+				<Label text="{= ${/view/wfHistorySelected/AgentName} + ${/view/wfHistorySelected/AgentDept}}" design='Bold' class='lbl' visible="{= ${/view/wfHistorySelected/AgentDesg} !== null }"/>
+				<!--}-I CR323-->
+				
+			</VBox>
+			<VBox>
+				<Text text="{/view/wfHistorySelected/AgentDesc}" class='des_pop'/>
+			</VBox>
+			<VBox>
+				<Text text="{/view/wfHistorySelected/Remark}" class='des_pop'/>
+				
+			</VBox>
+		</VBox>
+	</Popover>
+</core:FragmentDefinition>

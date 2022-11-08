@@ -1,0 +1,13 @@
+{
+  "base": "./dist",
+  "conn_usestrictssl": false,
+  "calcappindex": true,
+  "conn_server": "https://sapdevfio1.jtcdev.gov.sg:9001",
+  "conn_client": "100",
+  "conn_user": "username",
+  "conn_password": "password",
+  "abap_package": "ZFIORI",
+  "abap_transport": "DFIKXXXXXX",
+  "abap_bsp": "Z_INV_REQ_V1",
+  "abap_bsp_text": "INV Maintain Invoice V1"
+}

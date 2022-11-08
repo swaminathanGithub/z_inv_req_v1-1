@@ -1,0 +1,29 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<HBox>
+		<VBox class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiSmallMarginEnd">
+			<Label text=""/>
+			<VBox justifyContent="Center" height="2.3rem">
+				<Text text=""></Text>
+				<Text text="Linked Invoice No."></Text>
+				<Text text="(For payment/Off set)" visible="{/view/disableDataPAYR}"></Text>
+			</VBox>
+		</VBox>
+		<VBox class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiSmallMarginEnd">
+			<Label text=""/>
+			<VBox justifyContent="Center" height="3.3rem">
+				<Table items="{/invDoc/linkedInv}" width="13em" busy="{/view/procurementDetailsBusy}">
+					<!--<headerToolbar></headerToolbar> MOD006 Bandana -->
+					<columns>
+						<Column width="1em"></Column>
+					</columns>
+					<items>
+						<ColumnListItem>
+							<Input value="{invoiceReference}" enabled="{/view/roEditMode}" showValueHelp="true" valueHelpRequest="handleValueHelpLinkedInv" width="12em"
+								class="jtcInvUnderline" id="in-linkInv" change=".handleinvoiceReferencechange" />
+						</ColumnListItem>
+					</items>
+				</Table>
+			</VBox>
+		</VBox>
+	</HBox>
+</core:FragmentDefinition>

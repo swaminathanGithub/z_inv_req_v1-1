@@ -1,0 +1,14 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <MessageView
+        items="{oMessage>/}"
+        showDetailsPageHeader="true"
+        >
+        <MessageItem
+            type="{ path: 'oMessage>type', formatter: '.formatter.msgType' }"
+            title="{oMessage>message}"
+            subtitle="{oMessage>additionalText}"
+            description="{oMessage>description}"/>
+    </MessageView>
+</core:FragmentDefinition>

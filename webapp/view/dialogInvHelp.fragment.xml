@@ -1,0 +1,8 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:uxap="sap.uxap"
+	xmlns:form="sap.ui.layout.form">
+	<PDFViewer source="{HelpFile>/Source}" title="Help" height="600px">
+		<layoutData>
+			<FlexItemData growFactor="1"/>
+		</layoutData>
+	</PDFViewer>
+</core:FragmentDefinition>

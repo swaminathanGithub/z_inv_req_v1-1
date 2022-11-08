@@ -1,0 +1,35 @@
+{
+  "basevalidator": {
+    "services": {
+      "js": "fioriJsValidator"
+    }
+  },
+  "beautifier": {
+    "keep_array_indentation": false,
+    "break_chained_methods": false,
+    "space_before_conditional": true,
+    "unescape_strings": false,
+    "tab_size": "4",
+    "max_preserve_newlines": "2",
+    "wrap_line_length": "140",
+    "brace_style": "collapse"
+  },
+  "translation": {
+    "translationDomain": "",
+    "supportedLanguages": "",
+    "defaultLanguage": "",
+    "defaultI18NPropertyFile": "",
+    "resourceModelName": ""
+  },
+  "deploy": {
+    "destination": "DFI",
+    "name": "Z_INV_REQ_V1"
+  },
+  "mockpreview": {
+    "mockUri": "/sap/opu/odata/sap/ZMMP_INV_MAINTAIN_SRV/",
+    "metadataFilePath": "",
+    "mockRequestsFilePath": "",
+    "loadJSONFiles": false,
+    "loadCustomRequests": false
+  }
+}

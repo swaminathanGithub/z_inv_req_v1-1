@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" 
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.ui.layout.form">
+	<Popover showHeader="false" class="sapUiContentPadding jtcInvPopOverNADetails" placement="Left">
+		<VBox>
+			<ObjectAttribute title="Payment Request No" text="{/invDoc/header/payreqNum}" visible="{= ${/view/basicDataPAYR} === true &amp;&amp; ${/invDoc/header/payreqNum} !== '' }" />
+			<ObjectAttribute title="Vendor ID" text="{/invDoc/header/vendorIdRx}"/>
+            <ObjectAttribute title="Requestor" text="{Temp>/requestorname}"/>
+		</VBox>
+	</Popover>
+</core:FragmentDefinition>

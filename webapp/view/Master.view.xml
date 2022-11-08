@@ -1,0 +1,206 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:smartForm="sap.ui.comp.smartform" xmlns:s="sap.ui.comp.smartmultiinput" xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+	xmlns:l="sap.ui.layout" xmlns:t="sap.ui.table" xmlns:c="sap.ui.core" controllerName="sg.gov.jtc.JTC-InvoiceApp.controller.Master">
+	<Page showHeader="false" class="jtcInvPage">
+		<headerContent/>
+		<subHeader/>
+		<content>
+			<!--<smartFilterBar:SmartFilterBar id="smartFilterBar" 
+						persistencyKey="aaa" 
+						considerSelectionVariants="true" 
+						entityType="LineItems"
+						beforeVariantSave="onBeforeVariantSave" 
+						beforeVariantFetch="onBeforeVariantFetch" 
+						afterVariantLoad="onAfterVariantLoad">
+						</smartFilterBar:SmartFilterBar>-->
+			<VBox class="jtcInvMasterHeader">
+				<HBox class="sapUiNoMargin sapUiNoContentPadding" justifyContent="SpaceBetween">
+					<HBox class="sapUiResponsiveMargin sapUiNoContentPadding">
+						<VBox width="15.5rem" class="sapUiTinyMarginTop sapUiNoMarginBegin sapUiSmallMarginEnd">
+							<Label text="Search"/>
+							<!--							<SearchField id="IdSearchField"  width="100%" placeholder="Search" liveChange="onSearch" search="onSearch" showSearchButton="true"
+								visible="true" value="{/search/searchTerm}" class="jtcInvRoundCorners" busy="{/view/searchIsRunning}"/>-->
+							<!--Swami 02.10.2020 commnented to use MutiInput -->
+							<HBox>
+								<MultiInput id="IdSearchFieldMI" width="14.0rem" liveChange="onSearch" tokenChange="handleSearchFieldMIChange" enableMultiLineMode="true"
+									showValueHelp="false"/>
+								<Button icon="sap-icon://search" tooltip="Search" press="onSearch"/>
+							</HBox>
+						</VBox>
+						<VBox width="15.5rem" class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiSmallMarginEnd">
+							<Label text="Inv/CN Date"/>
+							<DateRangeSelection id="dateRangeSelection" delimiter="to" displayFormat="{/search/dateFormat}" dateValue="{/search/invDateLow}"
+								change=".onSearch" secondDateValue="{/search/invDateHigh}" placeholder="Select date" busy="{/view/searchIsRunning}"
+								class="jtcInvRoundCorners"/>
+						</VBox>
+						<VBox width="15.5rem" class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiSmallMarginEnd">
+							<Label text="Requestor"/>
+							<MultiInput width="15.625rem" maxSuggestionWidth="34rem" class="jtcInvMasterSelect jtcInvRoundCorners" suggestionItems="{/userStore/users}"
+								enableMultiLineMode="true" tokens="{/search/requestors}" tokenUpdate="handleRequestorsChange" id="search-requestors"
+								busy="{/view/searchIsRunning}" valueHelpRequest=".handleValueHelpRequestors">
+								<tokens>
+									<Token key="{UserID}" text="{FullName}"/>
+								</tokens>
+								<core:ListItem key="{UserID}" text="{FullName}" additionalText="{UserID}"/>
+							</MultiInput>
+						</VBox>
+						<VBox class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiSmallMarginEnd">
+							<Label text=""/>
+							<VBox justifyContent="Center" height="2.3rem">
+								<Link text="Reset Filters" press=".handleResetFilters" class="jtcInvMasterLink" busy="{/view/searchIsRunning}"/>
+							</VBox>
+						</VBox>
+						<VBox class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiSmallMarginEnd">
+							<Label text=""/>
+							<VBox justifyContent="Center" height="2.3rem">
+								<Link text="Advanced Search" press=".handleToggleAdvancedSearch" class="jtcInvMasterLink"/>
+							</VBox>
+						</VBox>
+					</HBox>
+					<HBox class="sapUiResponsiveMargin sapUiNoContentPadding">
+						<VBox class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiTinyMarginEnd">
+							<Label text=""/>
+							<Button text="Help" press=".handleHelpPress"/>
+						</VBox>
+					</HBox>
+				</HBox>
+				<!-- Advanced Search -->
+				<HBox class="sapUiResponsiveMargin sapUiNoContentPadding jtcInvAdvancedSearch" justifyContent="Start"
+					visible="{/view/advancedSearchVisible}">
+					<VBox width="15.5rem" class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiSmallMarginEnd">
+						<Label text="Purchasing Group"/>
+						<ComboBox id="IDPurGrp" selectionChange=".onSearch" items="{/aux/purchasingGroups}" width="100%"
+							class="jtcInvMasterSelect jtcInvRoundCorners" selectedKey="{/search/purchasingGroup}" busy="{/view/searchIsRunning}">
+							<core:Item key="{ekgrp}" text="{ekgrp}"/>
+						</ComboBox>
+					</VBox>
+<!--//  { I-MOD006 Start of changes CHOUDHURIB 					-->
+					<!--<VBox width="15.5rem" class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiSmallMarginEnd">-->
+					<!--	<Label text="Status"/>-->
+					<!--	<ComboBox id="IDStatus" selectionChange=".onSearch" width="100%" class="jtcInvMasterSelect jtcInvRoundCorners"-->
+					<!--		items="{/statusStore/statuses}" selectedKey="{/search/status}" busy="{/view/searchIsRunning}">-->
+					<!--		<core:Item key="{Status}" text="{StatusText}"/>-->
+					<!--	</ComboBox>-->
+					<!--</VBox>-->
+					<VBox width="15.5rem" class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiSmallMarginEnd">
+						<Label text="Status"/>
+						<ComboBox id="IDStatus" selectionChange=".onSearch" width="100%" class="jtcInvMasterSelect jtcInvRoundCorners"
+							items="{/aux/status}" selectedKey="{/search/status}" busy="{/view/searchIsRunning}">
+							<core:Item key="{key}" text="{text}"/>
+						</ComboBox>
+					</VBox>
+<!--// End of Changes CHOUDHURIB I-MOD006 }-->
+					<VBox width="15.5rem" class="sapUiTinyMarginTop sapUiTinyMarginBegin sapUiSmallMarginEnd">
+						<Label text="Action Required By"/>
+						<ComboBox id="IDActReqBy" selectionChange=".onSearch" width="100%" class="jtcInvMasterSelect jtcInvRoundCorners"
+							busy="{/view/searchIsRunning}" items="{/aux/invoiceApprovingOfficersAll}" selectedKey="{/search/actionRequiredBy}">
+							<core:Item key="{userId}" text="{fullname}"/>
+						</ComboBox>
+					</VBox>
+				</HBox>
+			</VBox>
+			<VBox class="sapUiResponsiveMargin">
+				<OverflowToolbar width="auto" height="auto" design="Transparent" visible="true" enabled="true" class="jtcInvMasterToolbar"
+					busy="{/view/masterTableBusy}">
+					<content>
+						<!--: {/view/masterTableTitle}     worklistView>/worklistTableTitle -->
+						<Title text="{worklistView>/worklistTableTitle}" titleStyle="Auto" width="auto" textAlign="Begin" visible="true" wrapping="false"/>
+						<ToolbarSpacer width=""/>
+						<Button text="+ Create" id="btn-create-invoice" press=".onCreatePress" type="Emphasized" width="auto" enabled="true"
+							tooltip="Create Payment Request" class=""/>
+						<Button busy="{/view/searchIsRunningforXLS}" text="Export" id="btn-export" press=".handleExport" type="Emphasized" width="auto"
+							enabled="true" tooltip="Export to Excel" class="" icon="sap-icon://excel-attachment"/>
+					</content>
+				</OverflowToolbar>
+				<ScrollContainer vertical="false" horizontal="true">
+					<!--/invoiceStore/invoices  , sorter: { path: 'Status', descending: false, 'InvoiceReferenceDate' }-->
+					<Table noDataText="No data" id="invoiceListTable" growing="true"
+						items="{ path: 'inv>/InvoiceSet' , sorter: [{path:'Status'},{path:'InvoiceReferenceDate', descending: true}] }"
+						updateFinished="onUpdateFinished" width="auto" mode="None" busy="{/view/masterTableBusy}" sticky="ColumnHeaders" growingThreshold="10">
+						<headerToolbar></headerToolbar>
+						<columns>
+							<Column width="10em">
+								<header>
+									<Text text="Inv/CN No."/>
+								</header>
+							</Column>
+							<Column width="6.15em">
+								<header>
+									<Text text="Inv/CN Date" tooltip="Inv/CN Date" wrapping="false"/>
+								</header>
+							</Column>
+							<Column width="10.25em">
+								<header>
+									<Text text="Vendor"/>
+								</header>
+							</Column>
+							<Column width="{/view/roWidth}">
+								<header>
+									<Text text="Description"/>
+								</header>
+							</Column>
+							<Column width="7em">
+								<header>
+									<Text text="Requestor"/>
+								</header>
+							</Column>
+							<Column width="9.5em" hAlign="Center">
+								<header>
+									<Text text="Status"/>
+								</header>
+							</Column>
+							<Column width="6.5em" hAlign="End">
+								<header>
+									<Text text="Amount ($)"/>
+								</header>
+							</Column>
+							<Column width="6em">
+								<header>
+									<Text text="Act.ReqBy" tooltip="Action required by" wrapping="false"/>
+								</header>
+							</Column>
+							<Column width="4em">
+								<header>
+									<Text text="Pur.Grp" tooltip="Purchasing Group" wrapping="false"/>
+								</header>
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem type="Active" press=".onInvoiceSelect" vAlign="Top">
+								<cells>
+									<Text text="{inv>InvoiceReference}" id="textInvoiceReference"/>
+									<!--<Text text="{invoiceReferenceDateFormatted}"/>-->
+									<Text text="{inv>InvoiceReferenceDateFormatted}"/>
+									<Text text="{inv>VendorNameInterface}"/>
+									<VBox>
+										<ObjectIdentifier text="{inv>Description}"/>
+									</VBox>
+									<!--<Text text="{requestorName}"/>-->
+									<Text text="{inv>RequestorName}"/>
+									<HBox alignItems="Center" width="">
+										<!--										<Text text="{statusText}" class="cellStatus">
+											<customData>
+												<core:CustomData key="style-class" value="{statusText}" writeToDom="{= ${statusText} ? true : false }"/>
+											</customData>
+										</Text>-->
+										<Text text="{inv>StatusText}" class="cellStatus">
+											<customData>
+												<core:CustomData key="style-class" value="{inv>StatusText}" writeToDom="{= ${inv>StatusText} ? true : false }"/>
+											</customData>
+										</Text>
+									</HBox>
+									<!--<Text text="{netAmountFormatted}"/>-->
+									<Text
+										text="{ parts:[{path:'inv>AmountAfterGst'},{path:'inv>Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+									<!--<Text text="{actionRequiredBy}"/>-->
+									<Text text="{inv>ActionRequiredBy}"/>
+									<Text text="{inv>PurchasingGroup}"/>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</ScrollContainer>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

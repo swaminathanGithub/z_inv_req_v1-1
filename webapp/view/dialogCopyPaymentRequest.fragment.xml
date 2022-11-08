@@ -1,0 +1,21 @@
+<core:FragmentDefinition
+   id="CopyPaymentReq"
+   xmlns="sap.m"
+   xmlns:core="sap.ui.core" >
+   <Dialog
+    	title="Copy">
+   		<HBox alignItems="Center"	
+              justifyContent="Center"
+              class="HBoxStyle">
+            <Label text="{Temp>/invTypDesc}" width="9rem" class="sapUiTinyMarginBegin"/>
+            <Input id="clonedPAYR" value="{/invDoc/header/InvoiceReference}" showValueHelp="true"
+            valueHelpRequest="_onInputValueHelpPaymentRequest" width="10rem" class="sapUiTinyMarginEnd"/>
+        </HBox>
+        <HBox alignItems="Center"
+              justifyContent="Center"
+              class="HBoxStyle">
+            <Button text="Copy" press="onConfirmCopyPaymentRequest" class="sapUiTinyMarginEnd" width="5rem"/>
+            <Button text="Cancel" press="onCloseCloneDialog" width="5rem"/>
+        </HBox>
+   </Dialog>
+</core:FragmentDefinition>

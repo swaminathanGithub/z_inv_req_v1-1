@@ -1,0 +1,620 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:ux="sap.uxap" xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core" xmlns:commons="sap.suite.ui.commons" xmlns:x="sap.f" controllerName="sg.gov.jtc.JTC-InvoiceApp.controller.Create"
+	height="100%" afterRendering=".onAfterViewRendered" busy="{/view/processViewBusy}">
+	<ux:ObjectPageLayout upperCaseAnchorBar="false" showFooter="true" headerContentPinnable="false">
+		<ux:headerTitle>
+			<ux:ObjectPageHeader objectTitle="{/view/headerTitle}" enable="{/view/visibleAfterSave}">
+				<ux:actions>
+					<Button text="Print" type="Ghost" tooltip="Print invoice" press="handlePrintInvoice"/>
+					<Button text="Related Documents" type="Ghost" tooltip="Show related documents" press=".handleRelatedDocuments"/>
+					<!--<Button text="{/view/txtCNLkInv}" type="Ghost" tooltip="Add credit notes" press=".handleShowCreditNotes"-->
+					<!--	visible="{= ( ${/invDoc/header/invType} === 'INV' || ${/invDoc/header/invType} === 'CN') &amp;&amp; ${/userIsFvo} === false}"-->
+						<!--enabled="{/view/roEditMode}"/>-->
+					<Button text="Copy" type="Ghost" tooltip="Copy Payment Request" press=".onCopyPaymentRequest" visible="{/view/disableCopy}"/>
+				</ux:actions>
+			</ux:ObjectPageHeader>
+		</ux:headerTitle>
+		<ux:headerContent>
+			<l:VerticalLayout width="96%" visible="{/view/visibleAfterSave}">
+				<VBox width="100%">
+              	<Label xmlns="sap.m" text="Workflow Log History" visible="true"/>
+					<HBox height="auto" backgroundDesign="Transparent">
+						<commons:MicroProcessFlow content="{/invDoc/workflowHistory}" renderType="NoWrap" width="75.6rem" id="idWorkFlowHistoryLog">
+							<commons:content >
+								<commons:MicroProcessFlowItem state="{State}" icon="{Icon}" showIntermediary="true" press="onPressSubmitNode">
+									<commons:intermediary class="appr">
+										<FlexBox class="appr">
+											<Label class="appr_action sapUiNoContentPadding sapUiNoMarginBegin sapUiTinyMarginEnd" text="{Action}" visible="{= %{Action} !== '' }"/>
+											<Link text="{AgentName}" visible="{= %{Action} === '' }" press="onPressSubmitNode" class="appr_link appr_2lines"/>
+										</FlexBox>
+									</commons:intermediary>
+								</commons:MicroProcessFlowItem>
+							</commons:content>
+						</commons:MicroProcessFlow>
+					</HBox>
+				</VBox>
+			</l:VerticalLayout>
+		</ux:headerContent>
+		<ux:sections>
+			<ux:ObjectPageSection title="Basic Data" titleUppercase="false" class="jtcInvSectionTitle">
+				<ux:subSections>
+					<ux:ObjectPageSubSection>
+						<ux:blocks>
+							<VBox alignItems="Stretch" direction="Column" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+								visible="true" displayInline="false">
+								<items>
+									<VBox alignItems="Stretch" direction="Column" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+										visible="true" displayInline="false">
+										<items>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="true" displayInline="false">
+												<Label text="Type" class="sapUiTinyMarginTop" required="true" width="210px" textAlign="Left" textDirection="Inherit" visible="true"/>
+												<Select enabled="{= ${/userIsFvo} === true &amp;&amp; ${/view/roEditMode} === true}" width="340px" forceSelection="false"
+													selectedKey="{/invDoc/header/invType}" items="{InvTypeVH>/}" showSecondaryValues="true" change=".handleType" id="sel-type">
+													<core:ListItem key="{InvTypeVH>key}" text="{InvTypeVH>text}"/>
+												</Select>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="true" displayInline="false">
+												<Label text="Purchasing Group" class="sapUiTinyMarginTop" required="true" width="210px" textAlign="Left" textDirection="Inherit"
+													visible="true"/>
+												<!--ITS-51496 forceSelection="true"-->
+												<Select enabled="{/view/roEditModeFVO}" width="340px" forceSelection="false" selectedKey="{/invDoc/header/purchGrp}" items="{PurchGrp>/}"
+													showSecondaryValues="true" id="sel-Purchgrp" change=".handlePurchGrp">
+													<core:ListItem key="{PurchGrp>ekgrp}" text="{PurchGrp>ekgrp}"/>
+												</Select>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="{= ${/invDoc/header/purchGrp} === 'UTY' &amp;&amp; ${/userIsFvo} === true}" displayInline="false">
+												<Label text="Utilities Acc No." class="sapUiTinyMarginTop" width="210px" textAlign="Begin" textDirection="Inherit" visible="true"/>
+												<Input type="Text" enabled="{/view/roEditModeFVO}" visible="true" maxLength='10' width="340px" valueStateText="Invalid entry"
+													value="{/invDoc/header/utilAccountNo}" change="onChangeUtilityNo(${$parameters>/value})"/>
+												<layoutData/>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="{= ${/invDoc/header/invType} === 'INV' }" displayInline="false">
+												<Label text="Invoice No" class="sapUiTinyMarginTop" required="true" width="210px" textAlign="Begin" textDirection="Inherit" visible="true"/>
+												<Input type="Text" enabled="{/view/roEditModeFVO}" visible="true" maxLength='30' width="340px" valueStateText="Invalid entry"
+													value="{/invDoc/header/invRefnum}"/>
+												<layoutData/>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="{= ${/invDoc/header/invType} === 'CN' }" displayInline="false">
+												<Label text="Credit Note No" class="sapUiTinyMarginTop" required="true" width="210px" textAlign="Begin" textDirection="Inherit"
+													visible="true"/>
+												<Input type="Text" visible="true" enabled="{/view/roEditModeFVO}" maxLength='30' width="340px" valueStateText="Invalid entry"
+													value="{/invDoc/header/invRefnum}"/>
+												<layoutData/>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="{= ${/invDoc/header/invType} === 'INV' }" displayInline="false">
+												<Label text="Invoice Date" class="sapUiTinyMarginTop" required="true" width="210px" textAlign="Begin" textDirection="Inherit" visible="true"/>
+												<DatePicker id="idInvDate" width="340px" enabled="{/view/roEditModeFVO}" valueFormat="yyyyMMdd" displayFormat="{/search/dateFormat}"
+													valueStateText="Invalid entry" change="onInvRefChange($event,'idInvDate')"
+													value="{= ${/invDoc/header/invRefdate} === '0000-00-00' ? '' : ${/invDoc/header/invRefdate}}"/>
+												<layoutData/>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="{= ${/invDoc/header/invType} === 'CN' }" displayInline="false">
+												<Label text="Credit Note Date" class="sapUiTinyMarginTop" required="true" width="210px" textAlign="Begin" textDirection="Inherit"
+													visible="true"/>
+												<DatePicker id="idCnDate" width="340px" enabled="{/view/roEditModeFVO}" valueFormat="yyyyMMdd" displayFormat="{/search/dateFormat}"
+													valueStateText="Invalid entry" change="onInvRefChange($event,'idCnDate')"
+													value="{= ${/invDoc/header/invRefdate} === '0000-00-00' ? '' : ${/invDoc/header/invRefdate}}"/>
+												<layoutData/>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="true" displayInline="false">
+												<Label text="Vendor Name" class="sapUiTinyMarginTop" required="true" width="210px" textAlign="Begin" textDirection="Inherit" visible="true"/>
+												<Input type="Text" id="vendorName" showValueHelp="true" enabled="{/view/roEditModeFVO}" visible="true" width="340px"
+													valueStateText="Invalid entry" maxLength='80' valueHelpRequest="_onInputValueHelpVendor" showSuggestion="true"
+													suggestionItems="{VendorSugg>/}" suggestionItemSelected="onVendorSugItemSelect" value="{/invDoc/header/vendorNameInt}"
+													liveChange="handleSuggestionVendor" selectedKey="{/invDoc/header/vendorId}" change="onChangeVendor">
+													<suggestionItems>
+														<core:Item text="{VendorSugg>name}"/>
+													</suggestionItems>
+												</Input>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="true" displayInline="false">
+												<Label text="Description" class="sapUiTinyMarginTop" required="true" width="210px" wrapping="true" textAlign="Begin" textDirection="Inherit"
+													visible="true"/>
+												<TextArea rows="3" cols="49" maxLength="128" wrapping="None" enabled="{/view/roEditModeFVO}" valueStateText="Invalid entry" visible="true"
+													value="{/invDoc/header/description}"/>
+												<layoutData/>
+											</HBox>
+										</items>
+										<layoutData/>
+									</VBox>
+									<VBox alignItems="Stretch" direction="Column" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+										visible="true" displayInline="false">
+										<items>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="true" displayInline="false">
+												<RadioButton id="rb4" enabled="{/view/roEditModeFVO}" width="177px" text="Credit Term" visible="{= ${/invDoc/header/invType} === 'INV'}"
+													select=".handleSelectCreditPaymentFlag(${$parameters>/selected}, 'crdttrmFlg')"/>
+												<Select enabled="{/view/roEditModeFVO}" visible="{= ${/invDoc/header/crdttrmFlg} === 'X' &amp;&amp; ${/invDoc/header/invType} === 'INV' }"
+													width="340px" forceSelection="false" selectedKey="{/invDoc/header/creditTerm}" items="{/aux/creditterm}" showSecondaryValues="true"
+													change=".handlechangecreditterm" id="sel-creditterm">
+													<core:ListItem key="{key}" text="{text}"/>
+												</Select>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="true" displayInline="false">
+												<RadioButton id="rb5" enabled="{/view/roEditModeFVO}" width="177px" text="Payment Due Date"
+													visible="{= ${/invDoc/header/invType} === 'INV' }" select=".handleSelectCreditPaymentFlag(${$parameters>/selected}, 'duedateFlg')"/>
+												<DatePicker id="idDueDate" enabled="{/view/roEditModeFVO}"
+													visible="{= ${/invDoc/header/duedateFlg} === 'X' &amp;&amp; ${/invDoc/header/invType} === 'INV' }" width="340px" valueFormat="yyyyMMdd"
+													displayFormat="{/search/dateFormat}" change="onDueDateChange($event,'idDueDate')"
+													tooltip="Select your intended due date for the payment. Payment will be made on the indicated due date or within 14 days from approval date, whichever is later."
+													value="{= ${/invDoc/header/dueDate} === '0000-00-00' ? '' : ${/invDoc/header/dueDate}}" valueStateText="Invalid entry"/>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="{= ${/invDoc/header/invType} === 'PI' }" displayInline="false">
+												<Label text="Payment Due Date" class="sapUiTinyMarginTop" required="true" width="210px" textAlign="Begin" textDirection="Inherit" visible="true"/>
+												<DatePicker id="idpidueDate" enabled="{/view/roEditModeFVO}" width="340px" valueFormat="yyyyMMdd" displayFormat="{/search/dateFormat}"
+													change="onDueDateChange($event,'idpidueDate')" value="{= ${/invDoc/header/dueDate} === '0000-00-00' ? '' : ${/invDoc/header/dueDate}}"
+													tooltip="Select your intended due date for the payment. Payment will be made on the indicated due date or within 14 days from approval date, whichever is later."
+													valueStateText="Invalid entry"/>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="true" displayInline="false">
+												<items>
+													<Label text="Currency" class="sapUiTinyMarginTop" required="true" width="210px" textAlign="Begin" textDirection="Inherit" visible="true"/>
+													<Select enabled="{/view/roEditModeFVO}" width="340px" forceSelection="false" selectedKey="{/invDoc/header/currency}" items="{/aux/currency}"
+														showSecondaryValues="true" id="sel-currency">
+														<core:ListItem key="{waers}" text="{waers}"/>
+													</Select>
+												</items>
+												<layoutData/>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="{= ${/invDoc/header/invType} !== 'PI' }" displayInline="false">
+												<!--<items>-->
+												<Label text="Amount ($)" class="sapUiTinyMarginTop" required="true" width="210px" textAlign="Begin" textDirection="Inherit"
+													visible="true"/>
+												<Input id="GSTAmount" enabled="{/view/roEditModeFVO}" visible="true" liveChange=".onChangePreGST" width="340px" change="onPreGSTChange"
+													valueStateText="Invalid entry" value="{/invDoc/header/preGstAmtRx}"/>
+												<!--</items>-->
+												<layoutData/>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="{= ${/invDoc/header/invType} !== 'PI' }" displayInline="false">
+												<Label text="GST ($)" class="sapUiTinyMarginTop" width="210px" textAlign="Begin" textDirection="Inherit" visible="true"/>
+												<Input id="GST" enabled="{/view/roEditModeFVO}" visible="true" width="340px" liveChange=".onChangeGST" valueStateText="Invalid entry"
+													change="onPreGSTChange" value="{/invDoc/header/gstAmtRx}"/>
+												<layoutData/>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												visible="{= ${/invDoc/header/invType} !== 'PI' }" displayInline="false">
+												<Label text="Amount (After GST $)" class="sapUiTinyMarginTop" width="218px" textAlign="Begin" textDirection="Inherit" visible="true"/>
+												<Text id="AfterGSTAmount" class="sapUiTinyMarginTop sapUiTinyMarginBegin" enabled="{/view/roEditModeFVO}" visible="true" width="340px"
+													text="{ parts: [{path: '/invDoc/header/postGstAmt'}, {path: '/invDoc/header/currency'}], type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }"/>
+												<layoutData/>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												displayInline="false" visible="{= ${/invDoc/header/currency} !== 'SGD' }">
+												<items>
+													<Label text="Exchange Rate" class="sapUiTinyMarginTop" required="true" width="210px" textAlign="Begin" textDirection="Inherit"/>
+													<Input type="Text" enabled="{/view/roEditMode}" visible="true" width="340px" valueStateText="Invalid entry"
+													tooltip="Input the exchange rate used in POWO or AOR. If not available, use the Exchange Rates published by the Monetary Authority of Singapore (MAS)."
+														value="{/invDoc/header/exRateRx}" liveChange='handleChangeExchangeRate(${$parameters>/value})'/>
+												</items>
+												<layoutData/>
+											</HBox>
+											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+												displayInline="false" visible="{= ${/invDoc/header/currency} !== 'SGD' &amp;&amp; ${/invDoc/header/invType} !== 'PI' }">
+												<Label text="SGD equivalent (For Approval) $" class="sapUiTinyMarginTop" width="218px" textAlign="Begin" textDirection="Inherit"/>
+												<Text type="Text" id="SGDEquivalent" class="sapUiTinyMarginTop sapUiTinyMarginBegin" enabled="{/view/roEditModeFVO}" visible="true"
+													width="340px"
+													text="{ parts: [{path: '/invDoc/header/sgdEquiv'}, {path: '/invDoc/header/currency'}], type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }"/>
+												<layoutData/>
+											</HBox>
+											<VBox alignItems="End" class="jtcInfoFooterToolbar">
+												<x:Avatar src="sap-icon://hint" tooltip="More information" displaySize="Custom" customDisplaySize="1.25rem" customFontSize="1rem"
+													visible="{= ${/moreInfo === 'C'} }" press="onMoreInfoPress"/>
+											</VBox>
+										</items>
+										<layoutData/>
+									</VBox>
+								</items>
+								<layoutData/>
+							</VBox>
+						</ux:blocks>
+					</ux:ObjectPageSubSection>
+				</ux:subSections>
+			</ux:ObjectPageSection>
+			<ux:ObjectPageSection title="Finance Information" visible="{/view/financeInfoVisible}" id="inv-finance-info" class="jtcInvSectionTitle">
+				<ux:subSections>
+					<ux:ObjectPageSubSection>
+						<ux:blocks>
+							<VBox>
+								<HBox>
+									<VBox width="32rem">
+										<HBox alignItems="Center" height="2rem">
+											<Label text="FMAS Document No." width="13rem"/>
+											<Text text="{/invDoc/header/fmasDocnum}" class="jtcSmallMarginLeft" width="14rem"/>
+										</HBox>
+										<HBox alignItems="Center" height="2rem">
+											<Label text="Payment Document No." width="13rem"/>
+											<Text text="{/ecc/GV_PAY_DOCNUM}" class="jtcSmallMarginLeft" width="14rem"/>
+										</HBox>
+										<HBox alignItems="Center" height="2rem">
+											<Label text="Payment Method" width="13rem"/>
+											<Select id="sel-pay-methods" enabled="{/view/fvoEditMode}" width="14rem" forceSelection="false" selectedKey="{/invDoc/header/payMethod}"
+												items="{/aux/paymentMethods}" showSecondaryValues="false" change="" class="jtcSmallMarginLeft">
+												<core:ListItem key="{zlsch}" text="{= ${zlsch} + ' - ' + ${text1} }" additionalText="{text1}"/>
+											</Select>
+										</HBox>
+										<HBox alignItems="Center" height="2rem">
+											<Label text="Document Header Text" width="13rem"/>
+											<Input value="{/invDoc/header/docHeaderTxt}" class="jtcSmallMarginLeft" width="14rem" editable="{/view/fvoEditMode}"/>
+										</HBox>
+										<HBox alignItems="Center" height="2rem">
+											<Label text="Assignment" width="13rem"/>
+											<Input value="{/invDoc/header/assignment}" class="jtcSmallMarginLeft" width="14rem" editable="{/view/fvoEditMode}"/>
+										</HBox>
+										<HBox alignItems="Center" height="2rem" visible="{/view/docIsForeignCurrency}">
+											<Label text="GST Amount (SGD) $" width="13rem"/>
+											<Input value="{/invDoc/header/gstAmtSgdRx}" class="jtcSmallMarginLeft" width="14rem" textAlign="End" editable="{/view/fvoEditMode}"/>
+										</HBox>
+										<HBox alignItems="Center" height="2rem" visible="{/view/docIsForeignCurrency}">
+											<Label text="SGD equivalent (After GST) $" width="13rem"/>
+											<Input value="{/invDoc/header/actualPostGstRx}" class="jtcSmallMarginLeft" width="14rem" textAlign="End" editable="{/view/fvoEditMode}"/>
+										</HBox>
+										<HBox alignItems="Center" height="2rem" visible="{/view/docIsForeignCurrency}">
+											<Label text="SGD equivalent (Before GST) $" width="13rem"/>
+											<Input value="{/invDoc/header/actualPreGstRx}" class="jtcSmallMarginLeft" width="14rem" textAlign="End" editable="false"/>
+										</HBox>
+									</VBox>
+									<VBox width="auto">
+										<HBox alignItems="Center" height="2rem">
+											<Label text="FMAS Posted Date" width="10rem"/>
+											<Text text="{/ecc/gvFmasPostdt}" class="jtcSmallMarginLeft" width="10.9rem"/>
+										</HBox>
+										<HBox alignItems="Center" height="2rem">
+											<Label text="Payment Clearing Date" width="10rem"/>
+											<Text text="{/ecc/gvPayCleardt}" class="jtcSmallMarginLeft" width="10.9rem"/>
+										</HBox>
+										<HBox alignItems="Center" height="2rem">
+											<Label text="Permitted Payee ID" width="10rem"/>
+											<Select id="sel-permited-payee" enabled="{/invDoc/header/permitPayeeEditable}" width="10.9rem" forceSelection="false"
+												selectedKey="{/invDoc/header/permitPayee}" items="{/invDoc/permittedPayees}" showSecondaryValues="false" class="jtcSmallMarginLeft">
+												<core:ListItem key="{empfk}" text="{text}"/>
+											</Select>
+											<!--<m:Button text="{/view/textMultiplePayee}" visible="{= ${/invDoc/header/permitPayee} === '' }" press=".handleMultiplePayees"-->
+											<Button text="{/view/textMultiplePayee}" visible="{/invDoc/header/multiplePayeeButtonVisible}" press=".handleMultiplePayees"
+												class="jtcLargeMarginLeft" type="Ghost" icon="{/view/iconMultiplePayee}"/>
+										</HBox>
+										<HBox alignItems="Center" height="2rem">
+											<Label text="Permitted Payee Name" width="10rem"/>
+											<Text text="{/invDoc/header/permitPayeeRx}" class="jtcSmallMarginLeft" width="10.9rem"/>
+										</HBox>
+										<HBox alignItems="Center" height="2rem">
+											<Label text="Special GL Indicator" width="10rem"/>
+											<!--											<m:Input value="{local>SpecialGLIndicator}" class="jtcSmallMarginLeft" width="10.9rem"/>-->
+											<Select id="sel-sgli" enabled="{/view/fvoEditMode}" width="10.9rem" forceSelection="false" selectedKey="{/invDoc/header/specialGlInd}"
+												items="{/aux/specialGlIndicators}" showSecondaryValues="false" change="" class="jtcSmallMarginLeft">
+												<core:ListItem key="{shbkz}" text="{= ${shbkz} + ' - ' + ${ltext} }" additionalText="{ltext}"/>
+											</Select>
+										</HBox>
+										<HBox alignItems="Center" height="2rem">
+											<Label text="CAYE Indicator" width="10rem"/>
+											<Text text="{/invDoc/header/caye}" class="jtcSmallMarginLeft" width="10.9rem"/>
+										</HBox>
+										<HBox alignItems="Center" height="2rem" visible="{/invDoc/header/nricVisible}">
+											<Label text="NRIC Details" width="10rem"/>
+											<Text text="{/invDoc/header/nric}" class="jtcSmallMarginLeft" width="10.9rem"/>
+										</HBox>
+									</VBox>
+								</HBox>
+							</VBox>
+						</ux:blocks>
+					</ux:ObjectPageSubSection>
+				</ux:subSections>
+			</ux:ObjectPageSection>
+			<ux:ObjectPageSection title="Credit Notes" titleUppercase="false" class="jtcInvSectionTitle" visible="{/view/cnSectionVisible}">
+				<ux:subSections>
+					<ux:ObjectPageSubSection>
+						<ux:blocks>
+							<VBox>
+								<core:Fragment fragmentName="sg.gov.jtc.JTC-InvoiceApp.view.CreditNotes" type="XML"/>
+							</VBox>
+						</ux:blocks>
+					</ux:ObjectPageSubSection>
+				</ux:subSections>
+			</ux:ObjectPageSection>
+			<ux:ObjectPageSection title="Link Invoice No" titleUppercase="false" class="jtcInvSectionTitle" visible="{/view/lnkInvSectionVisible}">
+				<ux:subSections>
+					<ux:ObjectPageSubSection>
+						<ux:blocks>
+							<VBox>
+								<core:Fragment fragmentName="sg.gov.jtc.JTC-InvoiceApp.view.LinkInvoice" type="XML"/>
+							</VBox>
+						</ux:blocks>
+					</ux:ObjectPageSubSection>
+				</ux:subSections>
+			</ux:ObjectPageSection>
+			<ux:ObjectPageSection title="Procurement Information" titleUppercase="false" class="jtcInvSectionTitle" visible="{/view/FvoHideVisible}">
+				<ux:subSections>
+					<ux:ObjectPageSubSection>
+						<ux:blocks>
+							<VBox busy="{/view/procurementDetailsBusy}">
+								<HBox height="auto" justifyContent="Start" alignItems="Start" class="sapUiNoContentPadding">
+									<HBox width="80%">
+										<VBox alignItems="Start">
+											<Text text="Link Invoice To:" class="sapUiNoMargin"/>
+											<RadioButtonGroup columns="3" enabled="{/view/roEditMode}" class="sapUiNoMarginBegin" id="rbg-linkto"
+												selectedIndex="{ path: '/view/linkEntry/index', mode: 'OneWay' }">
+												<buttons>
+													<RadioButton id="rb0" text="POWO" select=".handleSelectLinkToRadioButton(${$parameters>/selected}, 'POWO')" class="jtcLeftMostRB" visible="{/view/powoEditMode}"/>
+													<RadioButton id="rb1" text="AOR" select=".handleSelectLinkToRadioButton(${$parameters>/selected}, 'AOR')"/>
+													<RadioButton id="rb2" text="Others" select=".handleSelectLinkToRadioButton(${$parameters>/selected}, 'NA')"/>
+												</buttons>
+											</RadioButtonGroup>
+										</VBox>
+										<VBox alignItems="Start" fitContainer="false" width="9rem" height="auto" justifyContent="Start" renderType="Div" displayInline="false"
+											class="jtcSmallMarginLeft">
+											<Text text="Company Code:" width="auto" textAlign="Begin" textDirection="Inherit" class="sapUiNoMargin"
+												visible="{= ${/invDoc/header/linkInvoice} !== 'POWO' }"/>
+											<HBox width="9rem" class="sapUiNoMarginBegin" visible="{= ${/invDoc/header/linkInvoice} !== 'POWO' }">
+												<Select id="selCompanyCode" width="9rem" enabled="{= ${/view/roEditMode} === true &amp;&amp; ${/view/disablecompcode} === true}"
+													forceSelection="false" selectedKey="{/invDoc/header/compCode}" items="{CompanyCode>/}" showSecondaryValues="true"
+													change=".handlechangecompCode">
+													<core:ListItem key="{CompanyCode>key}" text="{CompanyCode>key}" additionalText="{CompanyCode>text}"/>
+												</Select>
+											</HBox>
+										</VBox>
+										<VBox class="jtcSmallMarginLeft" visible="{/view/expenseTypeVisible}" width="14.5rem">
+											<Label text="Expense Type:"/>
+											<Select width="14.5rem" enabled="{/view/roEditMode}" forceSelection="false" selectedKey="{/invDoc/header/expenseTypeRx}"
+												items="{/aux/expTypes}" showSecondaryValues="true" change=".handleChangeExpenseType" id="sel-expense-type">
+												<core:ListItem key="{key}" text="{expenseType}"/>
+											</Select>
+										</VBox>
+										<VBox class="jtcSmallMarginLeft" visible="{/view/expenseTypeVisible}" width="14.5rem">
+											<Label text="Sub-Expense Type:"/>
+											<Select width="14.5rem" enabled="{/view/roEditMode}" forceSelection="false" selectedKey="{/invDoc/header/subexpenseTypeRx}"
+												items="{/aux/subexpTypes}" showSecondaryValues="true" change=".handleChangeSubexpenseType" id="sel-subexpense-type">
+												<core:ListItem key="{key}" text="{subexpenseType}"/>
+											</Select>
+										</VBox>
+									</HBox>
+									<HBox width="19.8%" justifyContent="End">
+										<VBox visible="true">
+											<Label text=""/>
+											<Button text="{/view/textTrainingInfo}" type="Ghost" press=".handleTrainingPress"/>
+										</VBox>
+									</HBox>
+								</HBox>
+								<VBox id="linkingPanel" class="sapUiNoContentPadding">
+									<core:Fragment fragmentName="sg.gov.jtc.JTC-InvoiceApp.view.POWOSelection" type="XML" visible="{/view/powoEditMode}"/>
+									<core:Fragment fragmentName="sg.gov.jtc.JTC-InvoiceApp.view.AORSelection" type="XML"/>
+									<core:Fragment fragmentName="sg.gov.jtc.JTC-InvoiceApp.view.NASelection" type="XML"/>
+								</VBox>
+								<HBox></HBox>
+							</VBox>
+						</ux:blocks>
+					</ux:ObjectPageSubSection>
+				</ux:subSections>
+			</ux:ObjectPageSection>
+			<ux:ObjectPageSection title="Related Contract Information" titleUppercase="false" class="jtcInvSectionTitle"
+				visible="{/view/relatedContracts/visible}">
+				<ux:subSections>
+					<ux:ObjectPageSubSection>
+						<ux:blocks>
+							<VBox>
+								<Table growing="false" items="{/invDoc/assignees}" id="table-assignee" mode="None" visible="{/view/relatedContracts/assigneeVisible}">
+									<columns>
+										<Column width="6rem">
+											<header>
+												<Label text="Contract No."/>
+											</header>
+										</Column>
+										<Column width="9rem">
+											<header>
+												<Label text="Assignee ID"/>
+											</header>
+										</Column>
+										<Column width="">
+											<header>
+												<Label text="Assignee Name"/>
+											</header>
+										</Column>
+										<Column width="" hAlign="End">
+											<header>
+												<Label text="Amount Payable to Assignee (excl. GST) $"/>
+											</header>
+										</Column>
+										<Column width="13rem">
+											<header>
+												<Label text="GST Payable to Original Vendor"/>
+											</header>
+										</Column>
+									</columns>
+									<items>
+										<ColumnListItem>
+											<cells>
+												<ObjectIdentifier text="{contractno}"/>
+												<ObjectIdentifier text="{assigneeId}"/>
+												<ObjectIdentifier text="{assigneeName}"/>
+												<Text text="{assigneeAmtPayRx}"/>
+												<ObjectIdentifier text="{assigneeGstPay}"/>
+											</cells>
+										</ColumnListItem>
+									</items>
+								</Table>
+								<Table growing="false" items="{/invDoc/judgements}" id="table-judgement" mode="None" class="sapUiMediumMarginTop"
+									visible="{/view/relatedContracts/judgementVisible}">
+									<columns>
+										<Column width="6rem">
+											<header>
+												<Label text="Contract No."/>
+											</header>
+										</Column>
+										<Column width="9rem">
+											<header>
+												<Label text="Judgement Creditor ID"/>
+											</header>
+										</Column>
+										<Column width="">
+											<header>
+												<Label text="Judgement Creditor Name"/>
+											</header>
+										</Column>
+										<Column width="" hAlign="End">
+											<header>
+												<Label text="Max. Amount Payable to Judgement Creditor $"/>
+											</header>
+										</Column>
+										<Column width="13rem">
+											<header>
+												<Label text="Effective Date"/>
+											</header>
+										</Column>
+									</columns>
+									<items>
+										<ColumnListItem>
+											<cells>
+												<ObjectIdentifier text="{contractno}"/>
+												<ObjectIdentifier text="{judgementId}"/>
+												<ObjectIdentifier text="{judgementName}"/>
+												<Text text="{judgementAmtPayRx}"/>
+												<ObjectIdentifier text="{effectivedatRx}"/>
+											</cells>
+										</ColumnListItem>
+									</items>
+								</Table>
+							</VBox>
+						</ux:blocks>
+					</ux:ObjectPageSubSection>
+				</ux:subSections>
+			</ux:ObjectPageSection>
+			<ux:ObjectPageSection title="Attachments" titleUppercase="false" class="jtcInvSectionTitle">
+				<ux:subSections>
+					<ux:ObjectPageSubSection busy="{/view/attachmentSectionBusy}">
+						<ux:blocks>
+							<VBox class="">
+								<core:Fragment fragmentName="sg.gov.jtc.JTC-InvoiceApp.view.Attachment" type="XML"/>
+							</VBox>
+						</ux:blocks>
+					</ux:ObjectPageSubSection>
+				</ux:subSections>
+			</ux:ObjectPageSection>
+			<ux:ObjectPageSection title="Approval Information" titleUppercase="false" class="jtcInvSectionTitle"
+				visible="{= ${/view/roEditMode} === true &amp;&amp; ${/view/FvoAppHideVisible} === true}">
+				<ux:subSections>
+					<ux:ObjectPageSubSection>
+						<ux:blocks>
+							<VBox>
+								<HBox>
+									<VBox>
+										<!--CR323-->
+										<Label text="Verifying Officer" width="auto"
+											visible="{/view/VOReq}"
+											required="{/view/VOReq}"
+										/>
+										<!--CR323-->
+										<ComboBox id="selVerifyingOfficer" forceSelection="false" showSecondaryValues="false" selectedKey="{/invDoc/header/verifyOfcr}"
+											items="{/aux/verifyingOfficers}" busy="{/view/voListIsUpdating}" change="handleChangeVerifyingOfficer" width="15.5rem"
+											visible="{/view/VOReq}"
+											required="{/view/VOReq}"
+											>
+											<core:Item key="{VOUserID}" text="{VOFullName}"/>
+										</ComboBox>
+									</VBox>
+									<VBox class="sapUiLargeMarginBegin">
+										<!--CR323 required="{/view/approversEditable}"-->
+										<Label text="Approving Officer" width="auto" 
+										visible="{/view/AAReq}"
+										required="{/view/AAReq}"
+										/>
+										<!--CR323-->
+										<ComboBox id="selApprovingAuthorities" forceSelection="false" showSecondaryValues="false" selectedKey="{/invDoc/header/approveAuth}"
+											items="{/aux/approvingAuthorities}" busy="{/view/aaListIsUpdating}" change="handleChangeApprovingAuthority" width="15.5rem"
+											visible="{/view/AAReq}"
+											required="{/view/AAReq}"
+											>
+											<!--<core:Item key="{delegate_id}" text="{delegate_name}"/>-->
+											<core:Item key="{AAUserID}" text="{AAFullName}"/>
+										</ComboBox>
+									</VBox>
+									<VBox class="sapUiLargeMarginBegin" width="36rem">
+										<Label text="Remarks" width="auto"/>
+										<TextArea id="ta-remarks" value="{/invDoc/remarks}" rows="4" editable="{/view/roEditMode}" class="jtcRemarks" width="100%"/>
+									</VBox>
+								</HBox>
+							</VBox>
+						</ux:blocks>
+					</ux:ObjectPageSubSection>
+				</ux:subSections>
+			</ux:ObjectPageSection>
+			<!--CR323 visible="{= ${/view/roEditMode} === true &amp;&amp; ${/view/FvoAppHideVisible} === true}"-->
+			<ux:ObjectPageSection title="" titleUppercase="false" class="jtcInvSectionTitle" 
+				visible="{= ${/view/InsToFinHideVisibleSection} === true }" >
+				<ux:subSections>
+					<ux:ObjectPageSubSection>
+						<ux:blocks>
+							<VBox>
+								<HBox>
+									<VBox>
+										<Label text="Instruction to Finance:" width="auto" 
+											visible="{/view/insFinVisible}"
+											/>
+										<!--[FIORI]PROMPT:ITS-64247-Inv apps Inst to fin wid increase old width="15.5rem" -->		
+										<ComboBox id="insToFinCreate" enabled="{/view/approversEditable}" forceSelection="false" showSecondaryValues="false"
+											selectedKey="{/invDoc/header/instFin}" items="{/aux/insToFinance}" busy="{/view/voListIsUpdating}"
+											selectionChange="handleChangeInsToFin" width="43rem"
+											visible="{/view/insFinVisible}"
+											>
+											<core:Item key="{instFin}" text="{instFinText}"/>
+										</ComboBox>
+									</VBox>
+									<VBox class="sapUiLargeMarginBegin" width="36rem">
+										<Label visible="{/view/insFinVisibleRemark}" text="Instruction to Finance Remarks:" width="auto"/>
+										<TextArea visible="{/view/insFinVisibleRemark}" id="ta-remarks-create" value="{/invDoc/header/instFinRemark}" rows="4" cols="49" editable="{/view/roEditMode}" class="jtcRemarks" maxLength="255" showExceededText="true" wrapping="None" width="100%" valueStateText="Invalid entry"/>
+									</VBox>
+								</HBox>
+							</VBox>
+						</ux:blocks>
+					</ux:ObjectPageSubSection>
+				</ux:subSections>
+			</ux:ObjectPageSection>
+			<ux:ObjectPageSection title="Other Information" titleUppercase="false" class="jtcInvSectionTitle" visible="{/view/systemMessagesVisible}">
+				<ux:subSections>
+					<ux:ObjectPageSubSection>
+						<ux:blocks>
+							<List items="{/invDoc/systemMessages}">
+								<items>
+									<!--ITS-48390  | Wrapping property is added forsystem message title ui v1.67.0 reverted back on 31.05.2021-->
+									<StandardListItem title="{description}" icon="{icon}" iconDensityAware="false" wrapping="true"/>
+									<!--<StandardListItem title="{description2}" description="{description3}" icon="{icon}" iconDensityAware="false" wrapping="true"/>-->
+								</items>
+							</List>
+						</ux:blocks>
+					</ux:ObjectPageSubSection>
+				</ux:subSections>
+			</ux:ObjectPageSection>
+		</ux:sections>
+		<ux:footer>
+			<OverflowToolbar id="proc-foot-buttons" class="jtcInvFooterToolbar">
+				<Button id="btnMessages" icon="sap-icon://alert" text="{=${message>/}.length}" visible="{=${message>/}.length > 0}" type="Emphasized"
+					press="onMessagePopoverPress"></Button>
+				<ToolbarSpacer id="proc-foot-spacer"/>
+				<Button id="btnSave" text="Save" iconFirst="true" width="8rem" enabled="true" iconDensityAware="false" class="jtcInvGhostButton"
+					type="Ghost" press=".handleSaveInvoice('SAVE')"/>
+				<Button id="btnSubmit" text="{/view/txtSubmit}" iconFirst="true" width="8rem" enabled="true" iconDensityAware="false"
+					class="jtcInvGhostButton" type="Ghost" press=".handleContWarn('SUBMIT')" visible="{/view/submitButtonVisible}"/>
+				<Button id="btnReroute" text="Re-Route" iconFirst="true" width="8rem" enabled="true" iconDensityAware="false" class="jtcInvGhostButton"
+					type="Ghost" press=".handleRerouteInvoice" visible="{/view/rerouteButtonVisible}"/>
+				<Button id="btnCancel" text="Cancel" width="8rem" press=".handleCancelInvoice" type="Ghost" class="jtcInvGhostButton"/>
+				<Button id="btnRequestCancel" text="Request for Cancellation" width="11rem" press=".handleRequestCancel" type="Ghost"
+					class="jtcInvGhostButton" visible="{/view/reqcancelButtonVisible}"/>
+				<Button id="btnPark" text="Park" width="8rem" press=".handleContWarn('PARK')" type="Ghost" class="jtcInvGhostButton"/>
+				<Button id="btnDelete" text="Delete" width="8rem" press=".handleDeleteInvoice('PARK')" type="Ghost" class="jtcInvGhostButton"/>
+				<Button id="btnExit" text="Exit" iconFirst="true" width="8rem" enabled="true" iconDensityAware="false" class="jtcInvGhostButton"
+					type="Ghost" press="handleExit"/>
+			</OverflowToolbar>
+		</ux:footer>
+	</ux:ObjectPageLayout>
+</mvc:View>

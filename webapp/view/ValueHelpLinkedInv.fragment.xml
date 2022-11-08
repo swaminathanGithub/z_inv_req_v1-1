@@ -1,0 +1,39 @@
+<core:FragmentDefinition
+        xmlns="sap.m"
+        xmlns:core="sap.ui.core">
+    <TableSelectDialog
+            noDataText="No Linked Invoice(s) found"
+            title="Select Linked Invoice(s)"
+            search=".handleSearchLinkedInv"
+        confirm=".handleCloseLinkedInvVH"
+            cancel=".handleCloseLinkedInvVH"
+            multiSelect="false" growing="true"
+            contentWidth="60rem"
+            items="{linkedInvSearch>/linkedInvFiltered}">
+        <columns>
+            <Column width="auto">
+                <Label text="Invoice No."/>
+            </Column>
+            <Column width="auto">
+                <Label text="Requestor"/>
+            </Column>            
+            <Column width="auto">
+                <Label text="Status"/>
+            </Column>
+            <Column width="auto">
+                <Label text="Amount(Before GST)$"/>
+            </Column>                                    
+            
+        </columns>    	
+        <ColumnListItem>
+            <cells>
+                <Text text="{linkedInvSearch>InvoiceReference}"/>
+                <Text text="{linkedInvSearch>RequestorName}"/>
+                <Text text="{linkedInvSearch>StatusText}"/>
+                <Text text="{ parts:[{path:'linkedInvSearch>AmountAfterGst'},{path:'linkedInvSearch>Currency'}], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"/>
+                <!--InvoiceID,InvoiceReference,InvoiceReferenceDate,Description,Status," + "RequestorID,AmountBeforeGst,GstAmount,AmountAfterGst-->
+                <!--"$select": "InvoiceID,InvoiceReference,InvoiceReferenceDateFormatted,VendorNameInterface,Description,RequestorID,RequestorName,StatusText,AmountBeforeGst,AmountAfterGst,InvoiceApprovingOfficer,ActionRequiredBy,PurchasingGroup,Currency"-->
+            </cells>
+        </ColumnListItem>
+    </TableSelectDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,55 @@
+<core:FragmentDefinition xmlns="sap.m" 
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.ui.layout.form">
+	<Popover showHeader="false" class="sapUiContentPadding jtcInvPopOverNADetails" placement="Left">
+		
+		<VBox>
+			<!--swami 24.08.2010 UTI Batch-->
+			<ObjectAttribute title="Batch ID" text="{/invDoc/header/batchId}" visible="{= ${/invDoc/header/batchId} !== '' }"/>
+			<ObjectAttribute title="Related Invoice No." text="{/invDoc/header/relatedInv}" visible="{= ${/invDoc/header/relatedInv} !== '' }" tooltip="From Vedors@Gov"/>
+			<!--<ObjectAttribute title="Linked Invoice No." text="{/invDoc/header/linkInvoiceId}" visible="{= ${/invDoc/header/linkInvoiceId} !== '' }" tooltip="For Payment/Offset"/>-->
+			<ObjectAttribute title="Linked Invoice No." text="{/invDoc/header/invoiceReference}" visible="{= ${/invDoc/header/linkInvoiceId} !== '' }" tooltip="For Payment/Offset"/>			
+			<ObjectAttribute title="Downloaded on" text="{/invDoc/header/downloadDateRx}" visible="{/view/BCIvisible}"/>
+<!--//  { I-MOD006 Start of changes CHOUDHURIB -->
+            <ObjectAttribute title="Payment Request No" text="{/invDoc/header/payreqNum}" visible="{/view/basicDataPAYR}"/>
+            <ObjectAttribute title="Type" text="{/invDoc/header/invTypeRx}" visible="{/view/basicDataPAYR}"/>
+            <ObjectAttribute title="Payment Due Date" text="{/invDoc/header/dueDateRx}" visible="{/view/dueDatedisplay}"/>
+<!--// End of Changes CHOUDHURIB I-MOD006 }-->
+			<ObjectAttribute title="Credit Term" text="{/invDoc/header/creditTerm}" visible="{/view/creditTermdisplay}"/>
+			<!--Swami 08.11.2020 no restriction for all types of invoices cr 306 - Rick -->
+			<!--<ObjectAttribute title="Credit Term" text="{/invDoc/header/creditTerm}"/>-->
+			
+			<ObjectAttribute title="Vendor ID" text="{/invDoc/header/vendorIdRx}"/>
+			<ObjectAttribute title="UEN" text="{/invDoc/header/vendorUen}"/>
+			<ObjectAttribute title="Address" text="{/invDoc/header/vendAddress}" visible="{/view/BCIvisible}"/>
+			<ObjectAttribute title="GST Reg No" text="{/invDoc/header/vendGstNo}" visible="{/view/disableDataPAYR}"/>
+			<ObjectAttribute title="Email" text="{/invDoc/header/vendEmaill}" visible="{/view/BCIvisible}"/>
+			<ObjectAttribute title="Phone" text="{/invDoc/header/vendPhone}" visible="{/view/BCIvisible}"/>
+			<ObjectAttribute title="Fax" text="{/invDoc/header/vendFax}" visible="{/view/BCIvisible}"/>
+			<ObjectAttribute title="Factoring Company ID" text="{/invDoc/header/factorCompId}" visible="{= ${/invDoc/header/factorCompId} !== '' }"/>
+			<ObjectAttribute title="Factoring Company Name" text="{/invDoc/header/factorCompNm}" visible="{= ${/invDoc/header/factorCompId} !== '' }"/>
+			<ObjectAttribute title="AGD PO" text="{/invDoc/header/agdPoNo}" visible="true"/>
+
+			<!--BOI swami 5/6/2020 as requested by user Vivien-->
+			<ObjectAttribute title="FMAS Document No" text="{/invDoc/header/fmasDocnum}" visible="{= ${/invDoc/header/fmasDocnum} !== '' }"/>
+			<ObjectAttribute title="FMAS Posted Date" text="{/ecc/gvFmasPostdt}" visible="{= ${/ecc/gvFmasPostdt} !== '' }"/>											
+			<ObjectAttribute title="Payment Document No" text="{/ecc/GV_PAY_DOCNUM}" visible="{= ${/ecc/GV_PAY_DOCNUM} !== '' }"/>
+			<!--EOI swami 5/6/2020 as requested by user Vivien-->
+			<ObjectAttribute title="Payment Clearing Date" text="{/ecc/gvPayCleardt}" visible="{= ${/ecc/gvPayCleardt} !== '' }"/>
+			<ObjectAttribute title="Permitted Payee ID" text="{/invDoc/header/permitPayeeRxId}" visible="{/view/moreInfoPermittedPayeeVisible}"/>
+			<ObjectAttribute title="Permitted Payee Name" text="{/invDoc/header/permitPayeeRx}" visible="{/view/moreInfoPermittedPayeeVisible}"/>
+
+			<List headerText="Multiple Payees" items="{/invDoc/multiplePayees}" visible="{/view/moreInfoMultiplePayeeVisible}"
+				class="sapUiNoContentPadding">
+				<items>
+					<ObjectListItem title="{name1}" class="jtcInvListItem">
+						<attributes>
+							<ObjectAttribute title="Payee ID" text="{lifnrRx}"/>
+							<ObjectAttribute title="Payee Amount" text="{postGstAmtRx}"/>
+						</attributes>
+					</ObjectListItem>
+				</items>
+			</List>
+		</VBox>
+	</Popover>
+</core:FragmentDefinition>

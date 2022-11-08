@@ -1,0 +1,38 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" height="2.3rem" width="5rem">
+	<!--ResultTableBusy typo fixed by swami on 10.08.2020-->
+	<!--cancel="._handleCancel" ITS-62536-->
+	<TableSelectDialog items="{psearch>/SearchCoveringOfficer}" busy="{psearch>/ResultsTableBusy}" search="._handleSearch"
+		liveChange="._handleSearch" cancel="._handleCancel" confirm="._handleClose" title="{/view/coveringOfficerTitle}"
+		noDataText="No Covering Officer found" growingThreshold="10" growing="true" growingScrollToLoad="false">
+		<columns>
+			<Column width="15.5rem">
+				<header>
+					<Label text="Covering Officer Id."/>
+				</header>
+			</Column>
+			<Column width="20rem">
+				<header>
+					<Label text="Covering Officer Name"/>
+				</header>
+			</Column>
+			<Column width="6rem">
+				<header>
+					<Label text="Covering From"/>
+				</header>
+			</Column>
+			<Column width="6rem">
+				<header>
+					<Label text="Covering To"/>
+				</header>
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem>
+				<Text text="{psearch>covOffId}"/>
+				<Text text="{psearch>covOffName}"/>
+				<Text text="{psearch>covFromRx}" />
+				<Text text="{psearch>covToRx}"/>
+			</ColumnListItem>
+		</items>
+	</TableSelectDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,37 @@
+{
+  "name": "ui5-jtc-invoice",
+  "version": "1.0.0",
+  "description": "Invoice application",
+  "main": "index.js",
+  "scripts": {
+    "start": "ui5 serve",
+    "build": "ui5 build",
+    "deploy": "nwabap upload"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amyeNguyen/z_inv_req_v1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/amyeNguyen/z_inv_req_v1/issues"
+  },
+  "homepage": "https://github.com/amyeNguyen/z_inv_req_v1#readme",
+  "devDependencies": {
+    "@prettier/plugin-xml": "^1.1.0",
+    "@ui5/cli": "^2.14.9",
+    "nwabap-ui5uploader": "^1.2.0",
+    "prettier": "2.4.1",
+    "ui5-fiori-sandbox": "^2.3.5",
+    "ui5-middleware-livereload": "^0.5.8",
+    "ui5-middleware-simpleproxy": "^0.7.5"
+  },
+  "ui5": {
+    "dependencies": [
+      "ui5-middleware-simpleproxy",
+      "ui5-middleware-livereload"
+    ]
+  }
+}

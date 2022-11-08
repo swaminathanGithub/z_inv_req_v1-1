@@ -1,0 +1,7 @@
+node_modules
+package-lock.json
+dist
+.env1
+.nwabaprc1
+.vscode
+webapp/jtc_belize_v3

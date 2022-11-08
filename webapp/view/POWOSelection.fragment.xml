@@ -1,0 +1,272 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:x="sap.f">
+	<VBox class="sapUiSmallMarginTop" visible="{/view/linkEntry/poVisible}">
+		<VBox visible="{/view/roEditMode}">
+			<!--            <Toolbar>-->
+			<!--                <Label text="POWO Number:" labelFor="in-powo-no" width="6.5rem"/>-->
+			<!--                <Input placeholder="Enter POWO no." id="in-powo-no" width="8rem"/>-->
+			<!--                <Button text="Add POWO"/>-->
+			<!--                <ToolbarSpacer/>-->
+			<!--            </Toolbar>-->
+			<Table items="{/invDoc/linkPo/po}" mode="{/view/roTableMode}" id="table-po" delete=".handleRemovePowo" busy="{/view/procurementDetailsBusy}">
+				<headerToolbar>
+					<Toolbar class="sapUiNoMarginTop" height="2em">
+						<ToolbarSpacer width=""/>
+						<Button text="+ Add" press=".handleAddPowo" type="Emphasized" width="auto" enabled="true" visible="{/view/roEditMode}" tooltip="Add POWO"
+							class="jtcInvAddLineButton"/>
+					</Toolbar>
+				</headerToolbar>
+				<columns>
+					<Column width="5.5rem">
+						<header>
+							<Label text="POWO"/>
+						</header>
+					</Column>
+					<Column width="3rem">
+						<header>
+							<Label text="Item"/>
+						</header>
+					</Column>
+					<Column width="16rem">
+						<header>
+							<Label text="PO Text"/>
+						</header>
+					</Column>
+					<Column width="5rem" hAlign="End">
+						<header>
+							<Label text="Quantity"/>
+						</header>
+					</Column>
+					<Column hAlign="End" width="7.6rem">
+						<header>
+							<Label text="Amount ($)"/>
+						</header>
+					</Column>
+					<Column width="12rem">
+						<header>
+							<Label text="Tax Code"/>
+						</header>
+					</Column>
+					<Column width="7rem">
+						<header>
+							<Label text="Contract No."/>
+						</header>
+					</Column>
+					<Column width="7rem">
+						<header>
+							<Label text="AOR No./PRE No."/>
+						</header>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<!--                        <Text text="{ebeln}"/>-->
+						<Link text="{ebeln}" press=".handleOpenDocument('PO/WO', ${ebeln})" class="jtcInvMasterLink"/>
+						<Text text="{ebelpRx}"/>
+						<Text text="{txz01}"/>
+						<Text text="{mengeRx}"/>
+						<Text text="{netwrRx}"/>
+						<Text text="{descr}" tooltip="{descr}" wrapping="false"/>
+						<Text text="{konnr}"/>
+						<!--                        <Text text="{banfn}"/>-->
+						<Link text="{banfn}" press=".handleOpenDocument('AOR', ${banfn})" class="jtcInvMasterLink"/>
+					</ColumnListItem>
+				</items>
+			</Table>
+			<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+				visible="{= ${/view/defaultextagency} === true &amp;&amp; ${/invDoc/header/invCategory} === 'PAYR' }" displayInline="false">
+				<items>
+					<Label text="External Agency's Invoice/ Credit Note Reference No." class="sapUiSmallMarginTop sapUiSmallMarginBottom" width="350px"
+						textAlign="Begin" textDirection="Inherit" visible="true"/>
+					<Input type="text" enabled="true" visible="true" maxLength='50' width="400px" valueStateText="Invalid entry"
+						class="sapUiTinyMarginTop sapUiSmallMarginBottom" value="{/invDoc/header/extAgcRefno}" change=""/>
+				</items>
+				<layoutData/>
+			</HBox>
+			<Table mode="None" class="sapUiSmallMarginTop" items="{/invDoc/linkPo/gr}" id="table-gr" width="43.65rem" rememberSelections="false"
+				busy="{/view/procurementDetailsBusy}">
+				<headerToolbar>
+					<Toolbar class="jtcNoPaddingLeft">
+						<Title text="Goods Receipt/Service Entry" class="jtcInvDefaultFontSize"/>
+						<ToolbarSpacer/>
+					</Toolbar>
+				</headerToolbar>
+				<columns>
+					<Column width="5.5rem">
+						<header>
+							<Label text="POWO"/>
+						</header>
+						<!--//  { I-MOD006 Start of changes CHOUDHURIB -->
+						<footer>
+							<VBox>
+								<Text text="Amount ($)" width="auto" wrapping="false" textAlign="Begin" textDirection="Inherit"
+									visible="{= ${/invDoc/header/invType} === 'PI' }"/>
+								<Text text="GST ($)" wrapping="false" width="auto" textAlign="Begin" textDirection="Inherit"
+									visible="{= ${/invDoc/header/invType} === 'PI' }" class="sapUiSmallMarginTop"/>
+								<Text text="Amount (After GST $)" wrapping="false" width="auto" textAlign="Begin" textDirection="Inherit"
+									visible="{= ${/invDoc/header/invType} === 'PI' }" class="sapUiSmallMarginTop"/>
+								<Text text="SGD equivalent (For Approval) $" wrapping="false" width="auto" textAlign="Begin" textDirection="Inherit"
+									visible="{= ${/invDoc/header/invType} === 'PI' &amp;&amp; ${/invDoc/header/currency} !== 'SGD' }" class="sapUiSmallMarginTop"/>
+							</VBox>
+						</footer>
+						<!--// End of Changes CHOUDHURIB I-MOD006 }-->
+					</Column>
+					<Column width="3rem">
+						<header>
+							<Label text="Item"/>
+						</header>
+					</Column>
+					<Column width="16rem">
+						<header>
+							<Label text="GRSE"/>
+						</header>
+					</Column>
+					<Column width="5rem" hAlign="End">
+						<header>
+							<Label text="Quantity"/>
+						</header>
+					</Column>
+					<Column width="7.6rem" hAlign="End">
+						<header>
+							<Label text="Amount ($)"/>
+						</header>
+						<!--//  { I-MOD006 Start of changes CHOUDHURIB -->
+						<footer>
+							<VBox visible="{= ${/invDoc/header/invType} === 'PI' }">
+								<HBox justifyContent="End">
+									<Text id="TotalPOWO" class="sapUiTinyMarginTop"
+										text="{ parts: [{path: '/invDoc/header/preGstAmt'}, {path: '/invDoc/header/currency'}], type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }"
+										visible="{true}"/>
+								</HBox>
+								<HBox justifyContent="End">
+									<Text id="ValueGSTPOWO" class="sapUiSmallMarginTop"
+										text="{ parts: [{path: '/invDoc/header/gstAmt'}, {path: '/invDoc/header/currency'}], type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }"
+										visible="{true}"/>
+								</HBox>
+								<HBox justifyContent="End">
+									<Text id="ValuePostGSTPOWO" class="sapUiSmallMarginTop"
+										text="{ parts: [{path: '/invDoc/header/postGstAmt'}, {path: '/invDoc/header/currency'}], type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }"
+										visible="{true}"/>
+								</HBox>
+								<HBox justifyContent="End" visible="{= ${/invDoc/header/currency} !== 'SGD' }">
+									<Text id="ValueSgdEquivPOWO" class="sapUiSmallMarginTop"
+										text="{ parts: [{path: '/invDoc/header/sgdEquiv'}, {path: '/invDoc/header/currency'}], type: 'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }"
+										visible="{true}"/>
+								</HBox>
+							</VBox>
+						</footer>
+						<!--// End of Changes CHOUDHURIB I-MOD006 }-->
+					</Column>
+					<Column width="2rem" styleClass="jtcInvTableSelectColumn">
+						<header>
+							<CheckBox selected="{ path: '/invDoc/linkPo/grAllSelected', mode: 'OneWay' }" select=".handleGrCheckboxSelectAll"/>
+						</header>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem selected="{= ${selcl} === 'X' }">
+						<!--                        <Text text="{ebeln}"/>-->
+						<Link text="{ebeln}" press=".handleOpenDocument('PO/WO', ${ebeln})" class="jtcInvMasterLink"/>
+						<Text text="{ebelpRx}"/>
+						<!--                        <Text text="{mblnr}"/>-->
+						<Link text="{mblnr}" press=".handleOpenDocument('GR/SE', ${mblnr})" class="jtcInvMasterLink"/>
+						<Text text="{erfmgRx}"/>
+						<Text text="{dmbtrRx}"/>
+						<CheckBox selected="{= ${selcl} === 'X' }" select=".handleGrCheckbox"/>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</VBox>
+		<VBox visible="{/view/roDisplayMode}">
+			<Table items="{/invDoc/linkPo/summary}" id="table-po-link">
+				<headerToolbar></headerToolbar>
+				<columns>
+					<Column width="6rem">
+						<header>
+							<Label text="POWO"/>
+						</header>
+					</Column>
+					<Column width="2rem">
+						<header>
+							<Label text="Item"/>
+						</header>
+					</Column>
+					<Column width="auto">
+						<header>
+							<Label text="PO Text"/>
+						</header>
+					</Column>
+					<Column width="6rem">
+						<header>
+							<Label text="GRSE"/>
+						</header>
+					</Column>
+					<Column width="6rem" hAlign="End">
+						<header>
+							<Label text="Quantity"/>
+						</header>
+					</Column>
+					<Column width="7.6rem" hAlign="End">
+						<header>
+							<Label text="Amount ($)"/>
+						</header>
+					</Column>
+					<Column width="4rem">
+						<header>
+							<Label text="Tax Code"/>
+						</header>
+					</Column>
+					<Column width="6rem">
+						<header>
+							<Label text="Contract No."/>
+						</header>
+					</Column>
+					<Column width="7rem">
+						<header>
+							<Label text="AOR No./PRE No."/>
+						</header>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<!--                        <Text text="{ebeln}"/>-->
+						<Link text="{ebeln}" press=".handleOpenDocument('PO/WO', ${ebeln})" class="jtcInvMasterLink"/>
+						<Text text="{ebelpRx}"/>
+						<Text text="{txz01}"/>
+						<!--                        <Text text="{mblnr}"/>-->
+						<Link text="{mblnr}" press=".handleOpenDocument('GR/SE', ${mblnr})" class="jtcInvMasterLink"/>
+						<Text text="{erfmgRx}"/>
+						<Text text="{dmbtrRx}"/>
+						<!--//  { I-MOD006 Start of changes CHOUDHURIB 	-->
+						<!--<Text text="{mwskz}"/>-->
+						<Text text="{descr}" tooltip="{descr}" wrapping="false"/>
+						<!--// End of Changes CHOUDHURIB I-MOD006 }-->
+						<Text text="{konnr}"/>
+						<!--                        <Text text="{banfn}"/>-->
+						<Link text="{banfn}" press=".handleOpenDocument('AOR', ${banfn})" class="jtcInvMasterLink"/>
+					</ColumnListItem>
+				</items>
+			</Table>
+		<!--//  { I-MOD006 Start of changes CHOUDHURIB 	-->
+		<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
+			visible="{= ${/view/defaultextagency} === true &amp;&amp; ${/invDoc/header/invCategory} === 'PAYR' }" displayInline="false">
+			<items>
+				<Label text="External Agency's Invoice/ Credit Note Reference No." class="sapUiSmallMarginTop sapUiSmallMarginBottom" width="350px"
+					textAlign="Begin" textDirection="Inherit" visible="true"/>
+				<Input type="text" enabled="false" visible="true" maxLength='50' width="400px" valueStateText="Invalid entry"
+					class="sapUiTinyMarginTop sapUiSmallMarginBottom" value="{/invDoc/header/extAgcRefno}" change=""/>
+			</items>
+			<layoutData/>
+		</HBox>
+		<!--// End of Changes CHOUDHURIB I-MOD006 }-->
+		</VBox>
+		<HBox class="sapUiSmallMarginTop">
+			<!--<Label design='Bold' class='lbl' text="{= 'Reason PO/WO raised after Invoice is issued' + ' : ' + ${/invDoc/header/poReason} }" visible="{= ${/invDoc/header/poReason} !== '' }"  />-->
+			<VBox class="sapUiSmallMarginTop sapUiSmallMarginEnd">
+				<Label design='Bold' text="Reason PO/WO raised after Invoice is issued" visible="{= ${/invDoc/header/poReason} !== '' }"/>
+			</VBox>
+			<VBox class="sapUiSmallMarginTop">
+				<Label text="{/invDoc/header/poReason}" visible="{= ${/invDoc/header/poReason} !== '' }"/>
+			</VBox>
+		</HBox>
+	</VBox>
+</core:FragmentDefinition>
