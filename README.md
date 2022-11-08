@@ -6,8 +6,13 @@
 1. run `npm install`
 2. update username / password in `.env` file
 3. update conn_user, conn_password and abap_transport in `.nwabaprc` file
-4. run `npm start` when running local testing
-5. run `npm build` then `npm deploy` to build and deploy to server
+4. running dev local:
+4.1. run `npm start` when running dev local with global theme
+4.2. run `npm startdev` when running dev local without global theme
+5. deploy code
+5.1. update TR number in `.nwabaprc` file
+5.2. run `npm build`
+5.3. run `npm deploy` 
 ```
 
 ## History changes

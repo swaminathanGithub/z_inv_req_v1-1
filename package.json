@@ -4,7 +4,8 @@
   "description": "Invoice application",
   "main": "index.js",
   "scripts": {
-    "start": "ui5 serve",
+    "startdev": "ui5 serve",
+    "start": "ui5 serve --config ./ui5_ui.yaml",
     "build": "ui5 build",
     "deploy": "nwabap upload"
   },
