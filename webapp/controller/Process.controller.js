@@ -5391,6 +5391,17 @@ debugger
             this.appState.removeAor(iIndex);
 
         },
+		
+		onChangeTaxCode: function(oEvent) {
+        	//{I-CR333"
+			var taxCode = oEvent.getParameter("selectedItem").getBindingContext().getObject("TaxCode").slice(1,2); //Dropdown
+			var currGST  = this.appState.aux.gst; //Back end maping table
+			this.appState.validateGST(taxCode, currGST);
+            if (this.appState.invDoc.header.invType === "PI") {
+                this.appState.updateApproversList();
+            }
+            //}I-CR333"
+        },
 
         popupSystemError: function() {
             const sSystemError = "System error. Try again or contact system administrator.";

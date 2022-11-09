@@ -3778,27 +3778,18 @@ debugger
                     }
                 },
 
-                /*				Temporarily commented on 04.08.2020 as requested by Pop Poh
-                                updateExpenseTypesForDoc: function(aExpenseTypesInput) {
-                                    // Update appState.aux.expenseTypesForDocument with valid expense types for the invoice
-                                    const aExpenseTypes = aExpenseTypesInput.map(oExpense => {
-                                        return {
-                                            expenseType: oExpense.expenseType,
-                                            subExpenseType: oExpense.subexpenseType,
-                                            key: oExpense.expenseType + "@" + oExpense.subexpenseType
-                                        };
-                                    });
-                                    this.aux.expenseTypesForDocument.replace(aExpenseTypes);
-                                    const header = this.invDoc.header;
-                                    if (aExpenseTypes.length > 0 && !_.find(aExpenseTypes, {
-                                            expenseType: header.expenseType,
-                                            subExpenseType: header.subexpenseType
-                                        })) {
-                                        // Comment out to remove default, user must select entry
-                                        // header.expenseType = aExpenseTypes[0].expenseType;
-                                        // header.subexpenseType = aExpenseTypes[0].subExpenseType;
-                                    }
-                                },*/
+            	//{I-CR333
+                validateGST: function(taxCode, currGST) {
+                    if (taxCode !== "0" && taxCode !== "S" && taxCode !== currGST) {
+                        var msg = "Please check tax code used.";
+                        MessageBox.warning(msg, {
+                            title: "Do you want to continue?",
+                            actions: ["Ok"],
+                            styleClass: this.contentDensityClass
+                        });
+                    }
+                },
+                //}I-CR333
 
                 //BOI Swami 03.07.2020 expensive type and sub types from 2 different table instead of single table as requeted by user. commented above
                 updateExpTypesForDoc: function(aExpTypesInput) {

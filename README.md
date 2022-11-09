@@ -125,4 +125,5 @@ AppStrore<br>- Process.view.xml<br>- process.controller|
 |22.03.2022|*Swami*        |                      |[FIORI]PROMPT:ITS-64247-Inv apps Inst to fin wid increase|- Process.view<br>- Create.view|
 |09.04.2022|*Swami*        |                      |[FIORI]PROMPT:ITS-65805-Inv Auto untick fix|AppStore.js |
 |23.05.2022|*Amye*         |```ITS-36762```       |Unable to view Tender/Quotation/Contract in Related Documents function in PROMPT 2.0|RelatedDocumentsDialog.js <br> RelatedDocumentsDialog.fragment.xml|
+|08.11.2022|*Swami*        |```ITS-74500```       |ITS-74500:CR-333 GST dropdown validate|Create/Process/Master.controller.js<br>AppStore.js <br>|
 |DD.MM.YYYY|*<Dev_Name>*   |```<Ticket_No>```     |<Ticket_Description>|<List of object files of change - seperated by tag br|
