@@ -1852,7 +1852,14 @@ debugger
             }
         },
 
-        onChangeTaxCode: function() {
+        onChangeTaxCode: function(oEvent) {
+        	
+        	//{I-CR333"
+			var taxCode = oEvent.getParameter("selectedItem").getBindingContext().getObject("TaxCode").slice(1,2); //Dropdown
+			var currGST  = this.appState.aux.gst; //Back end maping table
+			this.appState.validateGST(taxCode, currGST);
+			//}I-CR333"
+			
             if (this.appState.invDoc.header.invType === "PI") {
                 this.appState.updateApproversList();
             }

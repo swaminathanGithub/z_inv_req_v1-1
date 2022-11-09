@@ -68,7 +68,13 @@ sap.ui.define([
                     this.sfileSize = _.chain(aMessages).find({
                         Key: "FILESIZE"
                     }).get("Text", "").value();
-
+                    
+					//{I-GST CR333
+                    this.sgst = _.chain(aMessages).find({
+                        Key: "GST"
+                    }).get("Text", "").value();                                        
+					//}I-GST CR333
+					
                     //timeout minutes
                     this.sTimeOut = _.chain(aMessages).find({
                         Key: "MINUTES"
@@ -82,7 +88,7 @@ sap.ui.define([
                     mobx.set(this.appState.aux, "fileLength", parseInt(this.sfileLength));
                     mobx.set(this.appState.aux, "fileSize", parseInt(this.sfileSize));
                     mobx.set(this.appState.aux, "timeOut", parseInt(this.sTimeout));
-                    debugger
+					mobx.set(this.appState.aux, "gst", this.sgst); //CR333
                     var vDateFrom = this.sFrom;
                     this.d3MonthsAgo = new Date(vDateFrom.substr(0, 4), vDateFrom.substr(4, 2) - 1, vDateFrom.substr(
                         6, 2));
