@@ -1,18 +1,24 @@
 # ui5-jtc-invoice
 
 # Configuration
-```
-1. run `npm install`
+## Setup git account for VSCode
+1. Install GIT Bash
+2. Clone git project
+3. execute cmd `git config --global user.name "account_name"`
+4. execute cmd `git config --global user.email "usermail@mail.com"`
+## Preparation
+1. execute cmd `npm install`
 2. update username / password in `.env` file
 3. update conn_user, conn_password and abap_transport in `.nwabaprc` file
-4. running dev local:
-4.1. run `npm start` when running dev local with global theme
-4.2. run `npm startdev` when running dev local without global theme
-5. deploy code
-5.1. update TR number in `.nwabaprc` file
-5.2. run `npm build`
-5.3. run `npm deploy` 
-```
+4. execute cmd `git update-index --assume-unchanged .env` to untrack `.env` file
+5. execute cmd `git update-index --assume-unchanged .nwabaprc` to untract `.nwabaprc` file
+## Running dev local:
+1. run `npm start` when running dev local with global theme
+2. run `npm run startdev` when running dev local without global theme
+## Deploy code
+1. update TR number in `.nwabaprc` file
+2. run `npm run build`
+3. run `npm run deploy` 
 
 # History changes
 > e-Invoice Fiori App<br> Hi All, please follow version managment from Git history
