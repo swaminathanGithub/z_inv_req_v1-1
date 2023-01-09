@@ -1013,6 +1013,8 @@ sap.ui.define([
 
             this.appState.initializeDocument();
             const sInvoiceID = aInvoice[0];
+            debugger
+            this.appState.invDoc.postGst.clear(); //CR333
             this.appState.loadInvoice({
                     GV_INVOICE_NUM: sInvoiceID
                 })
@@ -3325,8 +3327,15 @@ debugger
 
             //Prompt the user whether to continue submit or not (just like in ECC)
             var aContWarn = this.appState.invDoc.contWarn;
-            if (aContWarn.length > 1) {
+            var aPostGst = this.appState.invDoc.postGst; //CR333
+            //if (aContWarn.length > 1 || aPostGst.length > 1) { //D-CR333
+            if (aContWarn.length === 1 || aPostGst.length === 1) { //CR333
                 var warnMessage = "";
+                //CR333
+                 for (var i = 0; i < aPostGst.length; i++) {
+                     warnMessage = warnMessage + aPostGst[i].message;
+                 }
+                //CR333                
                 for (var i = 0; i < aContWarn.length; i++) {
                     warnMessage = warnMessage + aContWarn[i].message;
                 }
@@ -4062,6 +4071,7 @@ debugger
                             return _.get(oNaFields, key, key);
                         });
                     });
+debugger                    
                     aRequestData.push({
                         name: "GT_FIO_LINK_NA",
                         value: JSON.stringify(aToNaInternal)
@@ -4188,7 +4198,7 @@ debugger
                     name: "ZPR_INVOICE",
                     value: JSON.stringify(this.appState.invDoc.header)
                 });
-
+debugger
                 // Table control: Link to NA
                 aRequestData.push({
                     name: "GT_FIO_LINK_NA",
@@ -5393,16 +5403,24 @@ debugger
         },
 		
 		onChangeTaxCode: function(oEvent) {
-        	//{I-CR333"
+			debugger
 			var taxCode = oEvent.getParameter("selectedItem").getBindingContext().getObject("TaxCode").slice(1,2); //Dropdown
 			var currGST  = this.appState.aux.gst; //Back end maping table
 			this.appState.validateGST(taxCode, currGST);
-            if (this.appState.invDoc.header.invType === "PI") {
+            //if (this.appState.invDoc.header.invType === "PI") { //D- CR333 applicable for both PAYR and eInvoice
                 this.appState.updateApproversList();
-            }
+            //} //D- CR333
             //}I-CR333"
         },
 
+		//CR333	
+        onChangePreGstAmt: function(oEvent) {
+        	debugger
+        	sap.ui.core.BusyIndicator.show(0); 
+        	this.appState.updateApproversList();
+        },
+        //CR333
+        
         popupSystemError: function() {
             const sSystemError = "System error. Try again or contact system administrator.";
             MessageBox.error(sSystemError, {

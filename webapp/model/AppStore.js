@@ -362,6 +362,7 @@ sap.ui.define([
                     lines: [],
                     assignees: [],
                     contWarn: [], //Swami 30.10.2020
+                    postGst: [], //CR333
                     coveringOfficer: [], //New array added by Swami 31.03.2021 Covering officer change
                     attachments: [],
                     creditNotes: [],
@@ -546,6 +547,7 @@ sap.ui.define([
 
                     //BOI swami  variables on 15.07.2017 Link Invoice
                     submitButtonVisible: true,
+                    submitButtonEnable: false,
                     rerouteButtonVisible: true,
                     reqcancelButtonVisible: true,
                     cancelButtonVisible: true,
@@ -592,7 +594,7 @@ sap.ui.define([
 
                     //CR323
                     get InsToFinHideVisibleSection() {
-                        debugger
+                        
                         if (appStore.invDoc.header.linkInvoice === "POWO") {
                             return false;
                         } else {
@@ -888,7 +890,7 @@ sap.ui.define([
 
                     //{I- Swami ITS-46969 23.04.2021
                     get roTableTrgMode() {
-                        debugger
+                        
                         return this.roEditMode ? "MultiSelect" : "None";
                     },
                     //}I- Swami ITS-46969 23.04.2021
@@ -1449,7 +1451,7 @@ sap.ui.define([
 
                 //Swami 31.03.2021 below 2 new method are added for VOSEL and AASEL
                 addVOSEL: function(sUser) {
-                    debugger
+                    
                     return rootStore.doAction({
                         action: "VOSEL",
                         subAction: "VOSEL",
@@ -1465,8 +1467,7 @@ sap.ui.define([
                     });
                 },
                 addAASEL: function(sUser) {
-                    debugger
-                    return rootStore.doAction({
+                   return rootStore.doAction({
                         action: "AASEL",
                         subAction: "AASEL",
                         actionParameters: {
@@ -1731,7 +1732,6 @@ sap.ui.define([
                 loadInvoice: function(mParameters) {
                     //CR323
                     this.updateFinList();
-
                     this.view.txtSubmit = "Submit";
                     appStore.view.txtSubmit = "Submit"; //MOD006
                     rootStore.appStore.checkwf = ""; //MOD006
@@ -1752,6 +1752,7 @@ sap.ui.define([
                     }, true).then(oAction => {
                         //Check and log error messages
                         rootStore.logActionResponse(oAction);
+                        debugger
                         if (oAction.responseCode === "OK") {
                             // User roles
                             const aRoles = rootStore.getActionField(oAction.responseData, "GR_ROLES") || [];
@@ -1833,7 +1834,7 @@ sap.ui.define([
                             this.updateSubexpTypesForDoc(rootStore.getActionField(oAction.responseData,
                                 "GT_FIO_SUBEXP_TYPES"));
                             //EOI Swami 03.07.2020 expensive type and sub types from 2 different table instead oof single table as requeted by user                                                                
-                            debugger
+                            
                             // Link Invoice Swami 15.07.2020
                             const aLinkedInv = rootStore.getActionField(oAction.responseData,
                                 "GT_FIO_LINKINVOICE") || [];
@@ -1844,7 +1845,7 @@ sap.ui.define([
                             // Invoice Lines
                             this.setInvLines(rootStore.getActionField(oAction.responseData,
                                 "GT_INV_LINE") || []);
-                            debugger
+                            
                             //{I-CR323
                             if (this.invDoc.header.instFin) {
                                 this.view.insFinVisible = true;
@@ -1943,7 +1944,7 @@ sap.ui.define([
                             if (!this.invDoc.header.linkInvoice && this.invDoc.header.status === "01") {
                                 this.invDoc.header.linkInvoice = "POWO";
                             }
-                            debugger
+                            
                             //CR323
                             if (this.invDoc.header.instFin === "") {
                                 this.view.insFinVisibleRemark = false;
@@ -2108,7 +2109,7 @@ sap.ui.define([
                         //Check and log error messages
                         rootStore.logActionResponse(oAction);
                         if (oAction.responseCode === "OK") {
-debugger
+
                             //{I-ITS-47901 - Auto tick GRSE to fix park issue by Swami 06.06.2021
                             const aGrse = rootStore.getActionField(oAction.responseData, "GT_TC_GRSE") || [];
 
@@ -2434,7 +2435,7 @@ debugger
                 },
 
                 routeBackInvoice: function(mParameters) {
-                    debugger
+                    
                     //Call backend action "ROUTE_BACK" to trigger routing back of invoice
                     this.view.processViewBusy = true;
                     return rootStore.doAction({
@@ -3199,6 +3200,7 @@ debugger
                 },
 
                 setLinkOthers: function(aOthers) {
+                	
                     //Set invDoc.linkNa array (for invoice linked to Others, previously referred to as NA)
                     const appStore = this;
                     const defaultOthers = {
@@ -3332,6 +3334,7 @@ debugger
                         mobx.extendObservable(otherObx, other);
                         return otherObx;
                     });
+                    
                     this.invDoc.linkNa.replace(aOtherObx);
                 },
 
@@ -3361,7 +3364,7 @@ debugger
                 },
 
                 setSystemMessages(aSystemMessages) {
-                    debugger
+                    
                     //Set invDoc.systemMessages array
                     const aSysteMessagesObx = aSystemMessages.map(sm => {
                         /*const screenLength = 141;*/
@@ -3466,7 +3469,7 @@ debugger
                             }
                             // End of Changes CHOUDHURIB I-MOD006 }
                         } else {
-                            debugger
+                            
                             const aAor = rootStore.getActionField(oAction.responseData, "GT_TC_AOR");
                             this.setLinkAor(aAor);
                             //{I- Swami ITS-47046 23.04.2021
@@ -3490,7 +3493,7 @@ debugger
 
                 //new method by swami on 23.07.2020
                 updateLinkedInv: function() {
-                    debugger
+                    
                     this.view.procurementDetailsBusy = true;
                     rootStore.doAction({
                         action: "UPDINVID",
@@ -3504,7 +3507,7 @@ debugger
                             this.setLinkedInv(aInv);
 
                         } else {
-                            debugger
+                            
                             const errorMessage = oAction.responseMessage;
                             MessageBox.error(errorMessage, {
                                 styleClass: this.contentDensityClass
@@ -3604,7 +3607,7 @@ debugger
 
                 //Swami 19.04.2021 TRGINFO button enable for POWO and AOR
                 updateLinkAorWithTraining: function() {
-                    debugger
+                    
                     //Call backend action "UTAC" to update invDoc.linkNa with computed values based on training info
                     this.view.procurementDetailsBusy = true;
                     rootStore.doAction({
@@ -3693,6 +3696,7 @@ debugger
                     }).then(oAction => {
                         //Check for error messages
                         rootStore.logActionResponse(oAction);
+                        sap.ui.core.BusyIndicator.hide(); //CR333
                         if (oAction.responseCode === "OK") {
                             //  { I-MOD006 Start of changes CHOUDHURIB 
                             if (appStore.invDoc.header.invCategory === "PAYR") {
@@ -3752,7 +3756,7 @@ debugger
 
                 //CR323
                 updateFinList: function() {
-                    debugger
+                    
                     //{CR323 
                     if (this.invDoc.header.linkInvoice !== "POWO") {
                         //this.view.insFinVisible = true; not working during loading and change to powo
@@ -3777,19 +3781,6 @@ debugger
                         });
                     }
                 },
-
-            	//{I-CR333
-                validateGST: function(taxCode, currGST) {
-                    if (taxCode !== "0" && taxCode !== "S" && taxCode !== currGST) {
-                        var msg = "Please check tax code used.";
-                        MessageBox.warning(msg, {
-                            title: "Do you want to continue?",
-                            actions: ["Ok"],
-                            styleClass: this.contentDensityClass
-                        });
-                    }
-                },
-                //}I-CR333
 
                 //BOI Swami 03.07.2020 expensive type and sub types from 2 different table instead of single table as requeted by user. commented above
                 updateExpTypesForDoc: function(aExpTypesInput) {
@@ -3873,7 +3864,7 @@ debugger
                 },
                 //{CR323
                 setAppSection: function(sLinkTo) {
-                    debugger
+                    
                     if (sLinkTo) {
                         this.view.einvSysApr = false;
                         this.view.insFinVisible = false;
@@ -3913,7 +3904,7 @@ debugger
                     }
                 },
                 sethideAAInsToFin: function(invCat, invLink, instoFin) {
-                    debugger
+                    
                     this.view.VOReq = false;
                     this.view.AAReq = false;
                     this.view.einvSysApr = false;
@@ -3950,6 +3941,28 @@ debugger
                     }
                 },
                 //}CR323
+                
+				//{I-CR333
+                validateGST: function(taxCode, currGST) {
+                    //if (taxCode !== "0" && taxCode !== "S" && taxCode !== currGST) {
+                    //{added condition based on dpc year
+                    var docYear = this.invDoc.header.invRefdate.slice(0,4);
+                    if (taxCode !== "0"  && taxCode !== "S" && 
+                    ( docYear <=  "2022" && taxCode !== "7" ||
+                      docYear === "2023" && taxCode !== "8" ||
+                      docYear === "2024" && taxCode !== "9"
+                    )
+                    //}added condition based on dpc year
+                        var msg = "Please check tax code used.";
+                        MessageBox.warning(msg, {
+                            title: "Do you want to continue?",
+                            actions: ["Ok"],
+                            styleClass: this.contentDensityClass
+                        });
+                    }
+                },
+                //}I-CR333        
+                
             }, {
                 hideUnhideCNButtons: mobx.action,
                 updateLinkedInv: mobx.action,
@@ -4173,6 +4186,7 @@ debugger
                     name: "GT_FIO_LINK_NA",
                     value: JSON.stringify(this.appStore.invDoc.linkNa.filter(na => !_.isEmpty(na.accntAssign)))
                 });
+                
 
                 // Table control: Link to POWO
                 aRequestData.push({
@@ -4440,11 +4454,22 @@ debugger
                 const aErrors = this.getActionField(oAction.responseData, "GT_FIO_ACTION_MSG");
                 console.log(`${sAction} errors: `, aErrors);
             }
+            //CR333
+            else {
+                if (oAction.action === "GETAALIST" || oAction.action === "LOAD") {
+                    const aPostGST = this.getActionField(oAction.responseData, "GT_POSTGST");
+                    appStore.invDoc.postGst.replace(aPostGST);
+                    appStore.view.submitButtonEnable = true;
+                }
+            }
+            //CR333
         },
 
         quantityOutputFormat: function(quantity) {
             return parseFloat(quantity).toFixed(3).replace(/(\d)(?=(\d{3})+\.)/g, "$1,").toString();
-        }
+        },
+        
+               
     };
 
     const appStore = RootStore.createAppStore();
@@ -5036,7 +5061,7 @@ debugger
         },
         (aDummyCoveringOfficerObjects) => {
             appStore.invDoc.coveringOfficer.forEach(info => {
-                debugger
+                
                 if (mobx.has(info, "covFromRx")) {
                     // Existing entry; already has computed values.
                     return;

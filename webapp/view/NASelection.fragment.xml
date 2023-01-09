@@ -163,7 +163,8 @@
 						</VBox>
 						<VBox>
 							<Text text="{preGstAmtFormatted}" visible="{/view/displayMode}" />
-							<Input value="{preGstAmtFormatted}" editable="{/view/editMode}" textAlign="End" visible="{/view/editMode}" change=""/>
+							<!--CR333 change=""-->
+							<Input value="{preGstAmtFormatted}" editable="{/view/editMode}" textAlign="End" visible="{/view/editMode}" change=".onChangePreGstAmt"/>
 						</VBox>
 						<VBox>
 							<Text text="{taxDescrEnglish}" visible="{/view/displayMode}"/>

@@ -599,8 +599,9 @@
 				<m:ToolbarSpacer id="proc-foot-spacer"/>
 				<m:Button id="btnSave" text="Save" width="8rem" type="Emphasized" press=".handleSaveInvoice('SAVE')" class="jtcInvFooterButton"/>
 				<!--<m:Button id="btnSubmit" text="{/view/txtSubmit}" width="8rem" press=".handleSaveInvoice('SUBMIT')" type="Ghost" class="jtcInvGhostButton"-->
+				<!--CR333 enabled="{/view/submitButtonEnable}"-->
 				<m:Button id="btnSubmit" text="{/view/txtSubmit}" width="8rem" press=".handleContWarn('SUBMIT')" type="Ghost" class="jtcInvGhostButton"
-					visible="{/view/submitButtonVisible}"/>
+					visible="{/view/submitButtonVisible}" enabled="{/view/submitButtonEnable}" />
 				<m:Button id="btnReroute" text="Re-Route" width="8rem" press=".handleRerouteInvoice" type="Ghost" class="jtcInvGhostButton"
 					visible="{/view/rerouteButtonVisible}"/>
 				<m:Button id="btnCancel" text="Cancel" width="8rem" press=".handleCancelInvoice" type="Ghost" class="jtcInvGhostButton"

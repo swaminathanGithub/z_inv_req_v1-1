@@ -119,12 +119,14 @@
 							valueHelpRequest=".handleValueHelpCostCenter($event, 'AOR')"/>
 						<Input value="{realEstateComputed}" editable="{realEstateEditable}" showValueHelp="true"
 							valueHelpRequest=".handleValueHelpRE($event, 'AOR')"/>
-						<Input value="{preGstAmtFormatted}" textAlign="End" editable="{preGstAmtEditable}"/>
+						<!--CR333 change=".onChangePreGstAmt"	-->
+						<Input value="{preGstAmtFormatted}" textAlign="End" editable="{preGstAmtEditable}" change=".onChangePreGstAmt"/>
 						<!--                    <Text text="{aor>taxDescr}"/>-->
 <!--//  { I-MOD006 Start of changes CHOUDHURIB-->
 						<!--<Select forceSelection="false" selectedKey="{taxDescr}" items="{ path: '/aux/taxCode/taxCodes', templateShareable: false }" change=""-->
 						<!--	enabled="{taxDescrEditable}">-->
-						<Select forceSelection="false" selectedKey="{taxDescr}" items="{ path: '/aux/taxCode/taxCodes', templateShareable: false }" change="onChangeTaxCode"
+						<!--CR333 selectedKey="{taxDescr}"-->
+						<Select forceSelection="false" selectedKey="{taxDescrRx}" items="{ path: '/aux/taxCode/taxCodes', templateShareable: false }" change="onChangeTaxCode"
 							enabled="{taxDescrEditable}">
 <!--// End of Changes CHOUDHURIB I-MOD006 }							-->
 							<core:Item key="{Sequence}" text="{TaxCodeDescription}"/>
