@@ -134,4 +134,5 @@ AppStrore<br>- Process.view.xml<br>- process.controller|
 |08.11.2022|*Swami*        |```ITS-74500```       |ITS-74500:CR-333 GST dropdown validate|Create/Process/Master.controller.js<br>AppStore.js <br>|
 |11.12.2022|*Swami*        |```ITS-74500```       |ITS-74500:CR-333 Post GST validate	 |Processcontroller.js,Process.view, AOR/NA Section view|AppStore.js <br>|
 |09.01.2023|*Swami*        |```ITS-74500```       |ITS-74500:CR-333 Post GST validate-warning message based on inv doc year|AppStore.js <br>|
+|01.02.2023|*Swami*        |```ITS-80133```       |ITS-80133:CR-333 Customer tax code pupup|AppStore.js <br>|
 |DD.MM.YYYY|*<Dev_Name>*   |```<Ticket_No>```     |<Ticket_Description>|<List of object files of change - seperated by tag br|

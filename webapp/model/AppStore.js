@@ -3775,6 +3775,14 @@ sap.ui.define([
                                 const aInstoFin = rootStore.getActionField(oAction.responseData,
                                     "GT_INSTOFIN");
                                 this.aux.insToFinance = aInstoFin;
+
+                                //CR333
+								if (oAction.responseMessage) {     
+                                    MessageBox.warning(oAction.responseMessage, {
+                                   styleClass: this.contentDensityClass
+                               });
+                               }
+                               //CR333                                                                
                             }
                         }).finally(() => {
                             this.view.processViewBusy = false;
@@ -3944,7 +3952,7 @@ sap.ui.define([
                 
 				//{I-CR333
                 validateGST: function(taxCode, currGST) {
-                    //if (taxCode !== "0" && taxCode !== "S" && taxCode !== currGST) {
+                //if (taxCode !== "0" && taxCode !== "S" && taxCode !== currGST) {
                     //{added condition based on dpc year
                     var docYear = this.invDoc.header.invRefdate.slice(0,4);
                     if (taxCode !== "0"  && taxCode !== "S" && 
@@ -3953,6 +3961,7 @@ sap.ui.define([
                       docYear === "2024" && taxCode !== "9"
                     )
                     //}added condition based on dpc year
+                    ) {
                         var msg = "Please check tax code used.";
                         MessageBox.warning(msg, {
                             title: "Do you want to continue?",
