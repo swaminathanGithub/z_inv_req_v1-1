@@ -41,7 +41,8 @@
 				<m:VBox>
 					<m:HBox height="6em">
 						<m:VBox width="100%">
-							<Label xmlns="sap.m" text="Workflow Log History" visible="true"/> 
+							<!--CR337 add invoice status beside Workflow log history-->
+							<Label xmlns="sap.m" text="Workflow Log History ({path: '/invDoc/header/status', formatter: '.formatter.statusText'})" visible="true"/> 
 							<!--MOD006 24.06.2021-->
 							<!--							<m:ScrollContainer id="scroll-wf-history" horizontal="true">-->
 							<!-- <m:VBox height="2em" justifyContent="Center">
