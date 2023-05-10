@@ -7,7 +7,7 @@ server:
     - name: fioriSandbox
       beforeMiddleware: serveIndex
       configuration:
-        version: 1.60.38
+        version: 1.56.12
         cdn: https://sapui5.hana.ondemand.com
         homePage:
           pathname: /test-resources/sap/ushell/shells/sandbox/fioriSandbox.html
