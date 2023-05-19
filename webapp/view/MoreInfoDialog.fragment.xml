@@ -32,7 +32,7 @@
 			<ObjectAttribute title="Factoring Company Name" text="{/invDoc/header/factorCompNm}" visible="{= ${/invDoc/header/factorCompId} !== '' }"/>
 			<ObjectAttribute title="AGD PO" text="{/invDoc/header/agdPoNo}" visible="true"/>
 			<!--CR337 display invoice now indicator-->
-			<ObjectAttribute title="Invoice Now" text="{= ${/invDoc/header/invoicenowflag} === 'X' ? 'Yes' : 'No'}" visible="true"/>
+			<ObjectAttribute title="InvoiceNow Indicator" text="{/invDoc/header/invoicenowflag}" visible="true"/>
 
 			<!--BOI swami 5/6/2020 as requested by user Vivien-->
 			<ObjectAttribute title="FMAS Document No" text="{/invDoc/header/fmasDocnum}" visible="{= ${/invDoc/header/fmasDocnum} !== '' }"/>
