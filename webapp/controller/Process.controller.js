@@ -1233,7 +1233,7 @@ sap.ui.define([
                 if (!this.coveringOfficerSearch) {
                     this.coveringOfficerSearch = new CoveringOfficerSearch();
                 }
-                this.coveringOfficerSearch.open(this.getView()).then(oCoveringOfficer => {
+                this.coveringOfficerSearch.open(this.getView(),oCover).then(oCoveringOfficer => {
                     const sCoveringOfficer = _.get(oCoveringOfficer, "covOffId", "");
                     if (!sCoveringOfficer) {
                         return;

@@ -22,7 +22,7 @@
   "homepage": "https://github.com/amyeNguyen/z_inv_req_v1#readme",
   "devDependencies": {
     "@prettier/plugin-xml": "^1.1.0",
-    "@ui5/cli": "^2.14.17",
+    "@ui5/cli": "^3.4.0",
     "nwabap-ui5uploader": "^1.2.0",
     "prettier": "2.4.1",
     "ui5-fiori-sandbox": "^2.3.5",
@@ -37,6 +37,6 @@
   },
   "dependencies": {
     "to": "^0.2.9",
-    "update": "^0.4.2"
+    "update": "^0.7.4"
   }
 }
