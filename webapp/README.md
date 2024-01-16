@@ -137,4 +137,5 @@ AppStrore<br>- Process.view.xml<br>- process.controller|
 |01.02.2023|*Swami*        |```ITS-80133```       |ITS-80133:CR-333 Customer tax code pupup|AppStore.js <br>|
 |08.05.2023|*Amye*         |```CR-337```          |CR-337 AGD Interface enhancement for new field InvoiceNow Indicator|1. Process.view.xml<br>2. MoreInfoDialog.fragment.xml|
 |13.08.2023|*Swami*        |```SAP-17109```       |Only show eligible covering officer Indicator|1.Process.controller.js<br>2. |CoveringOfficerSearch.js|
+|09.01.2024|*Bong*         |```ITS-99014```       |SAP UI Enhancement|1. style.css|
 |DD.MM.YYYY|*<Dev_Name>*   |```<Ticket_No>```     |<Ticket_Description>|<List of object files of change - seperated by tag br|
