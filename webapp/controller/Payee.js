@@ -143,7 +143,11 @@ sap.ui.define([
              invoiceAmount = invDoc.header.currency === "SGD" ? invDoc.total.netPayment.postGstAmtRaw : invDoc.header
                 .actualPostGst;
             }
-            const payeesTotalAmount = invDoc.total.multiplePayees.postGstAmt;
+            invoiceAmount = parseFloat(invoiceAmount).toFixed(2); //I - ITS-100213
+
+            //const payeesTotalAmount = invDoc.total.multiplePayees.postGstAmt; //D - ITS-100213;
+            var payeesTotalAmount = parseFloat(invDoc.total.multiplePayees.postGstAmt).toFixed(2); //I - ITS-100213;
+
             const bAtLeastOneEntry = _.some(invDoc.multiplePayees, payee => !_.isEmpty(payee.lifnr));
             if (bAtLeastOneEntry && invoiceAmount !== payeesTotalAmount) {
                 MessageBox.error("Total amount for all payees does not tally with invoice amount (after GST).", {
