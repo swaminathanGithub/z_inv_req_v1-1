@@ -671,3 +671,9 @@ html[data-sap-ui-browser*='ie'] .sapMSFF {
   text-decoration: underline;
   color: blue;
 }
+
+/* I - ITS-99014 { */
+  div[id$='insToFinCreate-popup'].sapMPopover {
+    max-width: 100% !important;
+}
+/* I - ITS-99014 } */
