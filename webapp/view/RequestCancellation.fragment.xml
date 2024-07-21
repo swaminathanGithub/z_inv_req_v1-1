@@ -9,10 +9,11 @@
                         <Text text="Verifying Officer:" />
                     </VBox>
                     <VBox width="60%">
-                        <Select forceSelection="false" selectedKey="{req>/verifyingOfficer}" items="{req>/verifyingOfficers}"
+                        <!-- ITS-111053 replaced select by ComboBox and removed forceSelection="false" -->    
+                        <ComboBox selectedKey="{req>/verifyingOfficer}" items="{req>/verifyingOfficers}"
                                 busy="{req>/verifyingOfficerInputBusy}" width="100%">
                             <core:Item key="{req>key}" text="{req>text}"/>
-                        </Select>
+                        </ComboBox>
                     </VBox>
                 </HBox>
                 <HBox class="sapUiSmallMarginBegin sapUiSmallMarginEnd sapUiTinyMarginTop"

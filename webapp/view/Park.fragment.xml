@@ -9,10 +9,11 @@
                         <Text text="Invoice Approving Officer:" />
                     </VBox>
                     <VBox width="55%">
-                        <Select forceSelection="false" selectedKey="{park>/invoiceApprovingOfficer}" items="{park>/invoiceApprovingOfficers}"
+                        <!-- ITS-111053 replaced select by ComboBox and removed forceSelection="false" -->
+                        <ComboBox selectedKey="{park>/invoiceApprovingOfficer}" items="{park>/invoiceApprovingOfficers}"
                                 busy="{park>/invoiceApprovingOfficerInputBusy}" width="100%">
                             <core:Item key="{park>userId}" text="{park>fullNm}"/>
-                        </Select>
+                        </ComboBox>
                     </VBox>
                 </HBox>
                 <Text text="Remarks" class="sapUiSmallMarginTop"/>

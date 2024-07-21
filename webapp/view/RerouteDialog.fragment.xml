@@ -9,10 +9,11 @@
                         <Text text="Purchasing Group:" />
                     </VBox>
                     <VBox width="60%">
-                        <Select forceSelection="false" selectedKey="{reroute>/purchGroup}" items="{reroute>/purchGroups}"
+                        <!-- ITS-111053 replaced select by ComboBox and removed forceSelection="false" -->
+                        <ComboBox selectedKey="{reroute>/purchGroup}" items="{reroute>/purchGroups}"
                              busy="{reroute>/purchGroupInputBusy}">
                             <core:Item key="{reroute>key}" text="{reroute>key}"/>
-                        </Select>
+                        </ComboBox>
                     </VBox>
                 </HBox>
                 <HBox class="sapUiTinyMarginTop" visible="{reroute>/requestorVisible}"
@@ -21,10 +22,11 @@
                         <Text text="Requestor:"/>
                     </VBox>
                     <VBox width="60%">
-                        <Select forceSelection="false" selectedKey="{reroute>/requestor}" width="19rem"
+                        <!-- ITS-111053 replaced select by ComboBox and removed forceSelection="false" -->
+                        <ComboBox  selectedKey="{reroute>/requestor}" width="19rem"
                             items="{reroute>/requestors}" busy="{reroute>/requestorInputBusy}">
                             <core:Item key="{reroute>userId}" text="{reroute>fullNm}"/>
-                        </Select>
+                        </ComboBox>
                     </VBox>
                 </HBox>
                 <HBox class="sapUiTinyMarginTop" alignItems="Center" visible="{reroute>/verifyingOfficerVisible}">
@@ -32,10 +34,11 @@
                         <Text text="Verifying Officer:"/>
                     </VBox>
                     <VBox width="60%">
-                        <Select forceSelection="false" selectedKey="{reroute>/verifyingOfficer}" width="19rem"
+                        <!-- ITS-111053 replaced select by ComboBox and removed forceSelection="false" -->
+                        <ComboBox selectedKey="{reroute>/verifyingOfficer}" width="19rem"
                             items="{reroute>/verifyingOfficers}" busy="{reroute>/verifyingOfficerInputBusy}">
                             <core:Item key="{reroute>userId}" text="{reroute>fullNm}"/>
-                        </Select>
+                        </ComboBox>
                     </VBox>
                 </HBox>
                 <HBox class="sapUiTinyMarginTop" alignItems="Center" visible="{reroute>/aaVisible}">
@@ -44,10 +47,11 @@
                     </VBox>
                     <VBox width="60%">
                         <Text text="{reroute>/aaFullname}" visible="{reroute>/aaTextVisible}"/>
-                        <Select forceSelection="false" selectedKey="{reroute>/approvingAuthority}" width="19rem" visible="{reroute>/aaSelectVisible}"
+                        <!-- ITS-111053 replaced select by ComboBox and removed forceSelection="false" -->
+                        <ComboBox selectedKey="{reroute>/approvingAuthority}" width="19rem" visible="{reroute>/aaSelectVisible}"
                                 items="{reroute>/approvingAuthorities}" busy="{reroute>/approvingAuthorityInputBusy}">
                             <core:Item key="{reroute>userId}" text="{reroute>fullNm}"/>
-                        </Select>
+                        </ComboBox>
                     </VBox>
                 </HBox>
                 <HBox class="sapUiTinyMarginTop"

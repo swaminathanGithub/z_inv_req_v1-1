@@ -59,10 +59,11 @@
 												<Label text="Purchasing Group" class="sapUiTinyMarginTop" required="true" width="210px" textAlign="Left" textDirection="Inherit"
 													visible="true"/>
 												<!--ITS-51496 forceSelection="true"-->
-												<Select enabled="{/view/roEditModeFVO}" width="340px" forceSelection="false" selectedKey="{/invDoc/header/purchGrp}" items="{PurchGrp>/}"
+												<!-- ITS-111053 replaced select by ComboBox and removed forceSelection="false" -->    
+												<ComboBox enabled="{/view/roEditModeFVO}" width="340px" selectedKey="{/invDoc/header/purchGrp}" items="{PurchGrp>/}"
 													showSecondaryValues="true" id="sel-Purchgrp" change=".handlePurchGrp">
 													<core:ListItem key="{PurchGrp>ekgrp}" text="{PurchGrp>ekgrp}"/>
-												</Select>
+												</ComboBox>
 											</HBox>
 											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
 												visible="{= ${/invDoc/header/purchGrp} === 'UTY' &amp;&amp; ${/userIsFvo} === true}" displayInline="false">
