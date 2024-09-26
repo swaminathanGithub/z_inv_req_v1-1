@@ -1600,8 +1600,8 @@ sap.ui.define([
                             "GT_VALID_PURCH_GRP");
                         const aPurchGrpTemp = RootStore.getActionField(oAction.responseData,
                             "ZPR_INVOICE-PURCH_GRP");
-                        appStore.invDoc.header.purchGrp = aPurchGrpTemp;
-                        rootStore.appStore.defaultPurchaseGrp = aPurchasingGroups[0].ekgrp;
+                        //appStore.invDoc.header.purchGrp = aPurchGrpTemp; //D-ITS-113944:PG group validate on reroute
+                        //rootStore.appStore.defaultPurchaseGrp = aPurchasingGroups[0].ekgrp; //D-ITS-113944:PG group validate on reroute
                         const pimode = RootStore.getActionField(oAction.responseData,
                             "GV_PI_MODE");
                         rootStore.appStore.pimode = pimode;
@@ -1700,7 +1700,7 @@ sap.ui.define([
 
                             const aPurchasingGroups = RootStore.getActionField(oAction.responseData,
                                 "GT_VALID_PURCH_GRP");
-                            rootStore.appStore.defaultPurchaseGrp = aPurchasingGroups[0].ekgrp;
+                            //rootStore.appStore.defaultPurchaseGrp = aPurchasingGroups[0].ekgrp; //D-ITS-113944:PG group validate on reroute
                             return aPurchasingGroups;
                         }
                         if (oAction.responseCode === "ERROR") {

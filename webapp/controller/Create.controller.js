@@ -35,7 +35,7 @@ sap.ui.define([
     "sap/m/Text",
     "sap/m/TextArea",
     "sap/ui/model/FilterType"
-], function(BaseController, UIComponent, Fragment, History, MessageToast, MessageBox,
+], function (BaseController, UIComponent, Fragment, History, MessageToast, MessageBox,
     Filter, FilterOperator, Spreadsheet, FileUploader, formatter, InvMaintainService,
     InvCommonService, InvApprovalService, RealEstate, CreditNoteVH, MobxModel, Message,
     MessageType, JSONModel, ShareController,
@@ -53,7 +53,7 @@ sap.ui.define([
     "use strict";
     return BaseController.extend("sg.gov.jtc.JTC-InvoiceApp.controller.Create", {
         formatter: formatter,
-        onInit: function() {
+        onInit: function () {
 
             const appState = this.getOwnerComponent().getModel().getData();
             appState.callbackGetUpdatedAttachmentList = this.getUpdatedAttachmentList.bind(this);
@@ -158,7 +158,7 @@ sap.ui.define([
             sap.ui.core.BusyIndicator.hide();
             //End swami 28/05 busy indication   
         },
-        onObjectMatched: function(oEvent) {
+        onObjectMatched: function (oEvent) {
 
             this.appState.view.createViewBusy = true;
             this.oMessageManager.removeAllMessages();
@@ -177,9 +177,9 @@ sap.ui.define([
             }
             // const sInvoiceID = aInvoice[0];
             this.appState.loadInvoice({
-                    GV_INVOICE_NUM: this._argPath,
-                    GV_INV_CAT: "PAYR"
-                })
+                GV_INVOICE_NUM: this._argPath,
+                GV_INV_CAT: "PAYR"
+            })
                 .then(oAction => {
                     if (oAction.responseCode === "ERROR") {
                         MessageBox.error(oAction.responseMessage, {
@@ -197,7 +197,7 @@ sap.ui.define([
                     sap.ui.getCore().fileUploadArr = [];
                     this.attachmentSyncer();
                     this.appState.invDoc.header.invCategory = "PAYR";
-debugger                    
+                    debugger
                     if (this.appState.invDoc.header.invType === "INV" && this._argPath === "") {
                         var oselectRadioButton1 = this.getView().byId("rb4");
                         oselectRadioButton1.setSelected(true);
@@ -246,7 +246,7 @@ debugger
                     var data = this.getView().getModel("help").getData().ButtonGroups;
                     var sRequestor = this.appState.view.buttonGroup.Type;
                     var sType = this.appState.view.buttonGroup.Group;
-                    var result = data.filter(function(e) {
+                    var result = data.filter(function (e) {
                         return e.Type.includes(sRequestor) && e.Group.includes(sType);
                     });
                     for (var i = 0; i < result[0].Buttons.length; i++) {
@@ -289,7 +289,7 @@ debugger
             "btnExit", "btnDelete", "btnPark", "btnRequestCancel"
         ],
 
-        _setDefaultFooterButtonStates: function() {
+        _setDefaultFooterButtonStates: function () {
             this._aFooterButtons.forEach(btn => {
                 this.getView().byId(btn).setVisible(false);
                 if (btn !== "btnSave") {
@@ -300,7 +300,7 @@ debugger
             //   this.getView().byId("btnExit").setVisible(true);
         },
 
-        onPressSubmitNode: function(oEvent) {
+        onPressSubmitNode: function (oEvent) {
             const sPath = oEvent.getSource().getBindingContext().getPath();
             const index = sPath.split("/").pop();
             this.appState.view.wfHistoryIndex = parseInt(index, 10);
@@ -318,11 +318,11 @@ debugger
             }
         },
 
-        onMessagePopoverPress: function(oEvent) {
+        onMessagePopoverPress: function (oEvent) {
             this._getMessagePopover().openBy(oEvent.getSource());
         },
 
-        _getMessagePopover: function() {
+        _getMessagePopover: function () {
 
             // create popover lazily (singleton)
             if (!this._oMessagePopover) {
@@ -334,7 +334,7 @@ debugger
             return this._oMessagePopover;
         },
 
-        onDueDateChange: function(oEvent, oID) {
+        onDueDateChange: function (oEvent, oID) {
 
             var bValid = oEvent.getParameter("valid");
 
@@ -353,7 +353,7 @@ debugger
 
         },
 
-        onInvRefChange: function(oEvent, oID) {
+        onInvRefChange: function (oEvent, oID) {
 
             var bValid = oEvent.getParameter("valid");
 
@@ -399,9 +399,9 @@ debugger
             }
         },
 
-        onBeforeRendering: function() {},
+        onBeforeRendering: function () { },
 
-        onAfterRendering: function() {
+        onAfterRendering: function () {
 
             this.uploadCollection = this.byId("UploadCollection");
             //var that = this; swami commented on 28/5 as not in used
@@ -412,7 +412,7 @@ debugger
             this.uploadCollection._oFileUploader.setIcon("sap-icon://upload-to-cloud");
             this.uploadCollection._oFileUploader.setStyle("Emphasized");
             this.uploadCollection.addEventDelegate({
-                onBeforeRendering: function() {
+                onBeforeRendering: function () {
 
                     this.uploadCollection._oFileUploader.setIconOnly(false);
                     this.uploadCollection._oFileUploader.setIconOnly(false);
@@ -439,7 +439,7 @@ debugger
                         });
 
                 }.bind(this),
-                onAfterRendering: function() {
+                onAfterRendering: function () {
                     $("span[id*='-deleteButton-img']").attr("data-sap-ui-icon-content", "");
                 }
             }, this);
@@ -449,7 +449,7 @@ debugger
                     const oTable = this.getView().byId(sId);
                     if (oTable) {
                         oTable.addEventDelegate({
-                            onAfterRendering: function() {
+                            onAfterRendering: function () {
                                 $("span[id*='-imgDel-img']").attr("data-sap-ui-icon-content", "");
                             }
                         });
@@ -462,12 +462,12 @@ debugger
             const oWorkFlowLog = this.getView().byId("idWorkFlowHistoryLog");
             if (oWorkFlowLog) {
                 oWorkFlowLog.addEventDelegate({
-                    onAfterRendering: function() {
+                    onAfterRendering: function () {
                         try {
                             if ($("div.sapSuiteUiCommonsMicroProcessFlowContent")[0].scrollWidth !==
                                 undefined) {
                                 $("div.sapSuiteUiCommonsMicroProcessFlowContent")[0].scrollLeft = $(
-                                        "div.sapSuiteUiCommonsMicroProcessFlowContent")[0].scrollWidth -
+                                    "div.sapSuiteUiCommonsMicroProcessFlowContent")[0].scrollWidth -
                                     200;
                             }
                         } catch (e) {
@@ -481,9 +481,9 @@ debugger
             const oProcessController = this;
             if (oInputAor) {
                 oInputAor.addEventDelegate({
-                    onAfterRendering: function() {
+                    onAfterRendering: function () {
                         try {
-                            $("input[id*='in-aor']").first().unbind("dblclick").dblclick(function() {
+                            $("input[id*='in-aor']").first().unbind("dblclick").dblclick(function () {
                                 let sAorNo = this.value;
                                 if (sAorNo) {
                                     sAorNo = sAorNo.trim();
@@ -502,10 +502,10 @@ debugger
             var oProcessControllerInv = this;
             if (oInputLinkInv) {
                 oInputLinkInv.addEventDelegate({
-                    onAfterRendering: function() {
+                    onAfterRendering: function () {
                         try {
                             $("input[id*='in-linkInv']").first().unbind("dblclick").dblclick(
-                                function() {
+                                function () {
                                     let sLinkInvNo = this.value;
                                     //let sLinkInvNo = oProcessControllerInv.appState.invDoc.header.linkInvoiceId;
                                     sLinkInvNo = oProcessControllerInv.appState.invDoc.linkedInv[0].invoiceId;
@@ -524,7 +524,7 @@ debugger
             }
         },
 
-        attachmentSyncer: function() {
+        attachmentSyncer: function () {
             mobx.autorun(() => {
                 const attachments = this.appState.invDoc.attachments.map(att => att);
                 this.syncUploadCollectionItems(attachments);
@@ -533,7 +533,7 @@ debugger
             });
         },
 
-        getUpdatedAttachmentList: function() {
+        getUpdatedAttachmentList: function () {
             let oldAttachments = _.cloneDeep(this.appState.invDoc.attachments.toJS()).map(o => _.omit(o, "__metadata"));
             const oUploadCollection = this.getView().byId("UploadCollection");
             const aUploadItems = oUploadCollection.getItems();
@@ -550,7 +550,7 @@ debugger
         },
 
         // Attachment
-        handleAttachment: function(oEvent) {
+        handleAttachment: function (oEvent) {
             var visible = this.getView().byId("idAttachmentBox");
             switch (visible.getVisible()) {
                 case false:
@@ -565,7 +565,7 @@ debugger
             }
         },
 
-        getLink: function(oEvent) {
+        getLink: function (oEvent) {
             var source = oEvent.getSource();
             var context = source.getBindingContext("att");
             var sPath = context.getPath();
@@ -576,7 +576,7 @@ debugger
             window.open(link, "_blank");
         },
 
-        syncUploadCollectionItems: function(aAttachments) {
+        syncUploadCollectionItems: function (aAttachments) {
             const oUploadCollection = this.getView().byId("UploadCollection");
             if (!oUploadCollection) {
                 console.error("UploadCollection control not found. This is unexpected.")
@@ -608,26 +608,26 @@ debugger
             this.appState.view.attachmentSectionBusy = false;
         },
 
-        handleFileNameLength: function(oEvent) {
+        handleFileNameLength: function (oEvent) {
 
             MessageBox.error("Uploading of file(s) with folder and filename exceeding " + this.appState.aux.fileLength +
                 " characters is not allowed.", {
-                    styleClass: this.contentDensityClass
-                });
+                styleClass: this.contentDensityClass
+            });
             return;
         },
-        onFileSizeExceed: function(oEvent) {
+        onFileSizeExceed: function (oEvent) {
 
             MessageBox.error("Attachment uploaded exceeds the maximum filesize limit of " + this.appState.aux.fileSize +
                 " MB.", {
-                    styleClass: this.contentDensityClass
-                });
+                styleClass: this.contentDensityClass
+            });
             return;
         },
 
         // Function to handle link to radio button selection and changes //
 
-        handleSelectLinkToRadioButton: function(bSelected, sLinkTo) {
+        handleSelectLinkToRadioButton: function (bSelected, sLinkTo) {
 
             this.appState.invDoc.systemMessages = "";
             if (sLinkTo === "NA") {
@@ -650,7 +650,7 @@ debugger
                 return;
             }
 
-        	debugger            
+            debugger
             //I-CR323
             this.appState.sethideAAInsToFin(this.appState.invDoc.header.invCategory, sLinkTo, this.appState.invDoc.header.instFin);
 
@@ -678,7 +678,7 @@ debugger
                 }),
                 beginButton: new sap.m.Button({
                     text: "Continue",
-                    press: function() {
+                    press: function () {
                         this.appState.invDoc.header.linkInvoice = sLinkTo;
                         // this._uiState.updateLinkTo(sLinkTo);
                         dialog.close();
@@ -690,7 +690,7 @@ debugger
                 }),
                 endButton: new sap.m.Button({
                     text: "Cancel",
-                    press: function() {
+                    press: function () {
                         //Revert to previously selected radio button
                         const rbgLinkTo = this.getView().byId("rbg-linkto");
                         if (rbgLinkTo) {
@@ -699,7 +699,7 @@ debugger
                         dialog.close();
                     }.bind(this)
                 }),
-                afterClose: function() {
+                afterClose: function () {
                     dialog.destroy();
                 }
             }).addStyleClass(this.contentDensityClass);
@@ -723,7 +723,7 @@ debugger
             }
         },
 
-        handlechangecompCode: function() {
+        handlechangecompCode: function () {
             if (this.appState.invDoc.header.compCode === 'JTC9' && this.appState.invDoc.header.linkInvoice === "NA") {
                 this.appState.view.defaultextagency = true;
             } else {
@@ -734,7 +734,7 @@ debugger
             }
         },
 
-        handlechangecreditterm: function(oEvent) {
+        handlechangecreditterm: function (oEvent) {
             if (this.appState.invDoc.header.invType === "INV") {
                 var oselectRadioButton1 = this.getView().byId("rb4");
                 oselectRadioButton1.setSelected(true);
@@ -745,7 +745,7 @@ debugger
         },
 
         // Function to handle type change between PI, INV and CN //
-        handleType: function(oEvent) {
+        handleType: function (oEvent) {
             this.getPurchGrp();
             this.getView().byId("sel-type").setValueState(sap.ui.core.ValueState.None);
             if (this.appState.invDoc.header.invType === "INV") {
@@ -804,7 +804,16 @@ debugger
             }
         },
 
-        handlePurchGrp: function() {
+        handlePurchGrp: function (e) {
+            //{I-ITS-113944:PG group validate on reroute
+            var u = e.getSource();            
+            if (u.getSelectedItem()) {
+            } else {
+                u.setValue("");                
+                MessageToast.show("Invalid input value");                
+            }
+            //}I-ITS-113944
+            
             this.getPurchGrp();
             if (this.appState.userIsFvo === true) {
                 if (this.appState.invDoc.header.purchGrp === "UTY") {
@@ -823,7 +832,7 @@ debugger
                         this.appState.view.txtSubmit = "Submit";
                     }
                 }
-            } 
+            }
             // else {
             //     if (this.appState.userIsIao === true && this.appState.userIsRo === true) {
             //         if (this.appState.invDoc.header.purchGrp === "UTY") {
@@ -839,7 +848,7 @@ debugger
             // }
         },
         // Function to handle change in exchange rate value when currency is other than SGD //
-        handleChangeExchangeRate: function(exchangeRate) {
+        handleChangeExchangeRate: function (exchangeRate) {
 
             var amount = parseFloat(this._oLocalModel.getProperty("/AmountBeforeGst")) || 0;
             if (this.appState.invDoc.header.invType === "PI") {
@@ -862,13 +871,13 @@ debugger
                 var oValueSgdEquivAOR = this.getView().byId("ValueSgdEquivAOR");
                 oValueSgdEquivAOR.setValue(a);
             }
-        	this.appState.invDoc.creditNotes.clear(); //{I-ITS-51187
+            this.appState.invDoc.creditNotes.clear(); //{I-ITS-51187
         },
 
-        getPurchGrp: function(oTRmode) {
+        getPurchGrp: function (oTRmode) {
             this.appState.loadPurchaseGrp({
-                    gvTrmode: oTRmode
-                })
+                gvTrmode: oTRmode
+            })
                 .then(oAction => {
                     var oPurchGrpModel = this.getModel("PurchGrp");
                     oPurchGrpModel.setSizeLimit(1000);
@@ -878,13 +887,13 @@ debugger
         },
 
         // Function to calculate sgd equivalent when currency is other than SGD //
-        getSgdEquivalentString: function(sExchangeRate, sAmount) {
+        getSgdEquivalentString: function (sExchangeRate, sAmount) {
             const newExchangeRate = parseFloat(sExchangeRate) || 0;
             const amount = parseFloat(sAmount) || 0;
             return (amount * newExchangeRate).toString(10);
         },
 
-        onPreGSTChange: function() {
+        onPreGSTChange: function () {
             // this.getView().getModel().refresh(true);
             // MOD006 - bandana - 31 05 2021
             if (this.appState.invDoc.header.invType === "CN" && this.appState.invDoc.header.postGstAmt > 0) {
@@ -900,7 +909,7 @@ debugger
         },
 
         // Function to calculate sgd equivalent when currency is other than SGD //
-        onChangePreGST: function(oEvent) {
+        onChangePreGST: function (oEvent) {
 
             var oValueBeforeGST = oEvent.getParameter("newValue");
             var oGST = this.appState.invDoc.header.gstAmt;
@@ -913,7 +922,7 @@ debugger
         },
 
         // Function to calculate sgd equivalent when currency is other than SGD //
-        onChangeGST: function(oEvent) {
+        onChangeGST: function (oEvent) {
             var oValueBeforeGST = this.appState.invDoc.header.preGstAmt;
             var oGST = oEvent.getParameter("newValue");
             var oValueAfterGST = this.getView().byId("AfterGSTAmount");
@@ -921,7 +930,7 @@ debugger
             var oValuePostGst = +oValueBeforeGST + +oGST;
         },
 
-        handleAddAutoPostingAORNA: function(sLinkTo) {
+        handleAddAutoPostingAORNA: function (sLinkTo) {
             //bug fixed by swami on 03.07.2020
             if (sLinkTo === "AOR") {
                 this.appState.addBlankAor(sLinkTo);
@@ -931,11 +940,11 @@ debugger
                 this.appState.removeAor(0);
             }
         },
-        handleAddPostingDetailNA: function(oEvent) {
+        handleAddPostingDetailNA: function (oEvent) {
             this.appState.addBlankOthers();
         },
 
-        getVendorDialog: function() {
+        getVendorDialog: function () {
             var oView = this.getView();
             if (!this._valueHelpDialogVendor) {
                 this._valueHelpDialogVendor = sap.ui.xmlfragment(
@@ -946,18 +955,18 @@ debugger
             // });
         },
 
-        _onInputValueHelpVendor: function(oEvent) {
+        _onInputValueHelpVendor: function (oEvent) {
             this.getVendor("");
             this.getVendorDialog().open();
         },
 
-        handleSearchVendor: function(oEvent) {
+        handleSearchVendor: function (oEvent) {
             var sValue = oEvent.getParameter("value");
             var filters = [];
             if (sValue !== undefined) {
                 var filter = [new sap.ui.model.Filter("stcd1", sap.ui.model.FilterOperator.Contains, sValue),
-                    new sap.ui.model.Filter("lifnr", sap.ui.model.FilterOperator.Contains, sValue),
-                    new sap.ui.model.Filter("name", sap.ui.model.FilterOperator.Contains, sValue)
+                new sap.ui.model.Filter("lifnr", sap.ui.model.FilterOperator.Contains, sValue),
+                new sap.ui.model.Filter("name", sap.ui.model.FilterOperator.Contains, sValue)
                 ];
                 filters = new sap.ui.model.Filter(filter, false);
             }
@@ -971,13 +980,13 @@ debugger
 
         },
 
-        handleSuggestionVendor: function(oEvent) {
+        handleSuggestionVendor: function (oEvent) {
             var sValue = oEvent.getParameter("value");
             var oVendorModel = this.getModel("VendorVH");
             var data = oVendorModel.getData();
             var sValue_low = sValue.toLowerCase();
             var sValue_high = sValue.toUpperCase();
-            var result = data.filter(function(e) {
+            var result = data.filter(function (e) {
                 return e.name.includes(sValue_low) || e.name.includes(sValue_high);
             });
             this.getView().getModel("VendorSugg").setData(result);
@@ -989,13 +998,13 @@ debugger
             }
         },
 
-        onChangeVendor: function(oEvent) {
+        onChangeVendor: function (oEvent) {
             var oVendorModel = this.getModel("VendorVH");
             var data = oVendorModel.getData();
             var sValue = oEvent.getParameter("value");
             var sValue_low = sValue.toLowerCase();
             var sValue_high = sValue.toUpperCase();
-            var result = data.filter(function(e) {
+            var result = data.filter(function (e) {
                 return e.name.includes(sValue_low) || e.name.includes(sValue_high);
             });
             this.appState.invDoc.header.vendorId = result[0].lifnr;
@@ -1004,7 +1013,7 @@ debugger
             this.appState.invDoc.header.vendorUen = result[0].stcd1;
         },
 
-        onVendorSugItemSelect: function(oEvent) {
+        onVendorSugItemSelect: function (oEvent) {
             if (oEvent.getParameters().selectedItem !== null) {
                 var id = oEvent.getParameters().selectedItem.getBindingContext("VendorSugg").getObject().lifnr;
                 var nameint = oEvent.getParameters().selectedItem.getBindingContext("VendorSugg").getObject().name;
@@ -1020,7 +1029,7 @@ debugger
             }
         },
 
-        getVendor: function(mParameter) {
+        getVendor: function (mParameter) {
             this.appState.loadVendor(mParameter)
                 .then(oAction => {
                     var oVendorModel = this.getModel("VendorVH");
@@ -1030,7 +1039,7 @@ debugger
                 });
         },
 
-        getcompanyCode: function(mParameter) {
+        getcompanyCode: function (mParameter) {
             this.appState.loadcompanyCode(mParameter)
                 .then(oAction => {
                     var ocompCodeModel = this.getModel("CompanyCode");
@@ -1040,10 +1049,10 @@ debugger
                 });
         },
 
-        getInvType: function(oTRmode) {
+        getInvType: function (oTRmode) {
             this.appState.loadInvType({
-                    gvTrmode: oTRmode
-                })
+                gvTrmode: oTRmode
+            })
                 .then(oAction => {
                     var oInvtypModel = this.getModel("InvTypeVH");
                     oInvtypModel.setData(oAction);
@@ -1051,7 +1060,7 @@ debugger
                 });
         },
 
-        _setupObservable: function() {
+        _setupObservable: function () {
             const oController = this;
             // State
             this._uiState = mobx.observable({
@@ -1258,21 +1267,21 @@ debugger
                                     this._oLocalModel.setProperty("/NATotalAmountBeforeGst", this._uiState
                                         .na.totalAmountBeforeGst);
                                 }, {
-                                    name: "updateNaSum"
-                                }
+                                name: "updateNaSum"
+                            }
                             );
                             break;
                     }
 
                 }, {
-                    name: "watchLinkTo"
-                }
+                name: "watchLinkTo"
+            }
             );
             this._uiModel = new MobxModel(this._uiState);
             this.getView().setModel(this._uiModel, "ui");
         },
 
-        _refreshProcurementDetails: function(sLinkTo) {
+        _refreshProcurementDetails: function (sLinkTo) {
             if (sLinkTo !== "POWO") {
                 this._oLocalModel.setProperty("/ToInvoiceLinkPOWO", []);
                 const po = this._oPowoModel;
@@ -1295,7 +1304,7 @@ debugger
             this.updateApproversList();
         },
 
-        handleShowCreditNotes: function() {
+        handleShowCreditNotes: function () {
             // Toggle "Add Credit Note" button visibility
             if (this.appState.invDoc.header.invType === "CN") {
                 mobx.set(this.appState.view, "addLnkInvTab", true);
@@ -1304,11 +1313,11 @@ debugger
             }
         },
 
-        getPaymentRequest: function(oPurchasingGroup, oInvType) {
+        getPaymentRequest: function (oPurchasingGroup, oInvType) {
             this.appState.loadPaymentRequest({
-                    purchGrp: oPurchasingGroup,
-                    invType: oInvType
-                })
+                purchGrp: oPurchasingGroup,
+                invType: oInvType
+            })
                 .then(oAction => {
                     var oPaymentRequestModel = this.getModel("PaymentRequestVH");
                     oPaymentRequestModel.setData(oAction);
@@ -1316,13 +1325,13 @@ debugger
                 });
         },
 
-        handleSearchVendor: function(oEvent) {
+        handleSearchVendor: function (oEvent) {
             var sValue = oEvent.getParameter("value");
             var filters = [];
             if (sValue !== undefined) {
                 var filter = [new sap.ui.model.Filter("stcd1", sap.ui.model.FilterOperator.Contains, sValue),
-                    new sap.ui.model.Filter("lifnr", sap.ui.model.FilterOperator.Contains, sValue),
-                    new sap.ui.model.Filter("name", sap.ui.model.FilterOperator.Contains, sValue)
+                new sap.ui.model.Filter("lifnr", sap.ui.model.FilterOperator.Contains, sValue),
+                new sap.ui.model.Filter("name", sap.ui.model.FilterOperator.Contains, sValue)
                 ];
                 filters = new sap.ui.model.Filter(filter, false);
             }
@@ -1336,7 +1345,7 @@ debugger
 
         },
 
-        handleSearchPaymentRequest: function(oEvent) {
+        handleSearchPaymentRequest: function (oEvent) {
             if (oEvent.getSource().getId() === "idOther") {
                 this.sValue = oEvent.getParameter("newValue");
             } else {
@@ -1358,11 +1367,11 @@ debugger
             }), FilterType.Application);
         },
 
-        getInitialFilter: function() {
+        getInitialFilter: function () {
             return new Filter("vendorId", FilterOperator.Contains, this.searchvendorpayr);
         },
 
-        _getFreeText: function(sValue) {
+        _getFreeText: function (sValue) {
             return new Filter({
                 filters: [
                     new Filter("invRefnum", FilterOperator.Contains, sValue),
@@ -1374,7 +1383,7 @@ debugger
             });
         },
 
-        getPaymentDialog: function() {
+        getPaymentDialog: function () {
             var oView = this.getView();
             if (!this._mDialog) {
                 this._mDialog = sap.ui.xmlfragment(
@@ -1385,21 +1394,21 @@ debugger
             return this._mDialog;
         },
 
-        onCopyPaymentRequest: function(oEvent) {
+        onCopyPaymentRequest: function (oEvent) {
             var oDesc = this.appState.aux.invoiceType.descriptionOf(this.appState.invDoc.header.invType);
             var oTemp = this.getView().getModel("Temp");
             oTemp.setProperty("/invTypDesc", oDesc);
             this.getPaymentDialog().open();
         },
 
-        onConfirmCopyPaymentRequest: function(oEvent) {
+        onConfirmCopyPaymentRequest: function (oEvent) {
             // var oclonedPAYR = this.getView().byId("clonedPAYR").getValue();
             var oclonedPAYR = sap.ui.getCore().byId("clonedPAYR").getValue();
             this.appState.clonePAYR({
-                    GV_CLONEINVOICE_NUM: oclonedPAYR,
-                    GV_INV_TYPE_UI: this.appState.invDoc.header.invType,
-                    GT_ROLES: this.masterRoles
-                })
+                GV_CLONEINVOICE_NUM: oclonedPAYR,
+                GV_INV_TYPE_UI: this.appState.invDoc.header.invType,
+                GT_ROLES: this.masterRoles
+            })
                 .then(oAction => {
                     this.extractAndDisplayActionResponse(oAction);
                     if (oAction.responseCode !== "ERROR") {
@@ -1419,18 +1428,18 @@ debugger
                 }).catch(this.popupSystemError.bind(this));
         },
 
-        onCloseCloneDialog: function() {
+        onCloseCloneDialog: function () {
             // this.getView().getModel("inv").setProperty("/invDoc/header/InvoiceReference", null);
             // var approvalDialog = sap.ui.xmlfragment("sg.gov.jtc.JTC-InvoiceApp.view.dialogCopyPaymentRequest", this.getView()
             //     .getController());
             this.oPayReqDialog.close();
         },
 
-        handleCancelSearch: function() {
+        handleCancelSearch: function () {
             this._pDialog.close();
         },
 
-        getPaymentValueDialog: function() {
+        getPaymentValueDialog: function () {
             var oView = this.getView();
             if (!this._pDialog) {
                 this._pDialog = sap.ui.xmlfragment(
@@ -1442,14 +1451,14 @@ debugger
             // });
         },
 
-        _onInputValueHelpPaymentRequest: function(oEvent) {
+        _onInputValueHelpPaymentRequest: function (oEvent) {
             var oPurchasingGroup = this.appState.invDoc.header.purchGrp;
             var oInvType = this.appState.invDoc.header.invType;
             this.getPaymentRequest(oPurchasingGroup, oInvType);
             this.getPaymentValueDialog().open();
         },
 
-        handleCloseVendor: function(oEvent) {
+        handleCloseVendor: function (oEvent) {
             // var sFieldId = oEvent.getSource().data("/invDoc/header/vendorId");
             var oField = this.getView().byId("vendorid");
             var oFieldName = this.getView().byId("vendorName");
@@ -1478,7 +1487,7 @@ debugger
         },
 
         //Get fragment by the fragment id and value
-        _getFragmentElementById: function(fragmentId, viewElementID) {
+        _getFragmentElementById: function (fragmentId, viewElementID) {
             return sap.ui.core.Fragment.byId(this.createId(fragmentId), viewElementID);
         },
 
@@ -1495,7 +1504,7 @@ debugger
         //     }
         // },
 
-        onPaymentRequestSelect: function(oEvent) {
+        onPaymentRequestSelect: function (oEvent) {
             var oField = sap.ui.getCore().byId("clonedPAYR");
             // const oSelectedItem = oEvent.getSource;
             // if (oSelectedItem) {
@@ -1507,8 +1516,8 @@ debugger
         },
 
         // Bandana 13.06.2021
-        handleSelectCreditPaymentFlag: function(bSelected, sFlag) {
-        	debugger
+        handleSelectCreditPaymentFlag: function (bSelected, sFlag) {
+            debugger
             // var oFlag = oEvent.getSource().getSelectedIndex();
             switch (sFlag) {
                 case "duedateFlg":
@@ -1527,7 +1536,7 @@ debugger
             }
         },
 
-        handleOpenDocument: function(sModule, sDocumentNo) {
+        handleOpenDocument: function (sModule, sDocumentNo) {
             let sDocType = "";
             if (sModule === "GR/SE") {
                 const oGrExtra = _.find(this.appState.invDoc.linkPo.grExtra, {
@@ -1540,7 +1549,7 @@ debugger
             this.navToRelatedDocument(sModule, sDocumentNo, sDocType);
         },
 
-        doActionAppState: function(mParameters) {
+        doActionAppState: function (mParameters) {
             return new Promise((resolve, reject) => {
                 if (_.isEmpty(this.appState.invDoc.header)) {
                     reject("Invoic header is blank. Action cannot continue.");
@@ -1600,7 +1609,7 @@ debugger
 
                 // Remarks as a parameter
                 const aRemarksSplit = this.appState.invDoc.remarks.match(/.{1,132}/g) || [];
-                const remarksTab = aRemarksSplit.map(function(value) {
+                const remarksTab = aRemarksSplit.map(function (value) {
                     return {
                         tdformat: "*",
                         tdline: value
@@ -1658,7 +1667,7 @@ debugger
             });
         },
 
-        getActionField: function(sResponseData, sFieldName) {
+        getActionField: function (sResponseData, sFieldName) {
             //const aResponseData = JSON.parse(sResponseData);
             //swami 28.09.2020 replace control character
             const aResponseData = JSON.parse(sResponseData.replace(/[^\x20-\x7E]/gmi, ""));
@@ -1667,7 +1676,7 @@ debugger
             }).get("value", "[]").value());
         },
 
-        extractAndDisplayActionResponse: function(oAction) {
+        extractAndDisplayActionResponse: function (oAction) {
 
             // console.log(`${oAction.action} response code: `, oAction.responseCode);
             // console.log(`${oAction.action} response message: `, oAction.responseMessage);
@@ -1706,7 +1715,7 @@ debugger
             }
         },
 
-        convertToUiMessage: function(oMessage) {
+        convertToUiMessage: function (oMessage) {
             let sMessageType = MessageType.None;
             switch (oMessage.type) {
                 case "E":
@@ -1733,27 +1742,27 @@ debugger
             });
         },
 
-        removeDuplicateMessages: function(oMessageManager) {
+        removeDuplicateMessages: function (oMessageManager) {
             const oMessageModel = oMessageManager.getMessageModel();
             const aUniqueMessages = _.uniqBy(oMessageModel.getData(), "message");
             oMessageManager.removeAllMessages();
             oMessageModel.setData(aUniqueMessages);
         },
 
-        handleGrCheckboxSelectAll: function(oEvent) {
+        handleGrCheckboxSelectAll: function (oEvent) {
             const sSelected = oEvent.getParameter("selected") ? "X" : "";
             this.appState.invDoc.linkPo.gr.forEach(oGr => {
                 oGr.selcl = sSelected;
             });
         },
 
-        afterGrSelectionChanged: function() {
+        afterGrSelectionChanged: function () {
             const oController = this._oView.getController();
             this.appState.updateApproversList();
 
         },
 
-        handleGrCheckbox: function(oEvent) {
+        handleGrCheckbox: function (oEvent) {
             try {
                 const oGr = oEvent.getSource().getBindingContext().getObject();
                 if (oGr) {
@@ -1775,8 +1784,8 @@ debugger
             // this.afterGrSelectionChanged();
         },
 
-        handleAddPowo: function(oEvent) {
-            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/POWOSearch"], function(POWOSearch) {
+        handleAddPowo: function (oEvent) {
+            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/POWOSearch"], function (POWOSearch) {
 
                 if (!this.powoSearch) {
                     this.powoSearch = new POWOSearch();
@@ -1824,7 +1833,7 @@ debugger
             }.bind(this));
         },
 
-        handleRemovePowo: function(oEvent) {
+        handleRemovePowo: function (oEvent) {
             //swami 23.11.2020 reset default exp type uat issue
             this.appState.invDoc.header.expenseType = "";
             this.appState.invDoc.header.subexpenseType = "";
@@ -1835,11 +1844,11 @@ debugger
 
         },
 
-        handleAddAor: function() {
+        handleAddAor: function () {
             this.appState.addBlankAor();
         },
 
-        handleDeleteAor: function(oEvent) {
+        handleDeleteAor: function (oEvent) {
             //swami 23.11.2020 reset default exp type uat issue
             this.appState.invDoc.header.expenseType = "";
             this.appState.invDoc.header.subexpenseType = "";
@@ -1852,20 +1861,20 @@ debugger
             }
         },
 
-        onChangeTaxCode: function(oEvent) {
-        	
-        	//{I-CR333"
-			var taxCode = oEvent.getParameter("selectedItem").getBindingContext().getObject("TaxCode").slice(1,2); //Dropdown
-			var currGST  = this.appState.aux.gst; //Back end maping table
-			this.appState.validateGST(taxCode, currGST);
-			//}I-CR333"
-			
+        onChangeTaxCode: function (oEvent) {
+
+            //{I-CR333"
+            var taxCode = oEvent.getParameter("selectedItem").getBindingContext().getObject("TaxCode").slice(1, 2); //Dropdown
+            var currGST = this.appState.aux.gst; //Back end maping table
+            this.appState.validateGST(taxCode, currGST);
+            //}I-CR333"
+
             if (this.appState.invDoc.header.invType === "PI") {
                 this.appState.updateApproversList();
             }
         },
 
-        popupSystemError: function() {
+        popupSystemError: function () {
             const sSystemError = "System error. Try again or contact system administrator.";
             MessageBox.error(sSystemError, {
                 styleClass: this.contentDensityClass
@@ -1876,7 +1885,7 @@ debugger
             }));
         },
 
-        handleOpenDocument: function(sModule, sDocumentNo) {
+        handleOpenDocument: function (sModule, sDocumentNo) {
             let sDocType = "";
             if (sModule === "GR/SE") {
                 const oGrExtra = _.find(this.appState.invDoc.linkPo.grExtra, {
@@ -1888,20 +1897,20 @@ debugger
             }
             this.navToRelatedDocument(sModule, sDocumentNo, sDocType);
         },
-        handleValueHelpAor: function(oEvent) {
+        handleValueHelpAor: function (oEvent) {
             const sourceObject = oEvent.getSource().getBindingContext().getObject();
             if (!sourceObject) {
                 console.error("Source object for AOR value help cannot be determined.");
                 return;
             }
-            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/ValueHelpAOR"], function(ValueHelpAOR) {
+            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/ValueHelpAOR"], function (ValueHelpAOR) {
                 if (!this.valueHelpAOR) {
                     this.valueHelpAOR = new ValueHelpAOR();
                 }
                 //Swami 01.10.2020 pur grp parameter is added
                 this.valueHelpAOR.open(this.getView(), this.appState.invDoc.header.invId, this.appState
-                        .invDoc.header
-                        .purchGrp)
+                    .invDoc.header
+                    .purchGrp)
                     .then(sAorNo => {
                         if (sourceObject) {
                             sourceObject.banfnRx = sAorNo;
@@ -1910,13 +1919,13 @@ debugger
             }.bind(this));
         },
 
-        handleValueHelpFundCategory: function(oEvent) {
+        handleValueHelpFundCategory: function (oEvent) {
             const sourceObject = oEvent.getSource().getBindingContext().getObject();
             if (!sourceObject) {
                 console.error("Source object for Funding Category value help cannot be determined.");
                 return;
             }
-            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/ValueHelpFundCategory"], function(
+            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/ValueHelpFundCategory"], function (
                 ValueHelpFundCategory) {
                 if (!this.valueHelpFundCategory) {
                     this.valueHelpFundCategory = new ValueHelpFundCategory();
@@ -1929,9 +1938,9 @@ debugger
                                 "buildingRx",
                                 "reobjectentityRx", "imkey", "realEstate"
                             ]
-                            .forEach(prop => {
-                                sourceObject[prop] = "";
-                            });
+                                .forEach(prop => {
+                                    sourceObject[prop] = "";
+                                });
                             sourceObject.fundCategory = oFundCategory.ktext;
                             sourceObject.assetNo = oFundCategory.asset;
                             sourceObject.subAssetNo = oFundCategory.assetSubNumber;
@@ -1959,18 +1968,18 @@ debugger
             }.bind(this));
         },
 
-        onLiveChangeUPPER: function(oEvent) {
+        onLiveChangeUPPER: function (oEvent) {
             var input = oEvent.getSource();
             input.setValue(input.getValue().toUpperCase());
         },
 
-        handleValueHelpGL: function(oEvent, sLinkInvoice) {
+        handleValueHelpGL: function (oEvent, sLinkInvoice) {
             const sourceObject = oEvent.getSource().getBindingContext().getObject();
             if (!sourceObject) {
                 console.error("Source object for GL value help cannot be determined.");
                 return;
             }
-            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/ValueHelpGL2"], function(ValueHelpGL2) {
+            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/ValueHelpGL2"], function (ValueHelpGL2) {
                 if (!this.valueHelpGL2) {
                     this.valueHelpGL2 = new ValueHelpGL2();
                 }
@@ -1997,13 +2006,13 @@ debugger
 
         // Value Help: Cost Center
 
-        handleValueHelpCostCenter: function(oEvent, sLinkInvoice) {
+        handleValueHelpCostCenter: function (oEvent, sLinkInvoice) {
             const sourceObject = oEvent.getSource().getBindingContext().getObject();
             if (!sourceObject) {
                 console.error("Source object for Cost Center value help cannot be determined.");
                 return;
             }
-            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/ValueHelpCostCenter2"], function(
+            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/ValueHelpCostCenter2"], function (
                 ValueHelpCostCenter2) {
                 if (!this.valueHelpCostCenter2) {
                     this.valueHelpCostCenter2 = new ValueHelpCostCenter2();
@@ -2031,13 +2040,13 @@ debugger
 
         // Value Help: Asset
 
-        handleValueHelpAsset: function(oEvent, sLinkInvoice) {
+        handleValueHelpAsset: function (oEvent, sLinkInvoice) {
             const sourceObject = oEvent.getSource().getBindingContext().getObject();
             if (!sourceObject) {
                 console.error("Source object for asset value help cannot be determined.");
                 return;
             }
-            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/ValueHelpAsset2"], function(ValueHelpAsset2) {
+            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/ValueHelpAsset2"], function (ValueHelpAsset2) {
                 "use strict";
                 if (!this.valueHelpAsset2) {
                     this.valueHelpAsset2 = new ValueHelpAsset2();
@@ -2066,7 +2075,7 @@ debugger
         },
 
         //Value Help for Real Estate
-        handleValueHelpRE: function(oEvent, sLinkTo) {
+        handleValueHelpRE: function (oEvent, sLinkTo) {
             const source = oEvent.getSource();
             const sourceObject = oEvent.getSource().getBindingContext().getObject();
             if (!sourceObject) {
@@ -2079,7 +2088,7 @@ debugger
                 Land: sourceObject.land,
                 RentalObject: sourceObject.reobjectentity
             };
-            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/RealEstate"], function(RealEstate) {
+            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/RealEstate"], function (RealEstate) {
                 if (!this.oRealEstate) {
                     this.oRealEstate = new RealEstate(this.getView());
                 }
@@ -2098,7 +2107,7 @@ debugger
                     });
             }.bind(this));
         },
-        onDeleteAttachment: function(oEvent) {
+        onDeleteAttachment: function (oEvent) {
             console.log("Delete Attachment");
             // Upload attachments
             const oFiles = this.uploadCollection.getItems();
@@ -2107,16 +2116,16 @@ debugger
             }
         },
 
-        onFileRenamed: function(oEvent) {},
+        onFileRenamed: function (oEvent) { },
 
-        onUploadComplete: function(oEvent) {
+        onUploadComplete: function (oEvent) {
             this.onUploadCompleteBase(oEvent)
                 .then(() => {
                     //Any processing after upload, we will put here
                 });
         },
 
-        handleDeleteNALine: function(oEvent) {
+        handleDeleteNALine: function (oEvent) {
             //swami 23.11.2020 reset default exp type uat issue
             this.appState.invDoc.header.expenseType = "";
             this.appState.invDoc.header.subexpenseType = "";
@@ -2130,9 +2139,9 @@ debugger
 
         },
 
-        handleTemplateAOR: function(oEvent) {
+        handleTemplateAOR: function (oEvent) {
             sap.ui.jsfragment("templateFragmentAOR", {
-                createContent: function(oController) {
+                createContent: function (oController) {
                     const column1 = "banfn";
                     const column2 = "fundCategory";
                     const column3 = "assetNo";
@@ -2209,129 +2218,129 @@ debugger
                         showHeader: false,
                         placement: "Bottom",
                         content: new sap.m.VBox({
-                                items: [
-                                    new FileUploader(this.createId("idUploaderAOR1"), {
-                                        uploadUrl: "",
-                                        buttonText: "Upload Posting Details",
-                                        fileType: "xlsx",
-                                        maximumFileSize: 1,
-                                        buttonOnly: true,
-                                        style: "Transparent",
-                                        multiple: false,
-                                        icon: "sap-icon://upload",
-                                        change: function(e) {
-                                            var file = e.getParameter(
-                                                    "files") && e
+                            items: [
+                                new FileUploader(this.createId("idUploaderAOR1"), {
+                                    uploadUrl: "",
+                                    buttonText: "Upload Posting Details",
+                                    fileType: "xlsx",
+                                    maximumFileSize: 1,
+                                    buttonOnly: true,
+                                    style: "Transparent",
+                                    multiple: false,
+                                    icon: "sap-icon://upload",
+                                    change: function (e) {
+                                        var file = e.getParameter(
+                                            "files") && e
                                                 .getParameter("files")[0];
-                                            if (file && window.FileReader) {
-                                                var reader = new FileReader();
-                                                reader.onload = function(
-                                                    event) {
-                                                    try {
-                                                        var data = new Uint8Array(
-                                                            event.target
+                                        if (file && window.FileReader) {
+                                            var reader = new FileReader();
+                                            reader.onload = function (
+                                                event) {
+                                                try {
+                                                    var data = new Uint8Array(
+                                                        event.target
                                                             .result
-                                                        );
-                                                        var workbook =
-                                                            XLSX.read(
-                                                                data, {
-                                                                    type: "array"
-                                                                });
-                                                        const oExcelData =
-                                                            XLSX
+                                                    );
+                                                    var workbook =
+                                                        XLSX.read(
+                                                            data, {
+                                                            type: "array"
+                                                        });
+                                                    const oExcelData =
+                                                        XLSX
                                                             .utils.sheet_to_json(
                                                                 workbook
-                                                                .Sheets[
-                                                                    workbook
+                                                                    .Sheets[
+                                                                workbook
                                                                     .SheetNames[
-                                                                        0
-                                                                    ]], {
-                                                                    header: "A"
-                                                                });
-                                                        let countAOR =
-                                                            this.appState
+                                                                0
+                                                                ]], {
+                                                                header: "A"
+                                                            });
+                                                    let countAOR =
+                                                        this.appState
                                                             .invDoc.linkAor
                                                             .length;
 
-                                                        //Use fuzzy logic to convert tax code description to tax code sequence
-                                                        //and get the equivalent SAP 2-character tax code
-                                                        const aTaxCode =
-                                                            mobx.toJS(
-                                                                this.appState
+                                                    //Use fuzzy logic to convert tax code description to tax code sequence
+                                                    //and get the equivalent SAP 2-character tax code
+                                                    const aTaxCode =
+                                                        mobx.toJS(
+                                                            this.appState
                                                                 .aux
                                                                 .taxCode
                                                                 .taxCodes, {
-                                                                    detectCycles: false
-                                                                });
-                                                        const
-                                                            fuseTaxCode =
+                                                            detectCycles: false
+                                                        });
+                                                    const
+                                                        fuseTaxCode =
                                                             new Fuse(
                                                                 aTaxCode, {
-                                                                    shouldSort: true,
-                                                                    tokenize: true,
-                                                                    matchAllTokens: true,
-                                                                    threshold: 0.6,
-                                                                    location: 0,
-                                                                    distance: 100,
-                                                                    maxPatternLength: 32,
-                                                                    minMatchCharLength: 1,
-                                                                    keys: [
-                                                                        "TaxCodeDescription"
-                                                                    ]
-                                                                });
+                                                                shouldSort: true,
+                                                                tokenize: true,
+                                                                matchAllTokens: true,
+                                                                threshold: 0.6,
+                                                                location: 0,
+                                                                distance: 100,
+                                                                maxPatternLength: 32,
+                                                                minMatchCharLength: 1,
+                                                                keys: [
+                                                                    "TaxCodeDescription"
+                                                                ]
+                                                            });
 
-                                                        //For each row (except the header) in the excel sheet, create an AOR entry
-                                                        const
-                                                            oExcelDataCopy =
+                                                    //For each row (except the header) in the excel sheet, create an AOR entry
+                                                    const
+                                                        oExcelDataCopy =
                                                             _.drop(
                                                                 oExcelData
                                                             ); //drop the header row
-                                                        const
-                                                            oInvoiceLinkAORToAdd =
+                                                    const
+                                                        oInvoiceLinkAORToAdd =
                                                             _.map(
                                                                 oExcelDataCopy,
                                                                 (item) => {
                                                                     const
                                                                         step1 =
-                                                                        _
-                                                                        .mapKeys(
-                                                                            item,
-                                                                            (
-                                                                                value,
-                                                                                key
-                                                                            ) =>
                                                                             _
-                                                                            .get(
-                                                                                oColMapping,
-                                                                                key,
-                                                                                key
-                                                                            )
-                                                                        );
+                                                                                .mapKeys(
+                                                                                    item,
+                                                                                    (
+                                                                                        value,
+                                                                                        key
+                                                                                    ) =>
+                                                                                        _
+                                                                                            .get(
+                                                                                                oColMapping,
+                                                                                                key,
+                                                                                                key
+                                                                                            )
+                                                                                );
                                                                     const
                                                                         step2 =
-                                                                        _
-                                                                        .mapValues(
-                                                                            step1,
-                                                                            (
-                                                                                value
-                                                                            ) =>
                                                                             _
-                                                                            .toString(
-                                                                                value
-                                                                            )
-                                                                        );
+                                                                                .mapValues(
+                                                                                    step1,
+                                                                                    (
+                                                                                        value
+                                                                                    ) =>
+                                                                                        _
+                                                                                            .toString(
+                                                                                                value
+                                                                                            )
+                                                                                );
                                                                     let
                                                                         step3 =
-                                                                        _
-                                                                        .defaults({},
-                                                                            step2,
-                                                                            this
-                                                                            .appState
-                                                                            .blankOtherEntry
-                                                                        );
+                                                                            _
+                                                                                .defaults({},
+                                                                                    step2,
+                                                                                    this
+                                                                                        .appState
+                                                                                        .blankOtherEntry
+                                                                                );
                                                                     if (
                                                                         step3
-                                                                        .assetNo !==
+                                                                            .assetNo !==
                                                                         ""
                                                                     ) {
                                                                         step3
@@ -2357,7 +2366,7 @@ debugger
                                                                             "";
                                                                     } else if (
                                                                         step3
-                                                                        .glAccount !==
+                                                                            .glAccount !==
                                                                         ""
                                                                     ) {
                                                                         step3
@@ -2368,7 +2377,7 @@ debugger
                                                                             "";
                                                                         if (
                                                                             step3
-                                                                            .costCenter !==
+                                                                                .costCenter !==
                                                                             ""
                                                                         ) {
                                                                             step3
@@ -2396,41 +2405,41 @@ debugger
                                                                             // 12.05.2021 - Real Estate Issue
                                                                             if (
                                                                                 step3
-                                                                                .realEstate ===
+                                                                                    .realEstate ===
                                                                                 ""
                                                                             ) {
                                                                                 if (
                                                                                     step3
-                                                                                    .estate
+                                                                                        .estate
                                                                                 ) {
                                                                                     step3
                                                                                         .realEstate =
                                                                                         step3
-                                                                                        .estate;
+                                                                                            .estate;
                                                                                 } else if (
                                                                                     step3
-                                                                                    .building
+                                                                                        .building
                                                                                 ) {
                                                                                     step3
                                                                                         .realEstate =
                                                                                         step3
-                                                                                        .building;
+                                                                                            .building;
                                                                                 } else if (
                                                                                     step3
-                                                                                    .land
+                                                                                        .land
                                                                                 ) {
                                                                                     step3
                                                                                         .realEstate =
                                                                                         step3
-                                                                                        .land;
+                                                                                            .land;
                                                                                 } else if (
                                                                                     step3
-                                                                                    .reobjectentity
+                                                                                        .reobjectentity
                                                                                 ) {
                                                                                     step3
                                                                                         .realEstate =
                                                                                         step3
-                                                                                        .reobjectentity;
+                                                                                            .reobjectentity;
                                                                                 }
                                                                             }
                                                                             // 12.05.2021 - Real Estate Issue
@@ -2439,27 +2448,27 @@ debugger
                                                                     step3
                                                                         .lineNumber =
                                                                         _
-                                                                        .toString(++
-                                                                            countAOR
-                                                                        );
+                                                                            .toString(++
+                                                                                countAOR
+                                                                            );
                                                                     step3
                                                                         .itemno =
                                                                         countAOR *
                                                                         10;
                                                                     if (
                                                                         typeof step3
-                                                                        .preGstAmt ===
+                                                                            .preGstAmt ===
                                                                         "string"
                                                                     ) {
                                                                         step3
                                                                             .preGstAmt =
                                                                             parseFloat(
                                                                                 step3
-                                                                                .preGstAmt
-                                                                                .replace(
-                                                                                    /,/g,
-                                                                                    ""
-                                                                                )
+                                                                                    .preGstAmt
+                                                                                    .replace(
+                                                                                        /,/g,
+                                                                                        ""
+                                                                                    )
                                                                             );
                                                                     }
 
@@ -2475,18 +2484,18 @@ debugger
 
                                                                     const
                                                                         searchResultTax =
-                                                                        fuseTaxCode
-                                                                        .list.filter(
-                                                                            function(
-                                                                                e
-                                                                            ) {
-                                                                                return e
-                                                                                    .TaxCode
-                                                                                    .includes(
-                                                                                        step3
-                                                                                        .taxDescr
-                                                                                    );
-                                                                            });
+                                                                            fuseTaxCode
+                                                                                .list.filter(
+                                                                                    function (
+                                                                                        e
+                                                                                    ) {
+                                                                                        return e
+                                                                                            .TaxCode
+                                                                                            .includes(
+                                                                                                step3
+                                                                                                    .taxDescr
+                                                                                            );
+                                                                                    });
 
                                                                     //end of change
                                                                     if (
@@ -2495,114 +2504,114 @@ debugger
                                                                         step3
                                                                             .taxDescr =
                                                                             _
-                                                                            .get(
-                                                                                searchResultTax,
-                                                                                "0.Sequence",
-                                                                                step3
-                                                                                .taxDescr
-                                                                            );
+                                                                                .get(
+                                                                                    searchResultTax,
+                                                                                    "0.Sequence",
+                                                                                    step3
+                                                                                        .taxDescr
+                                                                                );
                                                                         step3
                                                                             .taxCode =
                                                                             _
-                                                                            .get(
-                                                                                searchResultTax,
-                                                                                "0.TaxCode",
-                                                                                step3
-                                                                                .taxCode
-                                                                            );
+                                                                                .get(
+                                                                                    searchResultTax,
+                                                                                    "0.TaxCode",
+                                                                                    step3
+                                                                                        .taxCode
+                                                                                );
                                                                     }
                                                                     return step3;
                                                                 });
 
-                                                        const linkAor =
-                                                            this.appState
+                                                    const linkAor =
+                                                        this.appState
                                                             .invDoc.linkAor;
-                                                        /* //Swami 19.04.2021 fixed infinite loop
-                                                        if (linkAor.length ===
-                                                            1) {
-                                                            if (!linkAor[0].banfn) {
-                                                                this.appState.invDoc
-                                                                    .linkAor.clear();
-                                                            }
+                                                    /* //Swami 19.04.2021 fixed infinite loop
+                                                    if (linkAor.length ===
+                                                        1) {
+                                                        if (!linkAor[0].banfn) {
+                                                            this.appState.invDoc
+                                                                .linkAor.clear();
                                                         }
-														*/
+                                                    }
+                                                    */
 
-                                                        //Swami 19.04.2021 fixed infinite loop    
-                                                        //{
-                                                        this.appState.invDoc
-                                                            .linkAor.clear();
-                                                        //} 
+                                                    //Swami 19.04.2021 fixed infinite loop    
+                                                    //{
+                                                    this.appState.invDoc
+                                                        .linkAor.clear();
+                                                    //} 
 
-                                                        const copyAOR =
-                                                            _.cloneDeep(
-                                                                mobx.toJS(
-                                                                    this
+                                                    const copyAOR =
+                                                        _.cloneDeep(
+                                                            mobx.toJS(
+                                                                this
                                                                     .appState
                                                                     .invDoc
                                                                     .linkAor
-                                                                ));
-                                                        const newAOR =
-                                                            copyAOR.concat(
-                                                                oInvoiceLinkAORToAdd
-                                                            );
-                                                        this.appState.setLinkAor(
-                                                            newAOR);
-                                                        //Clear the content of the FileUploader
-                                                        this._popoverTemplateAOR
-                                                            .getContent()[
-                                                                0].getItems()[
-                                                                0]
-                                                            .clear();
-                                                    } catch (error) {
-                                                        MessageBox.error(
-                                                            "Failed to read excel file.", {
-                                                                styleClass: this
-                                                                    .contentDensityClass
-                                                            });
-                                                    }
-                                                }.bind(oController);
-                                                reader.readAsArrayBuffer(
-                                                    file);
-                                            }
-                                            oController._popoverTemplateAOR
-                                                .close();
-                                        },
-                                        typeMissmatch: function(oEvent) {
-                                            MessageBox.error(
-                                                `${oEvent.getParameter("fileName")} doesn't seem to be an Excel file.`, {
-                                                    styleClass: this.contentDensityClass
-                                                });
+                                                            ));
+                                                    const newAOR =
+                                                        copyAOR.concat(
+                                                            oInvoiceLinkAORToAdd
+                                                        );
+                                                    this.appState.setLinkAor(
+                                                        newAOR);
+                                                    //Clear the content of the FileUploader
+                                                    this._popoverTemplateAOR
+                                                        .getContent()[
+                                                        0].getItems()[
+                                                        0]
+                                                        .clear();
+                                                } catch (error) {
+                                                    MessageBox.error(
+                                                        "Failed to read excel file.", {
+                                                        styleClass: this
+                                                            .contentDensityClass
+                                                    });
+                                                }
+                                            }.bind(oController);
+                                            reader.readAsArrayBuffer(
+                                                file);
                                         }
-                                    }),
-                                    new sap.m.Button(this.createId(
-                                        "btnDownloadTemplateAOR1"), {
-                                        text: "Download Template",
-                                        icon: "sap-icon://download",
-                                        type: "Transparent",
-                                        width: "180px",
-                                        press: function(oEvent) {
-                                            const aorLines = this.appState.invDoc
-                                                .linkAor
-                                                .filter(oAor => !_.isEmpty(
-                                                    oAor.accntAssign))
-                                                .map(oAOR => _.pick(oAOR,
-                                                    aColumns.map(
-                                                        c => c.property
-                                                    )));
-                                            new SpreadSheet({
-                                                workbook: {
-                                                    columns: aColumns,
-                                                    context: {
-                                                        sheetName: "Template_Aor"
-                                                    }
-                                                },
-                                                dataSource: aorLines,
-                                                fileName: "Template_Aor.xlsx"
-                                            }).build();
-                                        }.bind(oController)
-                                    }).addStyleClass("jtcInvActionSheetButton")
-                                ]
-                            }) //.addStyleClass("sapUiContentPadding") swami
+                                        oController._popoverTemplateAOR
+                                            .close();
+                                    },
+                                    typeMissmatch: function (oEvent) {
+                                        MessageBox.error(
+                                            `${oEvent.getParameter("fileName")} doesn't seem to be an Excel file.`, {
+                                            styleClass: this.contentDensityClass
+                                        });
+                                    }
+                                }),
+                                new sap.m.Button(this.createId(
+                                    "btnDownloadTemplateAOR1"), {
+                                    text: "Download Template",
+                                    icon: "sap-icon://download",
+                                    type: "Transparent",
+                                    width: "180px",
+                                    press: function (oEvent) {
+                                        const aorLines = this.appState.invDoc
+                                            .linkAor
+                                            .filter(oAor => !_.isEmpty(
+                                                oAor.accntAssign))
+                                            .map(oAOR => _.pick(oAOR,
+                                                aColumns.map(
+                                                    c => c.property
+                                                )));
+                                        new SpreadSheet({
+                                            workbook: {
+                                                columns: aColumns,
+                                                context: {
+                                                    sheetName: "Template_Aor"
+                                                }
+                                            },
+                                            dataSource: aorLines,
+                                            fileName: "Template_Aor.xlsx"
+                                        }).build();
+                                    }.bind(oController)
+                                }).addStyleClass("jtcInvActionSheetButton")
+                            ]
+                        }) //.addStyleClass("sapUiContentPadding") swami
                     });
                 }
             });
@@ -2613,9 +2622,9 @@ debugger
             this._popoverTemplateAOR.openBy(oEvent.getSource());
         },
 
-        handleTemplateNA: function(oEvent) {
+        handleTemplateNA: function (oEvent) {
             sap.ui.jsfragment("templateFragment", {
-                createContent: function(oController) {
+                createContent: function (oController) {
 
                     const column1 = "assetNo";
                     const column2 = "subAssetNo";
@@ -2693,32 +2702,32 @@ debugger
                                     style: "Transparent",
                                     multiple: false,
                                     icon: "sap-icon://upload",
-                                    change: function(e) {
+                                    change: function (e) {
                                         var file = e.getParameter(
-                                                "files") && e
-                                            .getParameter("files")[0];
+                                            "files") && e
+                                                .getParameter("files")[0];
                                         if (file && window.FileReader) {
                                             var reader = new FileReader();
-                                            reader.onload = function(
+                                            reader.onload = function (
                                                 event) {
                                                 try {
                                                     var data = new Uint8Array(
                                                         event.target
-                                                        .result
+                                                            .result
                                                     );
                                                     var workbook =
                                                         XLSX.read(
                                                             data, {
-                                                                type: "array"
-                                                            });
+                                                            type: "array"
+                                                        });
                                                     const oExcelData =
                                                         XLSX
-                                                        .utils.sheet_to_json(
-                                                            workbook
-                                                            .Sheets[
+                                                            .utils.sheet_to_json(
                                                                 workbook
-                                                                .SheetNames[
-                                                                    0
+                                                                    .Sheets[
+                                                                workbook
+                                                                    .SheetNames[
+                                                                0
                                                                 ]], {
                                                                 header: "A"
                                                             });
@@ -2729,23 +2738,23 @@ debugger
 
                                                     let countNA =
                                                         this.appState
-                                                        .invDoc.linkNa
-                                                        .length;
+                                                            .invDoc.linkNa
+                                                            .length;
 
                                                     //Use fuzzy logic to convert tax code description to tax code sequence
                                                     //and get the equivalent SAP 2-character tax code
                                                     const aTaxCode =
                                                         mobx.toJS(
                                                             this.appState
-                                                            .aux
-                                                            .taxCode
-                                                            .taxCodes, {
-                                                                detectCycles: false
-                                                            });
+                                                                .aux
+                                                                .taxCode
+                                                                .taxCodes, {
+                                                            detectCycles: false
+                                                        });
                                                     const
                                                         fuseTaxCode =
-                                                        new Fuse(
-                                                            aTaxCode, {
+                                                            new Fuse(
+                                                                aTaxCode, {
                                                                 shouldSort: true,
                                                                 tokenize: true,
                                                                 matchAllTokens: true,
@@ -2762,97 +2771,66 @@ debugger
                                                     //For each row (except the header) in the excel sheet, create an NA entry
                                                     const
                                                         oExcelDataCopy =
-                                                        _.drop(
-                                                            oExcelData
-                                                        ); //drop the header row
+                                                            _.drop(
+                                                                oExcelData
+                                                            ); //drop the header row
                                                     const
                                                         oInvoiceLinkNAToAdd =
-                                                        _.map(
-                                                            oExcelDataCopy,
-                                                            (item) => {
-                                                                const
-                                                                    step1 =
-                                                                    _
-                                                                    .mapKeys(
-                                                                        item,
-                                                                        (
-                                                                            value,
-                                                                            key
-                                                                        ) =>
-                                                                        _
-                                                                        .get(
-                                                                            oColMapping,
-                                                                            key,
-                                                                            key
-                                                                        )
-                                                                    );
-                                                                const
-                                                                    step2 =
-                                                                    _
-                                                                    .mapValues(
-                                                                        step1,
-                                                                        (
-                                                                            value
-                                                                        ) =>
-                                                                        _
-                                                                        .toString(
-                                                                            value
-                                                                        )
-                                                                    );
-                                                                let
-                                                                    step3 =
-                                                                    _
-                                                                    .defaults({},
-                                                                        step2,
-                                                                        this
-                                                                        .appState
-                                                                        .blankOtherEntry
-                                                                    );
-                                                                if (
-                                                                    step3
-                                                                    .assetNo !==
-                                                                    ""
-                                                                ) {
-                                                                    step3
-                                                                        .accntAssign =
-                                                                        "ASSET";
-                                                                    step3
-                                                                        .glAccount =
-                                                                        "";
-                                                                    step3
-                                                                        .costCenter =
-                                                                        "";
-                                                                    step3
-                                                                        .estate =
-                                                                        "";
-                                                                    step3
-                                                                        .building =
-                                                                        "";
-                                                                    step3
-                                                                        .land =
-                                                                        "";
-                                                                    step3
-                                                                        .reobjectentity =
-                                                                        "";
-                                                                } else if (
-                                                                    step3
-                                                                    .glAccount !==
-                                                                    ""
-                                                                ) {
-                                                                    step3
-                                                                        .assetNo =
-                                                                        "";
-                                                                    step3
-                                                                        .subAssetNo =
-                                                                        "";
+                                                            _.map(
+                                                                oExcelDataCopy,
+                                                                (item) => {
+                                                                    const
+                                                                        step1 =
+                                                                            _
+                                                                                .mapKeys(
+                                                                                    item,
+                                                                                    (
+                                                                                        value,
+                                                                                        key
+                                                                                    ) =>
+                                                                                        _
+                                                                                            .get(
+                                                                                                oColMapping,
+                                                                                                key,
+                                                                                                key
+                                                                                            )
+                                                                                );
+                                                                    const
+                                                                        step2 =
+                                                                            _
+                                                                                .mapValues(
+                                                                                    step1,
+                                                                                    (
+                                                                                        value
+                                                                                    ) =>
+                                                                                        _
+                                                                                            .toString(
+                                                                                                value
+                                                                                            )
+                                                                                );
+                                                                    let
+                                                                        step3 =
+                                                                            _
+                                                                                .defaults({},
+                                                                                    step2,
+                                                                                    this
+                                                                                        .appState
+                                                                                        .blankOtherEntry
+                                                                                );
                                                                     if (
                                                                         step3
-                                                                        .costCenter !==
+                                                                            .assetNo !==
                                                                         ""
                                                                     ) {
                                                                         step3
                                                                             .accntAssign =
-                                                                            "GLCC";
+                                                                            "ASSET";
+                                                                        step3
+                                                                            .glAccount =
+                                                                            "";
+                                                                        step3
+                                                                            .costCenter =
+                                                                            "";
                                                                         step3
                                                                             .estate =
                                                                             "";
@@ -2865,139 +2843,170 @@ debugger
                                                                         step3
                                                                             .reobjectentity =
                                                                             "";
-                                                                    } else {
+                                                                    } else if (
                                                                         step3
-                                                                            .accntAssign =
-                                                                            "GLRE";
+                                                                            .glAccount !==
+                                                                        ""
+                                                                    ) {
                                                                         step3
-                                                                            .costCenter =
+                                                                            .assetNo =
                                                                             "";
-                                                                        // 12.05.2021 - Real Estate Issue
+                                                                        step3
+                                                                            .subAssetNo =
+                                                                            "";
                                                                         if (
                                                                             step3
-                                                                            .realEstate ===
+                                                                                .costCenter !==
                                                                             ""
                                                                         ) {
+                                                                            step3
+                                                                                .accntAssign =
+                                                                                "GLCC";
+                                                                            step3
+                                                                                .estate =
+                                                                                "";
+                                                                            step3
+                                                                                .building =
+                                                                                "";
+                                                                            step3
+                                                                                .land =
+                                                                                "";
+                                                                            step3
+                                                                                .reobjectentity =
+                                                                                "";
+                                                                        } else {
+                                                                            step3
+                                                                                .accntAssign =
+                                                                                "GLRE";
+                                                                            step3
+                                                                                .costCenter =
+                                                                                "";
+                                                                            // 12.05.2021 - Real Estate Issue
                                                                             if (
                                                                                 step3
-                                                                                .estate
-                                                                            ) {
-                                                                                step3
-                                                                                    .realEstate =
-                                                                                    step3
-                                                                                    .estate;
-                                                                            } else if (
-                                                                                step3
-                                                                                .building
-                                                                            ) {
-                                                                                step3
-                                                                                    .realEstate =
-                                                                                    step3
-                                                                                    .building;
-                                                                            } else if (
-                                                                                step3
-                                                                                .land
-                                                                            ) {
-                                                                                step3
-                                                                                    .realEstate =
-                                                                                    step3
-                                                                                    .land;
-                                                                            } else if (
-                                                                                step3
-                                                                                .reobjectentity
-                                                                            ) {
-                                                                                step3
-                                                                                    .realEstate =
-                                                                                    step3
-                                                                                    .reobjectentity;
-                                                                            }
-                                                                        }
-                                                                        // 12.05.2021 - Real Estate Issue
-                                                                    }
-                                                                }
-                                                                step3
-                                                                    .lineNumber =
-                                                                    _
-                                                                    .toString(++
-                                                                        countNA
-                                                                    );
-                                                                step3
-                                                                    .itemno =
-                                                                    countNA *
-                                                                    10;
-                                                                if (
-                                                                    typeof step3
-                                                                    .preGstAmt ===
-                                                                    "string"
-                                                                ) {
-                                                                    step3
-                                                                        .preGstAmt =
-                                                                        parseFloat(
-                                                                            step3
-                                                                            .preGstAmt
-                                                                            .replace(
-                                                                                /,/g,
+                                                                                    .realEstate ===
                                                                                 ""
-                                                                            )
-                                                                        );
-                                                                }
-
-                                                                //fuzzy search, see above definition of fuseTaxCode()
-                                                                // MOD006 - 10.05.2021                                                               // const
-                                                                //     searchResultTax =
-                                                                //     fuseTaxCode
-                                                                //     .search(
-                                                                //         step3
-                                                                //         .taxDescr
-                                                                //     );
-                                                                const
-                                                                    searchResultTax =
-                                                                    fuseTaxCode
-                                                                    .list.filter(
-                                                                        function(
-                                                                            e
-                                                                        ) {
-                                                                            return e
-                                                                                .TaxCode
-                                                                                .includes(
+                                                                            ) {
+                                                                                if (
                                                                                     step3
-                                                                                    .taxDescr
+                                                                                        .estate
+                                                                                ) {
+                                                                                    step3
+                                                                                        .realEstate =
+                                                                                        step3
+                                                                                            .estate;
+                                                                                } else if (
+                                                                                    step3
+                                                                                        .building
+                                                                                ) {
+                                                                                    step3
+                                                                                        .realEstate =
+                                                                                        step3
+                                                                                            .building;
+                                                                                } else if (
+                                                                                    step3
+                                                                                        .land
+                                                                                ) {
+                                                                                    step3
+                                                                                        .realEstate =
+                                                                                        step3
+                                                                                            .land;
+                                                                                } else if (
+                                                                                    step3
+                                                                                        .reobjectentity
+                                                                                ) {
+                                                                                    step3
+                                                                                        .realEstate =
+                                                                                        step3
+                                                                                            .reobjectentity;
+                                                                                }
+                                                                            }
+                                                                            // 12.05.2021 - Real Estate Issue
+                                                                        }
+                                                                    }
+                                                                    step3
+                                                                        .lineNumber =
+                                                                        _
+                                                                            .toString(++
+                                                                                countNA
+                                                                            );
+                                                                    step3
+                                                                        .itemno =
+                                                                        countNA *
+                                                                        10;
+                                                                    if (
+                                                                        typeof step3
+                                                                            .preGstAmt ===
+                                                                        "string"
+                                                                    ) {
+                                                                        step3
+                                                                            .preGstAmt =
+                                                                            parseFloat(
+                                                                                step3
+                                                                                    .preGstAmt
+                                                                                    .replace(
+                                                                                        /,/g,
+                                                                                        ""
+                                                                                    )
+                                                                            );
+                                                                    }
+
+                                                                    //fuzzy search, see above definition of fuseTaxCode()
+                                                                    // MOD006 - 10.05.2021                                                               // const
+                                                                    //     searchResultTax =
+                                                                    //     fuseTaxCode
+                                                                    //     .search(
+                                                                    //         step3
+                                                                    //         .taxDescr
+                                                                    //     );
+                                                                    const
+                                                                        searchResultTax =
+                                                                            fuseTaxCode
+                                                                                .list.filter(
+                                                                                    function (
+                                                                                        e
+                                                                                    ) {
+                                                                                        return e
+                                                                                            .TaxCode
+                                                                                            .includes(
+                                                                                                step3
+                                                                                                    .taxDescr
+                                                                                            );
+                                                                                    });
+                                                                    // MOD006 - 10.05.2021 
+                                                                    if (
+                                                                        searchResultTax
+                                                                    ) {
+                                                                        step3
+                                                                            .taxDescr =
+                                                                            _
+                                                                                .get(
+                                                                                    searchResultTax,
+                                                                                    "0.Sequence",
+                                                                                    step3
+                                                                                        .taxDescr
                                                                                 );
-                                                                        });
-                                                                // MOD006 - 10.05.2021 
-                                                                if (
-                                                                    searchResultTax
-                                                                ) {
-                                                                    step3
-                                                                        .taxDescr =
-                                                                        _
-                                                                        .get(
-                                                                            searchResultTax,
-                                                                            "0.Sequence",
-                                                                            step3
-                                                                            .taxDescr
-                                                                        );
-                                                                    step3
-                                                                        .taxCode =
-                                                                        _
-                                                                        .get(
-                                                                            searchResultTax,
-                                                                            "0.TaxCode",
-                                                                            step3
-                                                                            .taxCode
-                                                                        );
-                                                                }
-                                                                return step3;
-                                                            });
+                                                                        step3
+                                                                            .taxCode =
+                                                                            _
+                                                                                .get(
+                                                                                    searchResultTax,
+                                                                                    "0.TaxCode",
+                                                                                    step3
+                                                                                        .taxCode
+                                                                                );
+                                                                    }
+                                                                    return step3;
+                                                                });
 
                                                     //Swami 02.10.2020 to delete empty row        
                                                     const linkNa =
                                                         this.appState
-                                                        .invDoc.linkNa;
+                                                            .invDoc.linkNa;
                                                     if (linkNa.length ===
                                                         1) {
                                                         if (!linkNa[
-                                                                0].accntAssign) {
+                                                            0].accntAssign) {
                                                             this.appState
                                                                 .invDoc
                                                                 .linkNa
@@ -3009,9 +3018,9 @@ debugger
                                                         _.cloneDeep(
                                                             mobx.toJS(
                                                                 this
-                                                                .appState
-                                                                .invDoc
-                                                                .linkNa
+                                                                    .appState
+                                                                    .invDoc
+                                                                    .linkNa
                                                             ));
                                                     //start of change
                                                     // const newNA =
@@ -3031,15 +3040,15 @@ debugger
                                                     //Clear the content of the FileUploader
                                                     this._popoverTemplate
                                                         .getContent()[
-                                                            0].getItems()[
-                                                            0]
+                                                        0].getItems()[
+                                                        0]
                                                         .clear();
                                                 } catch (error) {
                                                     MessageBox.error(
                                                         "Failed to read excel file.", {
-                                                            styleClass: this
-                                                                .contentDensityClass
-                                                        });
+                                                        styleClass: this
+                                                            .contentDensityClass
+                                                    });
                                                 }
                                             }.bind(oController);
                                             reader.readAsArrayBuffer(
@@ -3047,11 +3056,11 @@ debugger
                                         }
                                         oController._popoverTemplate.close();
                                     },
-                                    typeMissmatch: function(oEvent) {
+                                    typeMissmatch: function (oEvent) {
                                         MessageBox.error(
                                             `${oEvent.getParameter("fileName")} doesn't seem to be an Excel file.`, {
-                                                styleClass: this.contentDensityClass
-                                            });
+                                            styleClass: this.contentDensityClass
+                                        });
                                     }
                                 }),
                                 new sap.m.Button(this.createId(
@@ -3060,7 +3069,7 @@ debugger
                                     icon: "sap-icon://download",
                                     type: "Transparent",
                                     width: "180px",
-                                    press: function(oEvent) {
+                                    press: function (oEvent) {
                                         const naLines = this.appState.invDoc
                                             .linkNa
                                             .filter(oNa => !_.isEmpty(
@@ -3095,11 +3104,11 @@ debugger
 
         },
 
-        handleTrainingPress: function(oEvent) {
+        handleTrainingPress: function (oEvent) {
             // this.handleNotYetImplemented(oEvent);
             sap.ui.require([
                 "sg/gov/jtc/JTC-InvoiceApp/controller/TrainingInformation"
-            ], function(TrainingInformation) {
+            ], function (TrainingInformation) {
                 if (!this.trainingInformationDialog) {
                     this.trainingInformationDialog = new TrainingInformation(this.getView());
                 }
@@ -3108,7 +3117,7 @@ debugger
                     .then(this.updateTrainingInformation.bind(this));
             }.bind(this));
         },
-        updateTrainingInformation: function(aTrainingInfo) {
+        updateTrainingInformation: function (aTrainingInfo) {
             // this._oTrainingInformationModel.setProperty("/TrainingInformationInternal", aTrainingInfo);
             // For link to AOR and NA, update sub tables
             this.appState.view.procurementDetailsBusy = true;
@@ -3128,13 +3137,13 @@ debugger
             // }).then(this.updateProcurementDetails.bind(this));
         },
 
-        onExit: function() {
+        onExit: function () {
             if (this.trainingInformationDialog) {
                 this.trainingInformationDialog.destroy(true);
             }
         },
 
-        handleChangeExpenseType: function(oEvent) {
+        handleChangeExpenseType: function (oEvent) {
             this.getView().byId("sel-expense-type").setValueState(sap.ui.core.ValueState.None);
             // try {
             //     const oExpenseType = oEvent.getParameter("selectedItem").getBindingContext().getObject();
@@ -3146,7 +3155,7 @@ debugger
         },
 
         // Save Invoice
-        handleSaveInvoice: function(sOperation) {
+        handleSaveInvoice: function (sOperation) {
             if (sOperation === "SAVE") {
                 this.handleSaveInvoiceActual();
                 return;
@@ -3162,7 +3171,7 @@ debugger
             }
         },
 
-        handleOffsetInvoice: function() {
+        handleOffsetInvoice: function () {
             //Popup to confirm
             new Promise((resolve) => {
                 MessageBox.confirm("Submit for offset? This will clear any link to PO/AOR/Others.", {
@@ -3180,7 +3189,7 @@ debugger
             });
         },
 
-        offsetValidation: function() {
+        offsetValidation: function () {
             // Validation
             const oMessageManager = this.oMessageManager;
             oMessageManager.removeAllMessages();
@@ -3199,7 +3208,7 @@ debugger
             return true;
         },
 
-        handleRerouteInvoice: function() {
+        handleRerouteInvoice: function () {
             const oFiles = this.uploadCollection.getItems();
             if (oFiles.length === 0 && this.appState.invDoc.header.invType !== "PI") {
                 const oMessageManager = this.oMessageManager;
@@ -3216,7 +3225,7 @@ debugger
             }
             sap.ui.require([
                 "sg/gov/jtc/JTC-InvoiceApp/controller/RerouteDialog"
-            ], function(RerouteDialog) {
+            ], function (RerouteDialog) {
                 if (!this._rerouteDialog) {
                     this._rerouteDialog = new RerouteDialog(this.getView());
                 }
@@ -3238,12 +3247,12 @@ debugger
                 const sApprovingAuthority = this.appState.invDoc.header.approveAuth;
 
                 this._rerouteDialog.open(sPurchasingGroup, sStatus, sRemarks, sVerifyingOfficer,
-                        sApprovingAuthority, sinvCat)
+                    sApprovingAuthority, sinvCat)
                     .then(this.afterReroute.bind(this));
             }.bind(this));
         },
 
-        afterReroute: function(bRerouted) {
+        afterReroute: function (bRerouted) {
             if (bRerouted) {
                 const sInvReference = this.appState.invDoc.header.invRefnum;
                 // Upload attachments
@@ -3258,7 +3267,7 @@ debugger
             }
         },
 
-        handleCancelInvoice: function(oEvent) {
+        handleCancelInvoice: function (oEvent) {
             MessageBox.confirm("Are you sure you want to cancel?", {
                 title: "Cancel Invoice",
                 actions: ["Yes", "No"],
@@ -3267,7 +3276,7 @@ debugger
             });
         },
 
-        afterCancelInvoiceConfirmation: function(sResponse) {
+        afterCancelInvoiceConfirmation: function (sResponse) {
             if (sResponse === "Yes") {
                 this.appState.cancelInvoice({})
                     .then(oAction => {
@@ -3279,10 +3288,10 @@ debugger
             }
         },
 
-        handleRequestCancel: function() {
+        handleRequestCancel: function () {
             sap.ui.require([
                 "sg/gov/jtc/JTC-InvoiceApp/controller/RequestCancellation"
-            ], function(RequestCancellation) {
+            ], function (RequestCancellation) {
                 if (!this._requestCancellationDialog) {
                     this._requestCancellationDialog = new RequestCancellation(this.getView());
                 }
@@ -3294,7 +3303,7 @@ debugger
             }.bind(this));
         },
 
-        afterRequestCancellation: function(bCancellationRequested) {
+        afterRequestCancellation: function (bCancellationRequested) {
             if (bCancellationRequested) {
                 // Upload attachments //Bandana 0106
                 const oFiles = this.uploadCollection.getItems();
@@ -3312,7 +3321,7 @@ debugger
 
         // Delete
 
-        handleDeleteInvoice: function(oEvent) {
+        handleDeleteInvoice: function (oEvent) {
             MessageBox.confirm("Are you sure you want to delete?", {
                 title: "Delete Invoice",
                 actions: ["Yes", "No"],
@@ -3321,7 +3330,7 @@ debugger
             });
         },
 
-        afterDeleteInvoiceConfirmation: function(sResponse) {
+        afterDeleteInvoiceConfirmation: function (sResponse) {
             if (sResponse === "Yes") {
                 this.appState.deleteInvoice({})
                     .then(oAction => {
@@ -3334,7 +3343,7 @@ debugger
         },
 
         // Exit
-        handleExit: function() {
+        handleExit: function () {
             //Update the landing page search result list if current invoice being edited is found there
             const invToBeUpdated = _.find(this.appState.invoiceStore.invoices, {
                 InvoiceID: this.appState.invDoc.header.invId
@@ -3354,7 +3363,7 @@ debugger
             }
         },
 
-        handleSaveInvoiceActual: function() {
+        handleSaveInvoiceActual: function () {
             this.appState.saveInvoice()
                 .then(oAction => {
                     this.extractAndDisplayActionResponse(oAction);
@@ -3400,7 +3409,7 @@ debugger
                 .catch(this.popupSystemError.bind(this));
         },
 
-        handleSubmitInvoiceActual: function(mParameters) {
+        handleSubmitInvoiceActual: function (mParameters) {
             if (_.isEmpty(mParameters)) {
                 //Prompt the user whether to continue submit or not (just like in ECC)
                 new Promise((resolve) => {
@@ -3443,7 +3452,7 @@ debugger
                 });
             }
         },
-        handleSubmitInvoiceLatePO: function(mParameters) {
+        handleSubmitInvoiceLatePO: function (mParameters) {
             if (!this.oSubmitDialog) {
                 this.oSubmitDialog = new Dialog({
                     type: DialogType.Standard,
@@ -3486,7 +3495,7 @@ debugger
                             width: "100%",
                             value: this.appState.invDoc.header.poReason,
                             placeholder: "Add note (required)",
-                            liveChange: function(oEvent) {
+                            liveChange: function (oEvent) {
                                 var sText = oEvent.getParameter("value");
                                 this.oSubmitDialog.getBeginButton().setEnabled(sText.length >
                                     0);
@@ -3497,7 +3506,7 @@ debugger
                         type: ButtonType.Emphasized,
                         text: "Submit",
                         enabled: false,
-                        press: function() {
+                        press: function () {
                             var sText = Core.byId("submissionNote").getValue();
                             //MessageToast.show("Note is: " + sText);
                             this.appState.invDoc.header.poReason = sText;
@@ -3508,7 +3517,7 @@ debugger
                     }),
                     endButton: new Button({
                         text: "Cancel",
-                        press: function() {
+                        press: function () {
                             this.oSubmitDialog.close();
                         }.bind(this)
                     })
@@ -3518,7 +3527,7 @@ debugger
             this.oSubmitDialog.getBeginButton().setEnabled(this.appState.invDoc.header.poReason.length > 0);
             this.oSubmitDialog.open();
         },
-        submitFrontendValidation: function() {
+        submitFrontendValidation: function () {
             /* to be uncommented when release expe type changes by swami 15.10.2020 */
             const oMessageManager = this.oMessageManager;
             oMessageManager.removeAllMessages();
@@ -3558,7 +3567,7 @@ debugger
             return true;
         },
 
-        doActualSubmit: function(mParameters) {
+        doActualSubmit: function (mParameters) {
             this.appState.submitInvoice(mParameters)
                 .then(oAction => {
                     if (oAction.responseCode === "OK") {
@@ -3566,11 +3575,11 @@ debugger
                             new Promise((resolve) => {
                                 MessageBox.confirm(
                                     "The payment has multiple assignees for different contracts.", {
-                                        title: "Choose Action",
-                                        actions: ["Continue", "Exit"],
-                                        onClose: resolve,
-                                        styleClass: this.contentDensityClass
-                                    });
+                                    title: "Choose Action",
+                                    actions: ["Continue", "Exit"],
+                                    onClose: resolve,
+                                    styleClass: this.contentDensityClass
+                                });
                             }).then(sAnswer => {
                                 if (sAnswer === "Continue") {
                                     this.doActualSubmit(_.assign(mParameters, {
@@ -3584,11 +3593,11 @@ debugger
                         if (oAction.responseMessage === "POPUP=FUTURE_REMARKS") {
                             const dPowoDate = this.getActionField(oAction.responseData, "GV_PO_DATE");
                             const aRemarks = this.getActionField(oAction.responseData, "GT_TABLE_LINE3");
-                            const sRemark = aRemarks.reduce(function(remark, oRemark) {
+                            const sRemark = aRemarks.reduce(function (remark, oRemark) {
                                 return remark + (oRemark.line || "");
                             }, "");
                             return this._getFutureRemarks(this.appState.invDoc.header.invRefdate, dPowoDate,
-                                    sRemark)
+                                sRemark)
                                 .then(sFuturePoRemarks => {
                                     if (sFuturePoRemarks) {
                                         this.doActualSubmit(_.assign(mParameters, {
@@ -3603,11 +3612,11 @@ debugger
                             new Promise((resolve) => {
                                 MessageBox.confirm(
                                     "Please ensure necessary approval is obtained and supporting document is uploaded before clicking ' Continue ' to submit the payment. Otherwise the payment should not be submitted, please click ' Exit '.", {
-                                        title: "Choose Action",
-                                        actions: ["Continue", "Exit"],
-                                        onClose: resolve,
-                                        styleClass: this.contentDensityClass
-                                    });
+                                    title: "Choose Action",
+                                    actions: ["Continue", "Exit"],
+                                    onClose: resolve,
+                                    styleClass: this.contentDensityClass
+                                });
                             }).then(sAnswer => {
                                 if (sAnswer === "Continue") {
                                     this.doActualSubmit(_.assign(mParameters, {
@@ -3645,7 +3654,7 @@ debugger
             //}    
         },
 
-        doActualExit: function() {
+        doActualExit: function () {
             var oHistory = History.getInstance();
             var sPreviousHash = oHistory.getPreviousHash();
             if (sPreviousHash !== undefined) {
@@ -3654,7 +3663,7 @@ debugger
                 this.oRouter.navTo("master", {}, true);
             }
         },
-        handleChangeVerifyingOfficer: function(oEvent) {
+        handleChangeVerifyingOfficer: function (oEvent) {
             this.appState.view.voListIsUpdating = true;
             const sVerifyingOfficer = oEvent.getSource().getSelectedKey();
 
@@ -3687,7 +3696,7 @@ debugger
             this._oHelpModel.setProperty("/ApprovingAuthorities", oNewApprovingAuthorities);
         },
 
-        handleChangeApprovingAuthority: function(oEvent) {
+        handleChangeApprovingAuthority: function (oEvent) {
             this.appState.view.aaListIsUpdating = true;
             this.getView().byId("selApprovingAuthorities").setValueState(sap.ui.core.ValueState.None); //swami 02.08.2020
             const sApprovingAuthority = oEvent.getSource().getSelectedKey();
@@ -3712,8 +3721,8 @@ debugger
             this._oHelpModel.setProperty("/VerifyingOfficers", oNewVerifyingOfficers);
         },
 
-        handleAddCoveringOfficer: function(oCover) {
-            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/CoveringOfficerSearch"], function(
+        handleAddCoveringOfficer: function (oCover) {
+            sap.ui.require(["sg/gov/jtc/JTC-InvoiceApp/controller/CoveringOfficerSearch"], function (
                 CoveringOfficerSearch) {
 
                 if (!this.coveringOfficerSearch) {
@@ -3736,7 +3745,7 @@ debugger
             }.bind(this));
         },
 
-        doActualOffset: function() {
+        doActualOffset: function () {
             this.appState.offsetInvoice()
                 .then(oAction => {
                     this.extractAndDisplayActionResponse(oAction);
@@ -3763,7 +3772,7 @@ debugger
                 })
                 .catch(this.popupSystemError.bind(this));
         },
-        handlePrintInvoice: function(oEvent) {
+        handlePrintInvoice: function (oEvent) {
 
             if (this.appState.invDoc.header.invCategory === "BCI" || this.appState.invDoc.header.invCategory ===
                 "PAYR") // MOD006 
@@ -3779,7 +3788,7 @@ debugger
                 const sFragmentName = "jtc.print.inv.fragment";
                 if (!this._printSheet) {
                     const oPrintController = {
-                        handlePrintFormat: function(oEvent) {
+                        handlePrintFormat: function (oEvent) {
                             const whichButton = oEvent.getSource().getId();
                             let sFormat = "";
                             switch (whichButton) {
@@ -3835,7 +3844,7 @@ debugger
                         }.bind(this)
                     };
                     sap.ui.jsfragment(sFragmentName, {
-                        createContent: function(oController) {
+                        createContent: function (oController) {
 
                             const printSel = new sap.m.ActionSheet(oView.createId("print-select"), {
                                 title: "Select format",
@@ -3871,7 +3880,7 @@ debugger
             }
         },
 
-        handlePrintInvoiceBCI: function(oEvent) {
+        handlePrintInvoiceBCI: function (oEvent) {
 
             let sFormat = "B";
             const sInvoiceID = this.appState.invDoc.header.invId;
@@ -3912,11 +3921,11 @@ debugger
 
         },
 
-        handleRelatedDocuments: function(oEvent) {
+        handleRelatedDocuments: function (oEvent) {
             // this.handleNotYetImplemented(oEvent);
             sap.ui.require([
                 "sg/gov/jtc/JTC-InvoiceApp/controller/RelatedDocumentsDialog"
-            ], function(RelatedDocumentsDialog) {
+            ], function (RelatedDocumentsDialog) {
                 if (!this.relatedDocumentsDialog) {
                     this.relatedDocumentsDialog = new RelatedDocumentsDialog(this.getView());
                 }
@@ -3926,7 +3935,7 @@ debugger
             }.bind(this));
         },
 
-        onMoreInfoPress: function(oEvent) {
+        onMoreInfoPress: function (oEvent) {
             // Create Popover locally
             this._oPopoverDetails = sap.ui.xmlfragment("sg.gov.jtc.JTC-InvoiceApp.view.MoreInfoDialogPAYR",
                 this);
@@ -3938,7 +3947,7 @@ debugger
 
         },
 
-        onChangeUtilityNo: function(utilityNo) {
+        onChangeUtilityNo: function (utilityNo) {
             this.appState.loadAORUTY(utilityNo)
                 .then(oAction => {
                     // var oAORModel = this.getModel("AORUTY");
@@ -3947,11 +3956,11 @@ debugger
                 });
         },
 
-        handleMultiplePayees: function() {
+        handleMultiplePayees: function () {
             // this.handleNotYetImplemented(oEvent);
             sap.ui.require([
                 "sg/gov/jtc/JTC-InvoiceApp/controller/Payee"
-            ], function(Payee) {
+            ], function (Payee) {
                 if (!this.Payee) {
                     this.Payee = new Payee(this.getView());
                 }
@@ -3960,11 +3969,11 @@ debugger
             }.bind(this));
         },
 
-        updateMultiplePayees: function() {
+        updateMultiplePayees: function () {
             //Do nothing, logic moved to Payee.js
         },
 
-        handleContWarn: function(oEvent) {
+        handleContWarn: function (oEvent) {
             //Prompt the user whether to continue submit or not (just like in ECC)
             var aContWarn = this.appState.invDoc.contWarn;
             if (aContWarn.length > 1) {
@@ -3998,7 +4007,7 @@ debugger
                 }
             }
         },
-        handleCAYEWarningBefParkPost: function(oEvent) {
+        handleCAYEWarningBefParkPost: function (oEvent) {
             var aMulPayee = this.appState.invDoc.multiplePayees;
             if (aMulPayee.length > 1 && this.appState.invDoc.header.caye === "Y") {
                 var warnFlag = "N";
@@ -4011,18 +4020,18 @@ debugger
                 if (warnFlag === "Y") {
                     MessageBox.confirm(
                         "This invoice is on Contribute-As-You-Earn (CAYE) scheme.If Medisave contribution is required,please select CPF Vendor 100722 as a payee and indicate amount in the multiple payee table.", {
-                            title: "Message Log",
-                            actions: [sap.m.MessageBox.Action.YES, sap.m.MessageBox.Action.NO],
-                            onClose: function(oAction) {
-                                if (oAction === "YES") {
-                                    if (oEvent === "POST") {
-                                        this.handlePost();
-                                    } else {
-                                        this.handlePark();
-                                    }
+                        title: "Message Log",
+                        actions: [sap.m.MessageBox.Action.YES, sap.m.MessageBox.Action.NO],
+                        onClose: function (oAction) {
+                            if (oAction === "YES") {
+                                if (oEvent === "POST") {
+                                    this.handlePost();
+                                } else {
+                                    this.handlePark();
                                 }
-                            }.bind(this)
-                        });
+                            }
+                        }.bind(this)
+                    });
                 } else {
                     if (oEvent === "POST") {
                         this.handlePost();
@@ -4039,11 +4048,11 @@ debugger
             }
         },
 
-        handlePark: function() {
+        handlePark: function () {
             this.doParkingValidation();
         },
 
-        doParkingValidation: function() {
+        doParkingValidation: function () {
             this.appState.parkInvoiceValidateUTY({})
                 .then(oAction => {
                     this.extractAndDisplayActionResponse(oAction);
@@ -4054,7 +4063,7 @@ debugger
                         // Display dialog box
                         sap.ui.require([
                             "sg/gov/jtc/JTC-InvoiceApp/controller/Park"
-                        ], function(Park) {
+                        ], function (Park) {
                             if (!this.parkDialog) {
                                 this.parkDialog = new Park(this.getView());
                             }
@@ -4067,7 +4076,7 @@ debugger
                 }).catch(this.popupSystemError.bind(this));
         },
 
-        afterParkDialog: function(mParameters) {
+        afterParkDialog: function (mParameters) {
             if (mParameters.bPark) {
                 this.appState.invDoc.remarks = mParameters.remarks;
                 this.appState.invDoc.header.iao = mParameters.invoiceApprovingOfficer;
@@ -4091,11 +4100,11 @@ debugger
             }
         },
 
-        doActualParking: function() {
+        doActualParking: function () {
             return this.appState.parkInvoiceUTY({});
         },
 
-        handleinvoiceReferencechange: function() {
+        handleinvoiceReferencechange: function () {
             if (this.appState.invDoc.header.invoiceReference === "" && this.appState.invDoc.header.invCategory ===
                 "PAYR") {
                 this.appState.hideUnhideCNButtons(this.appState.invDoc.header.invType, "DELETE");
@@ -4124,7 +4133,7 @@ debugger
             }
         },
 
-        displayMessageAndExit: function(sTitle, oAction) {
+        displayMessageAndExit: function (sTitle, oAction) {
 
             if (sTitle !== "Email") {
                 const aGtMessage = this.getActionField(oAction.responseData, "GT_MESSAGE");
@@ -4147,15 +4156,15 @@ debugger
             }
         },
         //{CR323
-		handleChangeInsToFin: function (oEvent) {
-			if(oEvent.getParameters().selectedItem){
-				this.appState.view.insFinVisibleRemark = true; 	
-			}else{
-				this.appState.invDoc.header.instFinRemark = "";
-				this.appState.view.insFinVisibleRemark = false;
-			}
-		},
-		//}CR323
+        handleChangeInsToFin: function (oEvent) {
+            if (oEvent.getParameters().selectedItem) {
+                this.appState.view.insFinVisibleRemark = true;
+            } else {
+                this.appState.invDoc.header.instFinRemark = "";
+                this.appState.view.insFinVisibleRemark = false;
+            }
+        },
+        //}CR323
     });
 
 });
