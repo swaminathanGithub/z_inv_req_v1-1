@@ -7,7 +7,7 @@
 				<!--<Label text="{= ${/view/wfHistorySelected/AgentDesg} + '/' + ${/view/wfHistorySelected/AgentName} + ${/view/wfHistorySelected/AgentDept}}" design='Bold' class='lbl'/>--> <!-- D CR323-->
 				<!--{-I CR323-->
 				<Label text="{= ${/view/wfHistorySelected/AgentDesg} + '/' + ${/view/wfHistorySelected/AgentName} + ${/view/wfHistorySelected/AgentDept}}" design='Bold' class='lbl' visible="{= ${/view/wfHistorySelected/AgentDesg} === null }"/>
-				<Label text="{= ${/view/wfHistorySelected/AgentName} + ${/view/wfHistorySelected/AgentDept}}" design='Bold' class='lbl' visible="{= ${/view/wfHistorySelected/AgentDesg} !== null }"/>
+				<Label text="{= ${/view/wfHistorySelected/AgentDesg} + ' ' + ${/view/wfHistorySelected/AgentName} + ${/view/wfHistorySelected/AgentDept}}" design='Bold' class='lbl' visible="{= ${/view/wfHistorySelected/AgentDesg} !== null }"/>
 				<!--}-I CR323-->
 				
 			</VBox>

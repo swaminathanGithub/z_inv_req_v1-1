@@ -3,8 +3,9 @@
 sap.ui.define([
     "sap/ui/base/ManagedObject",
     "sg/gov/jtc/JTC-InvoiceApp/libs/mobxModel/MobxModel",
+    "sap/m/MessageBox",    
     "sg/gov/jtc/JTC-InvoiceApp/service/InvMaintainService"
-], function (ManagedObject, MobxModel, InvMaintainService) {
+], function (ManagedObject, MobxModel, MessageBox, InvMaintainService) {
     "use strict";
 
     return ManagedObject.extend("sg.gov.jtc.JTC-InvoiceApp.controller.RerouteDialog", {
@@ -19,7 +20,7 @@ sap.ui.define([
             this.takedownObservable();
         },
 
-        handleAfterClose: function() {
+        handleAfterClose: function () {
             this.takedownObservable();
         },
 
@@ -55,7 +56,19 @@ sap.ui.define([
             });
         },
 
-        handleReroute: function(oEvent) {
+        //{I-ITS-113944:PG group validate on reroute
+        handlePurchGrp: function (e) {      
+            debugger      
+            var u = e.getSource();            
+            if (u.getSelectedItem()) {
+            } else {
+                u.setValue("");                                
+                MessageBox.error("Invalid input value");
+            }},
+            //}I-ITS-113944        
+
+        handleReroute: function (oEvent) {
+            debugger            
             const rerouteState = this.rerouteState;
             this.appState.invDoc.remarks = rerouteState.remarks;
             rerouteState.purchGroupInputBusy = true;
@@ -63,11 +76,17 @@ sap.ui.define([
             rerouteState.rerouteDialogBusy = true;
             this.executeReroute()
                 .then(oAction => {
-                    this.view.getController().extractAndDisplayActionResponse(oAction);
+                    this.view.getController().extractAndDisplayActionResponse(oAction);                    
                     if (oAction.responseCode === "OK") {
+                        //{I-ITS-113944:PG group validate on reroute
+                        if (oAction.responseMessage) {
+                            MessageBox.information(oAction.responseMessage);
+                        }
+                        //}I-ITS-113944:PG group validate on reroute    
+
                         this.rerouteDialog.close();
                         //Return true to signal rerouting executed
-                        this.resolveOpenPromise(true);
+                        this.resolveOpenPromise(true);                        
                     }
                     //  { I-MOD006 Start of changes CHOUDHURIB 
                     if (oAction.responseCode === "ERROR" && rerouteState.invCat === "PAYR") {
@@ -75,7 +94,7 @@ sap.ui.define([
                         rerouteState.rerouteDialogBusy = false;
                         this.rerouteDialog.close();
                     }
-                    // End of Changes CHOUDHURIB I-MOD006 }       
+                    // End of Changes CHOUDHURIB I-MOD006 }                           
                 })
                 .catch(() => {
                     this.appState.view.processViewBusy = false;
@@ -101,6 +120,7 @@ sap.ui.define([
                 purchGroup: "",
                 requestor: "",
                 status: "",
+                wfFlag: "",
                 requestors: [],
                 verifyingOfficer: "",
                 verifyingOfficers: [],
@@ -149,7 +169,8 @@ sap.ui.define([
             });
 
             this.disposePurchGroupRx = mobx.autorun(() => {
-                if (!rerouteState.purchGroup && rerouteState.status !== "12") {
+                //if (!rerouteState.purchGroup && rerouteState.status !== "12") { //D-this.handleExit.bind(this);
+                    if (!rerouteState.purchGroup && ( rerouteState.status !== "12" &&  rerouteState.status !== "01") ) { //I-this.handleExit.bind(this);
                     return;
                 }
                 rerouteState.requestorInputBusy = true;
@@ -158,17 +179,17 @@ sap.ui.define([
                 rerouteState.requestor = "";
                 this.retrieveData(rerouteState.purchGroup)
                     .then(oAction => {
-                    	//  { I-MOD006 Start of changes CHOUDHURIB 
-                    	if (rerouteState.invCat === "PAYR"){
-                        this.view.getController().extractAndDisplayActionResponse(oAction);
-                    	}
+                        //  { I-MOD006 Start of changes CHOUDHURIB 
+                        if (rerouteState.invCat === "PAYR") {
+                            this.view.getController().extractAndDisplayActionResponse(oAction);
+                        }
                         // End of Changes CHOUDHURIB I-MOD006 }
                         if (oAction.responseCode === "ERROR") {
                             //  { I-MOD006 Start of changes CHOUDHURIB
-                            if (rerouteState.invCat === "PAYR"){
-                            this.resolveOpenPromise(false);
-                            rerouteState.rerouteDialogBusy = false;
-                            this.rerouteDialog.close();
+                            if (rerouteState.invCat === "PAYR") {
+                                this.resolveOpenPromise(false);
+                                rerouteState.rerouteDialogBusy = false;
+                                this.rerouteDialog.close();
                             }
                             // End of Changes CHOUDHURIB I-MOD006 }   
                             return null;
@@ -177,7 +198,7 @@ sap.ui.define([
                         const aOfficers = oController.getActionField(oAction.responseData, "GT_FIO_LISTBOX");
                         // Draft/Error Draft
                         if (rerouteState.status === "01" || rerouteState.status === "12") {
-                            rerouteState.requestors =  aOfficers;
+                            rerouteState.requestors = aOfficers;
                         }
                         // Pending verification/Pending cancellation
                         if (rerouteState.status === "02" || rerouteState.status === "09") {
@@ -186,8 +207,10 @@ sap.ui.define([
                         }
                         // Pending approval
                         if (rerouteState.status === "03") {
-                            rerouteState.approvingAuthority = "";
+                            //rerouteState.approvingAuthority = "";
                             rerouteState.approvingAuthorities = aOfficers;
+                            const vFioWF = oController.getActionField(oAction.responseData, "GV_FIO_WF_FLAG");
+                            
                         }
                         console.log("Officers: ", aOfficers);
                         const aPurchasingGroups = oController.getActionField(oAction.responseData, "GT_FIO_REROUTE_PURCH_GRP");
@@ -209,7 +232,7 @@ sap.ui.define([
             this.rerouteState = rerouteState;
         },
 
-        takedownObservable: function() {
+        takedownObservable: function () {
             //Run each reaction functions
             [this.disposePurchGroupRx].forEach(fn => {
                 if (typeof fn === "function") {
@@ -228,7 +251,7 @@ sap.ui.define([
         },
 
         executeReroute: function () {
-            return new Promise ((resolve, reject) => {
+            return new Promise((resolve, reject) => {
                 const rerouteState = this.rerouteState;
                 let mParameters = {
                     GV_PURCH_GRP: rerouteState.purchGroup

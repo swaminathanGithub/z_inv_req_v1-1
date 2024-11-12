@@ -810,7 +810,7 @@ sap.ui.define([
             if (u.getSelectedItem()) {
             } else {
                 u.setValue("");                
-                MessageToast.show("Invalid input value");                
+                MessageBox.error("Invalid input value");                
             }
             //}I-ITS-113944
             
@@ -3252,7 +3252,7 @@ sap.ui.define([
             }.bind(this));
         },
 
-        afterReroute: function (bRerouted) {
+        afterReroute: function (bRerouted) {            
             if (bRerouted) {
                 const sInvReference = this.appState.invDoc.header.invRefnum;
                 // Upload attachments

@@ -533,7 +533,6 @@ sap.ui.define([
                 },
                 statusStore: rootStore.createStatusStore(rootStore),
                 view: {
-
                     //{I-CR323
                     insFinVisible: true,
                     insFinVisibleRemark: false,
@@ -2252,7 +2251,7 @@ sap.ui.define([
                     });
                 },
 
-                rerouteInvoice: function(mParameters) {
+                rerouteInvoice: function(mParameters) {                    
                     //Call backend action "REROUTE" to trigger rerouting of invoice
                     this.view.processViewBusy = true;
                     return rootStore.doAction({
@@ -2277,13 +2276,27 @@ sap.ui.define([
                                 }
                             }
                             // End of Changes CHOUDHURIB I-MOD006 }
+                        }                        
+                        //{I-ITS-113944:PG group validate on reroute stop busy indicator and wait
+                        else
+                        {
+                            MessageBox.error(oAction.responseMessage, {
+                            onClose: () => {          
+                                this.view.processViewBusy = false;                          
+                            },
+                            styleClass: this.contentDensityClass
+                            });
+                            this.view.processViewBusy = false;                                
+                            return null;                                
                         }
+                        //}I-ITS-113944:PG group validate on reroute                        
                         this.view.processViewBusy = false;
                         return oAction;
                     });
                 },
 
                 rerouteInvoiceInit: function(mParameters) {
+                    debugger
                     //Call backend action "REROUTE" to retrieve values to be used in popup prior to actual rerouting
                     this.view.processViewBusy = true;
                     return rootStore.doAction({
@@ -4155,6 +4168,7 @@ sap.ui.define([
         },
 
         doAction: function(mParameters, bBareRequest = false) {
+            debugger
             if (_.startsWith(mParameters.action, "~COMMON~") || bBareRequest) {
                 return this.doActionCommon(mParameters);
             }

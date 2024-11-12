@@ -140,5 +140,6 @@ AppStrore<br>- Process.view.xml<br>- process.controller|
 |29.01.2024|*Swami*        |```ITS-100213```      |Payee Rounding error fix|1.Payee.js<br>
 |19.02.2024|*Bong*         |```ITS-99014```       |SAP UI Enhancement|1. style.css|
 |21.07.2024|*Swami*        |```ITS-111053```      |SAP UI Select to Combobox|
-|27.09.2024|*Swami*        |```ITS-113944```      |PG group validate on reroute|1. Create.controller.js and AppStore.js|
+|27.09.2024|*Swami*        |```ITS-113944```      |PG group validate on reroute|1. Create.controller.js,RerouteDialog.js,RerouteDialog.fragment.xls and AppStore.js|
+|29.10.2024|*Swami*        |```ITS-113536```      |Show designation on INV workflow|PopoverSubmit.fragment|
 |DD.MM.YYYY|*<Dev_Name>*   |```<Ticket_No>```     |<Ticket_Description>|<List of object files of change - seperated by tag br|

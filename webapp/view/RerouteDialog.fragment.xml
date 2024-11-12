@@ -9,8 +9,10 @@
                         <Text text="Purchasing Group:" />
                     </VBox>
                     <VBox width="60%">
-                        <!-- ITS-111053 replaced select by ComboBox and removed forceSelection="false" -->
+                        <!-- ITS-111053 replaced select by ComboBox and removed forceSelection="false" -->                        
+                        <!-- ITS-113944:Added change=".handlePurchGrp" -->
                         <ComboBox selectedKey="{reroute>/purchGroup}" items="{reroute>/purchGroups}"
+                             change=".handlePurchGrp"
                              busy="{reroute>/purchGroupInputBusy}">
                             <core:Item key="{reroute>key}" text="{reroute>key}"/>
                         </ComboBox>
