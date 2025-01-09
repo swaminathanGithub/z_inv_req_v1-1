@@ -143,4 +143,6 @@ AppStrore<br>- Process.view.xml<br>- process.controller|
 |27.09.2024|*Swami*        |```ITS-113944```      |PG group validate on reroute|1. Create.controller.js,RerouteDialog.js,RerouteDialog.fragment.xls and AppStore.js|
 |29.10.2024|*Swami*        |```ITS-113536```      |Show designation on INV workflow|PopoverSubmit.fragment|
 |12.11.2024|*Swami*        |```ITS-115889```      |ITS-115889 Unable to reroute WF fix|1.appsstore.js,2.reroutedialog.fragment|
+|18.11.2024|*Swami*        |```ITS-117693```      |ITS-117693 Vendor name display issue for PAYR|
+|09.01.2025|*Swami*        |```CR-340```          |CR-340 - button enable for finance users only|1.appsstore.js
 |DD.MM.YYYY|*<Dev_Name>*   |```<Ticket_No>```     |<Ticket_Description>|<List of object files of change - seperated by tag br|

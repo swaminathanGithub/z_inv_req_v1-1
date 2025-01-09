@@ -1957,8 +1957,16 @@ sap.ui.define([
 
                                 //this.view.InvItemSectionVisible = false;
                                 //if (this.invDoc.header.status === "06") { //ITS-58464
-                                if (this.invDoc.header.status === "06" || this.invDoc.header.status ===
-                                    "07") {
+                                if ((this.invDoc.header.status === "06" || this.invDoc.header.status ===
+                                    "07") 
+                                    //{-CR-340 - button enable for finance users only
+                                    && ( rootStore.appStore.userIsFvo === true || 
+                                         rootStore.appStore.userIsIao === true || 
+                                         rootStore.appStore.userIsIpo === true
+                                       ) 
+                                    )
+                                    //}-CR-340 - button enable for finance users only
+                                    {
                                     this.view.emailButtonVisible = true;
                                 }
                             } else {
