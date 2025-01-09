@@ -533,6 +533,7 @@ sap.ui.define([
                 },
                 statusStore: rootStore.createStatusStore(rootStore),
                 view: {
+                    vWfFlag: true,   //ITS-115889
                     //{I-CR323
                     insFinVisible: true,
                     insFinVisibleRemark: false,
@@ -2306,6 +2307,16 @@ sap.ui.define([
                     }).then(oAction => {
                         //Check and log error messages
                         rootStore.logActionResponse(oAction);
+                        
+                        //{I-ITS-115889 Unable to reroute-WF fix - collcet WF cancel flag from table
+                        if (rootStore.getActionField(oAction.responseData, "GV_FIO_WF_FLAG") === "C"){
+                            this.view.vWfFlag = false;
+                        }
+                        else {
+                            this.view.vWfFlag = true;
+                        }
+                        //}I-ITS-115889 Unable to reroute-WF fix
+
                         if (oAction.responseCode === "OK") {
                             //const aAorProj = rootStore.getActionField(oAction.responseData, "GT_AOR_PROJ");
                         }

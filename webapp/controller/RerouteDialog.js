@@ -207,7 +207,7 @@ sap.ui.define([
                         }
                         // Pending approval
                         if (rerouteState.status === "03") {
-                            //rerouteState.approvingAuthority = "";
+                            //rerouteState.approvingAuthority = ""; ITS-115889 dont clear default AA
                             rerouteState.approvingAuthorities = aOfficers;
                             const vFioWF = oController.getActionField(oAction.responseData, "GV_FIO_WF_FLAG");
                             

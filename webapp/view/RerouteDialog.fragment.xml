@@ -50,7 +50,8 @@
                     <VBox width="60%">
                         <Text text="{reroute>/aaFullname}" visible="{reroute>/aaTextVisible}"/>
                         <!-- ITS-111053 replaced select by ComboBox and removed forceSelection="false" -->
-                        <ComboBox selectedKey="{reroute>/approvingAuthority}" width="19rem" visible="{reroute>/aaSelectVisible}"
+                        <!-- ITS-115889 added editable="{/view/vWfFlag}" -->                        
+                        <ComboBox selectedKey="{reroute>/approvingAuthority}" width="19rem" visible="{reroute>/aaSelectVisible}" editable="{/view/vWfFlag}"
                                 items="{reroute>/approvingAuthorities}" busy="{reroute>/approvingAuthorityInputBusy}">
                             <core:Item key="{reroute>userId}" text="{reroute>fullNm}"/>
                         </ComboBox>

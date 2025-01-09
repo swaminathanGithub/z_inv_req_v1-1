@@ -142,4 +142,5 @@ AppStrore<br>- Process.view.xml<br>- process.controller|
 |21.07.2024|*Swami*        |```ITS-111053```      |SAP UI Select to Combobox|
 |27.09.2024|*Swami*        |```ITS-113944```      |PG group validate on reroute|1. Create.controller.js,RerouteDialog.js,RerouteDialog.fragment.xls and AppStore.js|
 |29.10.2024|*Swami*        |```ITS-113536```      |Show designation on INV workflow|PopoverSubmit.fragment|
+|12.11.2024|*Swami*        |```ITS-115889```      |ITS-115889 Unable to reroute WF fix|1.appsstore.js,2.reroutedialog.fragment|
 |DD.MM.YYYY|*<Dev_Name>*   |```<Ticket_No>```     |<Ticket_Description>|<List of object files of change - seperated by tag br|

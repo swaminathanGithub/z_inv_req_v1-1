@@ -107,10 +107,13 @@
 											<HBox alignItems="Stretch" direction="Row" fitContainer="false" width="auto" height="auto" justifyContent="Start" renderType="Div"
 												visible="true" displayInline="false">
 												<Label text="Vendor Name" class="sapUiTinyMarginTop" required="true" width="210px" textAlign="Begin" textDirection="Inherit" visible="true"/>
+												
+												
+												<!-- ITS-117693Removed selectedKey="{/invDoc/header/vendorId}" -->
 												<Input type="Text" id="vendorName" showValueHelp="true" enabled="{/view/roEditModeFVO}" visible="true" width="340px"
 													valueStateText="Invalid entry" maxLength='80' valueHelpRequest="_onInputValueHelpVendor" showSuggestion="true"
 													suggestionItems="{VendorSugg>/}" suggestionItemSelected="onVendorSugItemSelect" value="{/invDoc/header/vendorNameInt}"
-													liveChange="handleSuggestionVendor" selectedKey="{/invDoc/header/vendorId}" change="onChangeVendor">
+													liveChange="handleSuggestionVendor" change="onChangeVendor">
 													<suggestionItems>
 														<core:Item text="{VendorSugg>name}"/>
 													</suggestionItems>
