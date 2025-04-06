@@ -3545,11 +3545,13 @@ debugger
                         }
                     }
                     this.extractAndDisplayActionResponse(oAction);
-
+                    
+                    //{PR:ITS-124627:Submit WF issue-busy indicator
                     this._pBusyDialog.then(function(oBusyDialog) {
                         debugger
                         oBusyDialog.close();                
                     }.bind(this));
+                    //}PR:ITS-124627
 
                     if (oAction.responseCode === "OK") {
                         // Upload attachments
