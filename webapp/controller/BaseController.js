@@ -5,15 +5,24 @@ sap.ui.define([
     "sap/m/UploadCollectionParameter",
     "sap/m/BusyDialog",
     "sap/m/Dialog"
-], function(Controller, formatter, UploadCollectionParameter, BusyDialog,Dialog) {
+], function (Controller, formatter, UploadCollectionParameter, BusyDialog, Dialog) {
     //Start swami 28/05 busy indication
+    debugger
+
+    //{PR:ITS-124627:Submit WF issue-busy indicator
+    // this._pBusyDialog.then(function (oBusyDialog) {
+    //     debugger
+    //     oBusyDialog.close();
+    // }.bind(this));
+    //}PR:ITS-124627
+
     sap.ui.core.BusyIndicator.show(0);
     //End swami 28/05 busy indication
     var BaseController = Controller.extend("sg.gov.jtc.JTC-InvoiceApp.controller.BaseController", {
         formatter: formatter,
         _bSetUseBatch: true, //dev=false, prod=true
 
-        getEditPostDetailNA: function(sAccountAssignment) {
+        getEditPostDetailNA: function (sAccountAssignment) {
             const postDetail = _.clone(this.getView().getModel("help").getProperty("/EditPostDetailNA"));
             let oEditPostDetailNA = _.find(postDetail, {
                 AccountAssignment: sAccountAssignment
@@ -29,7 +38,7 @@ sap.ui.define([
         //
         // Handler for not yet implemented functions
         //
-        handleNotYetImplemented: function(oEvent) {
+        handleNotYetImplemented: function (oEvent) {
             // const bCompact = !!this.getView().$().closest(".sapUiSizeCompact").length;
             // MessageBox.information(
             // 	"Functionality will be implemented soon.",
@@ -48,7 +57,7 @@ sap.ui.define([
         //
         // Retrieve default timeout for odata read
         //
-        _retrieveOdataReadTimeout: function() {
+        _retrieveOdataReadTimeout: function () {
             try {
                 return parseInt(this.getView().getModel("help").getProperty("/odataReadTimeOut"), 10);
             } catch (ex) {
@@ -56,9 +65,9 @@ sap.ui.define([
             }
         },
 
-        onBuildObjectURLForReview: function(fileMime, fileName, fileDetails, UploadId) {
+        onBuildObjectURLForReview: function (fileMime, fileName, fileDetails, UploadId) {
             var reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (e) {
                 sap.ui.getCore().fileUploadArr.push({
                     "UploadId": UploadId,
                     "MimeType": fileMime,
@@ -71,12 +80,12 @@ sap.ui.define([
             reader.readAsArrayBuffer(fileDetails);
         },
 
-        onReviewFile: function(oEvent) {
+        onReviewFile: function (oEvent) {
             if (sap.ui.getCore().fileUploadArr[0]) {
                 var fileName = oEvent.getSource().getParent().getFileName(),
                     arrFiles = sap.ui.getCore().fileUploadArr;
 
-                arrFiles.forEach(function(file) {
+                arrFiles.forEach(function (file) {
                     if (file.FileName === fileName) {
                         sap.ui.core.util.File.save(file.Blob, file.Name, file.Extention, file.MimeType, true);
                     }
@@ -84,7 +93,7 @@ sap.ui.define([
             }
         },
 
-        onAddAttachment: function(oEvent) {
+        onAddAttachment: function (oEvent) {
             if (!this.invMaintainService) {
                 return;
             }
@@ -127,7 +136,7 @@ sap.ui.define([
                 });
         },
 
-        onStartUpload: function(oEvent) {
+        onStartUpload: function (oEvent) {
             // Resolves to true if upload was triggered, otherwise resolves to false
             return new Promise(resolve => {
                 // const sUploadUrl= `${window.location.origin}/sap/opu/odata/sap/ZMMP_INV_MAINTAIN_SRV/AttachmentListSet(ObjNo='${this.appState.invDoc.header.invId}',Zattchid='0')`;
@@ -169,7 +178,7 @@ sap.ui.define([
             });
         },
 
-        onBeforeUploadStarts: function(oEvent) {
+        onBeforeUploadStarts: function (oEvent) {
             const oUploadCollection = this.getView().byId("UploadCollection");
             if (!oUploadCollection) {
                 console.error("UploadCollection control not found. Attachments not uploaded.");
@@ -237,7 +246,7 @@ sap.ui.define([
             // });
         },
 
-        onUploadCompleteBase: function(oEvent) {
+        onUploadCompleteBase: function (oEvent) {
             this.uploadingFilesCount--;
 
             return new Promise(resolve => {
@@ -258,7 +267,7 @@ sap.ui.define([
             });
         },
 
-        changeDialogButton: function(oDialog) {
+        changeDialogButton: function (oDialog) {
             try {
                 if (oDialog) {
                     this.setDialogButtonType(oDialog._getCancelButton());
@@ -269,7 +278,7 @@ sap.ui.define([
             }
         },
 
-        setDialogButtonType: function(oButton) {
+        setDialogButtonType: function (oButton) {
             try {
                 if (oButton) {
                     oButton.setType("Ghost");
@@ -279,7 +288,7 @@ sap.ui.define([
             }
         },
 
-        navToRelatedDocument: function(sModule, sDocNo, sDocType) {
+        navToRelatedDocument: function (sModule, sDocNo, sDocType) {
             let sAppName = "";
             let sAppPath = "";
             let sAction = "";
@@ -317,14 +326,14 @@ sap.ui.define([
             }
         },
 
-        onNavCrossApp: function(sAppName, sAction, sAppPath) {
+        onNavCrossApp: function (sAppName, sAction, sAppPath) {
             try {
                 const oCrossAppNavigator = sap.ushell.Container.getService("CrossApplicationNavigation");
                 oCrossAppNavigator.isIntentSupported([sAppName + "-" + sAction])
-                    .done(function(aResponses) {
+                    .done(function (aResponses) {
 
                     })
-                    .fail(function() {
+                    .fail(function () {
                         new sap.m.MessageToast("Provide corresponding intent to navigate");
                     });
                 // Generate the Hash to navigate
@@ -345,60 +354,60 @@ sap.ui.define([
             }
         },
         //swami added on 21.06.2020
-        getResourceBundle: function() {
+        getResourceBundle: function () {
             return this.getOwnerComponent().getModel("i18n").getResourceBundle();
         },
-        
+
         //swami added on 02.08.2020
-        onShowValidationErrorMessage: function() {
-			var that = this;
-			if (this.oDialogValidation) {
-				that.getView().removeDependent(that.oDialogValidation);
-				that.oDialogValidation.destroy(true);
-				that.oDialogValidation = null;
-			}
-			if (!this.oDialogValidation) {
-				this.oDialogValidation = new Dialog({
-					resizable: true,
-					content: sap.ui.xmlfragment("sg.gov.jtc.JTC-InvoiceApp.view.dialogMessageValidation", this),
-					state: "Error",
-					title: "Validation",
-					beginButton: new sap.m.Button({
-						press: function() {
-							this.getParent().close();
-							that.oDialogValidation.close();
-						},
-						text: "Close"
-					}),
-					afterClose: function() {
-						that.getView().removeDependent(that.oDialogValidation);
-						that.oDialogValidation.destroy(true);
-						that.oDialogValidation = null;
-					},
-					contentHeight: "300px",
-					contentWidth: "500px",
-					verticalScrolling: false
-				});
-				this.getView().addDependent(that.oDialogValidation);
-				that.oDialogValidation.open();
-			}
-		},
-		getModel: function(sName) {
-			return this.getView().getModel(sName);
-		},
-		setModel: function(oModel, sName) {
-			return this.getView().setModel(oModel, sName);
-		},
-		
-		//swami 27.09.2020 use if required
-        wait: function(ms) {
+        onShowValidationErrorMessage: function () {
+            var that = this;
+            if (this.oDialogValidation) {
+                that.getView().removeDependent(that.oDialogValidation);
+                that.oDialogValidation.destroy(true);
+                that.oDialogValidation = null;
+            }
+            if (!this.oDialogValidation) {
+                this.oDialogValidation = new Dialog({
+                    resizable: true,
+                    content: sap.ui.xmlfragment("sg.gov.jtc.JTC-InvoiceApp.view.dialogMessageValidation", this),
+                    state: "Error",
+                    title: "Validation",
+                    beginButton: new sap.m.Button({
+                        press: function () {
+                            this.getParent().close();
+                            that.oDialogValidation.close();
+                        },
+                        text: "Close"
+                    }),
+                    afterClose: function () {
+                        that.getView().removeDependent(that.oDialogValidation);
+                        that.oDialogValidation.destroy(true);
+                        that.oDialogValidation = null;
+                    },
+                    contentHeight: "300px",
+                    contentWidth: "500px",
+                    verticalScrolling: false
+                });
+                this.getView().addDependent(that.oDialogValidation);
+                that.oDialogValidation.open();
+            }
+        },
+        getModel: function (sName) {
+            return this.getView().getModel(sName);
+        },
+        setModel: function (oModel, sName) {
+            return this.getView().setModel(oModel, sName);
+        },
+
+        //swami 27.09.2020 use if required
+        wait: function (ms) {
             var start = new Date().getTime();
             var end = start;
             while (end < start + ms) {
                 end = new Date().getTime();
             }
         },
-        
+
     });
 
     return BaseController;

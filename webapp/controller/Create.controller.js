@@ -6,6 +6,7 @@ sap.ui.define([
     "sg/gov/jtc/JTC-InvoiceApp/controller/BaseController",
     "sap/ui/core/UIComponent",
     "sap/ui/core/Fragment",
+    "sap/ui/core/syncStyleClass",  // PR:ITS-124627:Submit WF issue-busy indicator
     "sap/ui/core/routing/History",
     "sap/m/MessageToast",
     "sap/m/MessageBox",
@@ -35,7 +36,7 @@ sap.ui.define([
     "sap/m/Text",
     "sap/m/TextArea",
     "sap/ui/model/FilterType"
-], function (BaseController, UIComponent, Fragment, History, MessageToast, MessageBox,
+], function (BaseController, UIComponent, Fragment, syncStyleClass, History, MessageToast, MessageBox,
     Filter, FilterOperator, Spreadsheet, FileUploader, formatter, InvMaintainService,
     InvCommonService, InvApprovalService, RealEstate, CreditNoteVH, MobxModel, Message,
     MessageType, JSONModel, ShareController,
@@ -3568,6 +3569,10 @@ sap.ui.define([
         },
 
         doActualSubmit: function (mParameters) {
+            debugger
+            this.onOpenDialogBusy(mParameters);
+
+            /* 
             this.appState.submitInvoice(mParameters)
                 .then(oAction => {
                     if (oAction.responseCode === "OK") {
@@ -3651,8 +3656,131 @@ sap.ui.define([
                     }
                 })
                 .catch(this.popupSystemError.bind(this));
+            */
+
             //}    
         },
+
+        //{PR:ITS-124627:Submit WF issue-busy indicator 
+        onOpenDialogBusy: function (mParameters) {
+            debugger
+			// load BusyDialog fragment asynchronously
+			if (!this._pBusyDialog) {
+				this._pBusyDialog = Fragment.load({
+					name: "sg.gov.jtc.JTC-InvoiceApp.view.BusyDialog",
+					controller: this
+				}).then(function (oBusyDialog) {
+					this.getView().addDependent(oBusyDialog);
+					syncStyleClass("sapUiSizeCompact", this.getView(), oBusyDialog);
+                    debugger
+					return oBusyDialog;
+				}.bind(this));
+			}
+
+			this._pBusyDialog.then(function(oBusyDialog) {
+                debugger    
+				oBusyDialog.open();
+				this.serverRequest(mParameters);
+			}.bind(this));
+		},
+		serverRequest: function (mParameters) {
+            debugger		
+            this.appState.submitInvoice(mParameters)
+                .then(oAction => {
+                    if (oAction.responseCode === "OK") {
+                        if (oAction.responseMessage === "POPUP=MULTIPLE ASSIGNEES") {
+                            new Promise((resolve) => {
+                                MessageBox.confirm(
+                                    "The payment has multiple assignees for different contracts.", {
+                                    title: "Choose Action",
+                                    actions: ["Continue", "Exit"],
+                                    onClose: resolve,
+                                    styleClass: this.contentDensityClass
+                                });
+                            }).then(sAnswer => {
+                                if (sAnswer === "Continue") {
+                                    this.doActualSubmit(_.assign(mParameters, {
+                                        multipleAssigneesOk: true
+                                    }));
+                                }
+                            });
+                            return null;
+                        }
+
+                        if (oAction.responseMessage === "POPUP=FUTURE_REMARKS") {
+                            const dPowoDate = this.getActionField(oAction.responseData, "GV_PO_DATE");
+                            const aRemarks = this.getActionField(oAction.responseData, "GT_TABLE_LINE3");
+                            const sRemark = aRemarks.reduce(function (remark, oRemark) {
+                                return remark + (oRemark.line || "");
+                            }, "");
+                            return this._getFutureRemarks(this.appState.invDoc.header.invRefdate, dPowoDate,
+                                sRemark)
+                                .then(sFuturePoRemarks => {
+                                    if (sFuturePoRemarks) {
+                                        this.doActualSubmit(_.assign(mParameters, {
+                                            futurePoRemark: sFuturePoRemarks,
+                                            userConfirmed: true
+                                        }));
+                                    }
+                                });
+                        }
+
+                        if (oAction.responseMessage === "POPUP=EXPIRED_CONTRACT") {
+                            new Promise((resolve) => {
+                                MessageBox.confirm(
+                                    "Please ensure necessary approval is obtained and supporting document is uploaded before clicking ' Continue ' to submit the payment. Otherwise the payment should not be submitted, please click ' Exit '.", {
+                                    title: "Choose Action",
+                                    actions: ["Continue", "Exit"],
+                                    onClose: resolve,
+                                    styleClass: this.contentDensityClass
+                                });
+                            }).then(sAnswer => {
+                                if (sAnswer === "Continue") {
+                                    this.doActualSubmit(_.assign(mParameters, {
+                                        ExpiredContractOk: true
+                                    }));
+                                }
+                            });
+                            return null;
+                        }
+
+                    }
+
+                    this.extractAndDisplayActionResponse(oAction);
+
+                    //{PR:ITS-124627:Submit WF issue-busy indicator
+                    this._pBusyDialog.then(function(oBusyDialog) {
+                        debugger
+                        oBusyDialog.close();                
+                    }.bind(this));
+                    //}PR:ITS-124627
+                                        
+                    if (oAction.responseCode === "OK") {
+                        const oFiles = this.uploadCollection.getItems();
+                        if (oFiles.length !== 0) {
+                            // Upload attachments
+                            this.onStartUpload()
+                                .then(bUploadTriggered => {
+                                    MessageBox.information(oAction.responseMessage, {
+                                        onClose: this.handleExit.bind(this),
+                                        styleClass: this.contentDensityClass
+                                    });
+                                    // Retrieve updated attachment list from server
+                                    this.appState.refreshAttachmentList();
+                                });
+                        } else {
+                            MessageBox.information(oAction.responseMessage, {
+                                onClose: this.handleExit.bind(this),
+                                styleClass: this.contentDensityClass
+                            });
+                        }
+                    }
+                })
+                .catch(this.popupSystemError.bind(this));            
+                
+		},
+        //}PR:ITS-124627:Submit WF issue-busy indicator 
+
 
         doActualExit: function () {
             var oHistory = History.getInstance();

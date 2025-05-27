@@ -2,9 +2,10 @@
 <core:FragmentDefinition
 	xmlns="sap.m"
 	xmlns:core="sap.ui.core">
-	<BusyDialog
-		title="Processing Request in Backend"
-		text="Please do not close the window or refresh the page. If the process takes longer, please contact the PROMPT AMS support team."
+	<!-- Commented for ITS-123045 -> title="Processing Request in Backend" -->
+	<BusyDialog		
+		title="Invoice is still being processed!"
+		text="Please do not close the window or refresh the page. If the process takes longer, please contact the PROMPT AMS support team at JTC-SAP_AMS_PROMPT@jtc.gov.sg."
 		showCancelButton="false"
         />
 </core:FragmentDefinition>

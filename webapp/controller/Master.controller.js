@@ -24,6 +24,16 @@ sap.ui.define([
 
     return BaseController.extend("sg.gov.jtc.JTC-InvoiceApp.controller.Master", {
         onInit: function() {
+
+    // {PR:ITS-124627:Submit WF issue-busy indicator
+    if (this._pBusyDialog) {
+    this._pBusyDialog.then(function (oBusyDialog) {
+        debugger
+        oBusyDialog.close();
+    }.bind(this));
+    }
+    // }PR:ITS-124627
+
             this.sUser = "";
             this.dToday = "";
             this.d3MonthsAgo = "";

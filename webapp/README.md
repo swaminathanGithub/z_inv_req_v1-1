@@ -146,4 +146,5 @@ AppStrore<br>- Process.view.xml<br>- process.controller|
 |18.11.2024|*Swami*        |```ITS-117693```      |ITS-117693 Vendor name display issue for PAYR|
 |09.01.2025|*Swami*        |```CR-340```          |CR-340 - button enable for finance users only|1.appsstore.js
 |06.04.2025|*Swami*        |```ITS-124627```      |PR:ITS-124627:Submit WF issue-busy indicator with custom text|1.Process.controller.js,BusiDialog window added
+|26.05.2025|*Swami*        |```ITS-123045```      |Submit WF issue-busy indicator with custom text change    |1.BusyDialog.fragment.xml
 |DD.MM.YYYY|*<Dev_Name>*   |```<Ticket_No>```     |<Ticket_Description>|<List of object files of change - seperated by tag br|
