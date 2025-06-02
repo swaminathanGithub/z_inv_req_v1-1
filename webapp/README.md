@@ -147,5 +147,5 @@ AppStrore<br>- Process.view.xml<br>- process.controller|
 |09.01.2025|*Swami*        |```CR-340```          |CR-340 - button enable for finance users only|1.appsstore.js
 |06.04.2025|*Swami*        |```ITS-124627```      |PR:ITS-124627:Submit WF issue-busy indicator with custom text|1.Process.controller.js,BusiDialog window added
 |26.05.2025|*Swami*        |```ITS-123045```      |Submit WF issue-busy indicator with custom text change    |1.BusyDialog.fragment.xml
-|02.06.2025|*Swami*        |```ITS-132044```      |PR:ITS-132044:Attachment file with hidden char|1.
+|02.06.2025|*Swami*        |```ITS-132044```      |PR:ITS-132044:Attachment file with hidden char|1.BaseController.js
 |DD.MM.YYYY|*<Dev_Name>*   |```<Ticket_No>```     |<Ticket_Description>|<List of object files of change - seperated by tag br|
