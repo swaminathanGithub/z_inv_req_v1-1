@@ -207,7 +207,11 @@ sap.ui.define([
             // let aItems = oUploadCollection.getItems();
 
             // Header Slug
-            const fileName = oEvent.getParameter("fileName");
+            //{ITS-132044
+            // const fileName = oEvent.getParameter("fileName"); commented and added encdoded URI Component
+            const fileName = encodeURIComponent(oEvent.getParameter("fileName"));
+            //}ITS-132044
+
             oEvent.getParameters().addHeaderParameter(new UploadCollectionParameter({
                 name: "slug",
                 value: fileName
