@@ -1,19 +1,33 @@
 {
-  "name": "ui5-jtc-invoice",
-  "version": "1.0.0",
+  "name": "sg.gov.jtc.jtc-invoiceapp",
+  "version": "0.0.1",
   "description": "Invoice application",
-  "main": "index.js",
+  "main": "webapp/index.html",
   "scripts": {
     "startdev": "ui5 serve",
-    "start": "ui5 serve --config ./ui5_ui.yaml",
-    "build": "ui5 build",
-    "deploy": "nwabap upload"
+    "start_old": "ui5 serve --config ./ui5_ui.yaml",
+    "build_old": "ui5 build",
+    "deploy_old": "nwabap upload",
+    "start": "fiori run --open \"test/flpSandbox.html?sap-ui-xx-viewCache=false#app-tile\"",
+    "start-local": "fiori run --config ./ui5-local.yaml --open \"test/flpSandboxMockServer.html?sap-ui-xx-viewCache=false#app-tile\"",
+    "start-noflp": "fiori run --open \"index.html?sap-ui-xx-viewCache=false\"",
+    "start-variants-management": "fiori run --open \"preview.html?sap-ui-xx-viewCache=false&fiori-tools-rta-mode=true&sap-ui-rta-skip-flex-validation=true#preview-app\"",
+    "build": "ui5 build -a --clean-dest --include-task=generateCachebusterInfo",
+    "deploy": "fiori verify",
+    "deploy-config": "fiori add deploy-config",
+    "start-mock": "fiori run --open \"test/flpSandboxMockServer.html?sap-ui-xx-viewCache=false#app-tile\"",
+    "unit-tests": "fiori run --open \"test/unit/unitTests.qunit.html\"",
+    "int-tests": "fiori run --open \"test/integration/opaTests.qunit.html\""
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/amyeNguyen/z_inv_req_v1.git"
   },
-  "keywords": [],
+  "keywords": [
+    "ui5",
+    "openui5",
+    "sapui5"
+  ],
   "author": "",
   "license": "ISC",
   "bugs": {
@@ -22,12 +36,14 @@
   "homepage": "https://github.com/amyeNguyen/z_inv_req_v1#readme",
   "devDependencies": {
     "@prettier/plugin-xml": "^1.1.0",
-    "@ui5/cli": "^3.9.0",
     "nwabap-ui5uploader": "^1.2.0",
     "prettier": "2.4.1",
     "ui5-fiori-sandbox": "^2.3.5",
     "ui5-middleware-livereload": "^0.5.8",
-    "ui5-middleware-simpleproxy": "^0.7.5"
+    "ui5-middleware-simpleproxy": "^0.7.5",
+    "@ui5/cli": "^3.0.0",
+    "@sap/ux-ui5-tooling": "1",
+    "rimraf": "3.0.2"
   },
   "ui5": {
     "dependencies": [
@@ -38,5 +54,7 @@
   "dependencies": {
     "to": "^0.2.9",
     "update": "^0.7.4"
-  }
+  },
+  "private": true,
+  "sapuxLayer": "CUSTOMER_BASE"
 }

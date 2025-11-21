@@ -1,73 +1,26 @@
-specVersion: "2.6"
+specVersion: "3.1"
 metadata:
-  name: JTC-InvoiceApp
+  name: sg.gov.jtc.jtc-invoiceapp
 type: application
 server:
   customMiddleware:
-    - name: fioriSandbox
-      beforeMiddleware: serveIndex
-      configuration:
-        version: 1.56.12
-        cdn: https://sapui5.hana.ondemand.com
-        homePage:
-          pathname: /test-resources/sap/ushell/shells/sandbox/fioriSandbox.html
-          query:
-            sap-ui-debug: false
-            sap-ui-xx-viewCache: false
-    - name: ui5-middleware-simpleproxy
-      mountPath: /sap/opu/odata/sap/ZMMP_INV_MAINTAIN_SRV/
+    - name: fiori-tools-proxy
       afterMiddleware: compression
       configuration:
-        baseUri: "https://sapdevfio1.jtcdev.gov.sg:9001/sap/opu/odata/sap/ZMMP_INV_MAINTAIN_SRV/"
-        strictSSL: false
-        httpHeaders:
-          Any-Header: AnyHeader
-        query:
-          sap-client: 100          
-    - name: ui5-middleware-simpleproxy
-      mountPath: /sap/opu/odata/sap/ZMMP_INV_COMMON_SRV/
+        ignoreCertError: false
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+    - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:
-        baseUri: "https://sapdevfio1.jtcdev.gov.sg:9001/sap/opu/odata/sap/ZMMP_INV_COMMON_SRV/"
-        strictSSL: false
-        httpHeaders:
-          Any-Header: AnyHeader
-        query:
-          sap-client: 100          
-    - name: ui5-middleware-simpleproxy
-      mountPath: /sap/opu/odata/sap/ZMMP_INV_ODATA_SRV/
-      afterMiddleware: compression
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
       configuration:
-        baseUri: "https://sapdevfio1.jtcdev.gov.sg:9001/sap/opu/odata/sap/ZMMP_INV_ODATA_SRV/"
-        strictSSL: false
-        httpHeaders:
-          Any-Header: AnyHeader
-        query:
-          sap-client: 100
-    - name: ui5-middleware-simpleproxy
-      mountPath: /sap/public/bc/themes/~client-100/
-      afterMiddleware: compression
-      configuration:
-        baseUri: "https://sapdevfio1.jtcdev.gov.sg:9001/sap/public/bc/themes/~client-100/"
-        strictSSL: false
-        httpHeaders:
-          Any-Header: AnyHeader
-        query:
-          sap-client: 100
-    - name: ui5-middleware-livereload
-      afterMiddleware: compression
-      configuration:
-        extraExts: "xml,json,properties"
-        path: "webapp"
-builder:
-  resources:
-    excludes:
-      - "jtc_belize_v3"
----
-specVersion: "2.6"
-kind: extension
-type: server-middleware
-metadata:
-  name: fioriSandbox
-middleware:
-  path: node_modules/ui5-fiori-sandbox/fioriSandbox.js
+        component: sg.gov.jtc.JTC-InvoiceApp
+        ui5Theme: sap_fiori_3
